@@ -50,6 +50,8 @@ heartGainCooldown:
   duration: 120
   # Drop the hearts at the killer while they are on cooldown (otherwise they are gone)
   dropOnCooldown: true
+  # Don't let players pick up heart items during the cooldown. Picking one up also starts it.
+  preventPickup: true
 
 antiAlt:
   # Detect kills between players with the same IP address
@@ -68,9 +70,64 @@ gracePeriod:
   # Whether players in their grace period still lose or gain hearts
   loseHearts: false
   gainHearts: false
+  # Whether they can use heart items
+  useHearts: false
 
 # Players with the "lifestealz.bypass" permission (not granted to ops by default)
 bypass:
   enabled: true
   loseHearts: false
   gainHearts: false
+  useHearts: false
+
+# Which item from items.yml is used ...
+heartItems:
+  # ... or handed out by /withdrawheart. Should be worth 1 heart, or withdrawing creates or loses hearts.
+  withdraw: "defaultheart"
+  # ... when a player is killed by a player (death.dropHeartsOnKill)
+  kill: "defaultheart"
+  # ... on any other death (death.dropHeartsOnNaturalDeath)
+  naturalDeath: "defaultheart"
+  # ... when the killer is on cooldown (heartGainCooldown.dropOnCooldown)
+  heartGainCooldown: "defaultheart"
+  # ... when the killer is at their cap (death.dropHeartsIfKillerAtMax)
+  maxHearts: "defaultheart"
+
+# What happens when a player uses a heart item
+heartUse:
+  # Seconds before a player can use another heart
+  cooldown: 0
+  # Also heal the player by the gained hearts
+  heal: false
+  # Play the totem animation
+  totemEffect: false
+  # Console commands. &player& is the player's name.
+  commands: []
+
+# Turning hearts into items with /withdrawheart
+withdraw:
+  # Hearts a player must have left afterwards
+  minRemainingHearts: 0
+  # Whether players can withdraw their last hearts, which eliminates them. They have to confirm it.
+  # Never possible with elimination mode RESPAWN.
+  allowElimination: true
+  # Whether players in their grace period can withdraw hearts
+  duringGracePeriod: false
+
+# Reviving with a revive item or beacon
+revival:
+  # Console commands run when a revive beacon starts reviving.
+  # Placeholders: &player&, &target&, &location&, &locationX&, &locationY&, &locationZ&
+  startCommands: []
+  # Console commands run when a player has been revived. The location is "null" without a beacon.
+  commands: []
+  # Shown to everyone while a beacon is reviving. The title is "reviveBossbarTitle" in the language file.
+  bossbar:
+    enabled: false
+    # BLUE, GREEN, PINK, PURPLE, RED, WHITE or YELLOW
+    color: RED
+    # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12 or SEGMENTED_20
+    style: SOLID
+
+# Recommended, as custom items in item frames may allow duplicating them
+preventCustomItemsInItemFrames: true

@@ -9,6 +9,7 @@ import com.zetaplugins.lifestealz.plugin.command.Permissions;
 import com.zetaplugins.lifestealz.plugin.command.PlayerEditor;
 import com.zetaplugins.lifestealz.plugin.command.StoredNames;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
+import com.zetaplugins.lifestealz.plugin.session.Inventories;
 import com.zetaplugins.zetacore.command.CommandContext;
 import com.zetaplugins.zetacore.command.exception.CommandException;
 import com.zetaplugins.zetacore.command.exception.CommandUsageException;
@@ -17,7 +18,6 @@ import com.zetaplugins.zetacore.permission.Permission;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
 import java.util.Map;
@@ -75,7 +75,7 @@ final class EliminateSubCommand implements SubCommand {
 
             PlayerRecord eliminated = result.changed().getFirst();
             Player player = Bukkit.getPlayer(eliminated.id());
-            if (player != null) dropInventory(player);
+            if (player != null) Inventories.dropEverything(player);
             support.syncOnline(result.changed());
 
             support.messages().send(sender, "eliminateSuccess", Map.of("%player%", eliminated.name()));
@@ -89,13 +89,5 @@ final class EliminateSubCommand implements SubCommand {
     @Override
     public List<String> complete(CommandContext ctx) {
         return ctx.getArgs().size() == 2 ? names.complete(ctx.getArgs().getArg(1)) : List.of();
-    }
-
-    private static void dropInventory(Player player) {
-        ItemStack[] contents = player.getInventory().getContents();
-        player.getInventory().clear();
-        for (ItemStack item : contents) {
-            if (item != null && !item.isEmpty()) player.getWorld().dropItem(player.getLocation(), item);
-        }
     }
 }

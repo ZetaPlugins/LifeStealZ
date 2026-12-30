@@ -1,5 +1,8 @@
 package com.zetaplugins.lifestealz.plugin.config;
 
+import com.zetaplugins.lifestealz.plugin.item.ItemCatalog;
+import com.zetaplugins.lifestealz.plugin.item.ItemParser;
+import com.zetaplugins.lifestealz.plugin.item.ItemValidator;
 import com.zetaplugins.zetacore.config.ConfigService;
 import com.zetaplugins.zetacore.di.annotation.PostConstruct;
 import com.zetaplugins.zetacore.di.annotation.Service;
@@ -15,7 +18,9 @@ public final class SettingsService {
 
     @PostConstruct
     void load() {
-        current = PluginSettings.from(configService.getSnapshot(MainConfig.class));
+        ItemCatalog items = ItemParser.parse(configService.getConfig("items"));
+        ItemValidator.validate(items);
+        current = PluginSettings.from(configService.getSnapshot(MainConfig.class), items);
     }
 
     public PluginSettings get() {
@@ -23,7 +28,7 @@ public final class SettingsService {
     }
 
     /**
-     * Re-reads the config files. If config.yml is invalid, the previous settings stay active.
+     * Re-reads the config files. If config.yml or items.yml is invalid, the previous settings stay active.
      * @throws IllegalArgumentException describing the invalid value
      */
     public void reload() {

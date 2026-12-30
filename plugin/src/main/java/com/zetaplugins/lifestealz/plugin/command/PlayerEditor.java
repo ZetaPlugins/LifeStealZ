@@ -2,7 +2,6 @@ package com.zetaplugins.lifestealz.plugin.command;
 
 import com.zetaplugins.lifestealz.core.player.PlayerRecord;
 import com.zetaplugins.lifestealz.plugin.StorageService;
-import com.zetaplugins.lifestealz.storage.PlayerStore;
 import com.zetaplugins.zetacore.di.annotation.Service;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -10,6 +9,7 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.UnaryOperator;
@@ -27,11 +27,13 @@ public final class PlayerEditor {
     }
 
     /**
-     * @param known     false if a name was given and no such player is stored
+     * @param known     false if a single player was given and they aren't stored
      * @param changed   new records of the changed players
-     * @param unchanged the player selected by name, if the change left them untouched
+     * @param unchanged the single player that was given, if the change left them untouched
      */
     public record Result(boolean known, List<PlayerRecord> changed, Optional<PlayerRecord> unchanged) {
+        static final Result UNKNOWN = new Result(false, List.of(), Optional.empty());
+
         static Result of(List<PlayerRecord> changed) {
             return new Result(true, changed, Optional.empty());
         }
@@ -63,19 +65,21 @@ public final class PlayerEditor {
     }
 
     private CompletableFuture<Result> editByName(String name, UnaryOperator<PlayerRecord> change) {
-        PlayerStore players = storage.players();
+        return storage.players().findByName(name).thenCompose(found -> found.isEmpty()
+                ? CompletableFuture.completedFuture(Result.UNKNOWN)
+                : edit(found.get().id(), change));
+    }
+
+    /** Like {@link #edit(String, UnaryOperator)} for a single player. May be called on any thread. */
+    public CompletableFuture<Result> edit(UUID id, UnaryOperator<PlayerRecord> change) {
         AtomicReference<PlayerRecord> before = new AtomicReference<>();
-        return players.findByName(name)
-                .thenCompose(found -> found.isEmpty()
-                        ? CompletableFuture.completedFuture(Optional.<PlayerRecord>empty())
-                        : players.modify(found.get().id(), remembering(before, change)))
-                .thenApply(result -> {
-                    if (result.isEmpty()) return new Result(false, List.of(), Optional.empty());
-                    PlayerRecord after = result.get();
-                    return after == before.get()
-                            ? new Result(true, List.of(), Optional.of(after))
-                            : Result.of(List.of(after));
-                });
+        return storage.players().modify(id, remembering(before, change)).thenApply(result -> {
+            if (result.isEmpty()) return Result.UNKNOWN;
+            PlayerRecord after = result.get();
+            return after == before.get()
+                    ? new Result(true, List.of(), Optional.of(after))
+                    : Result.of(List.of(after));
+        });
     }
 
     private static UnaryOperator<PlayerRecord> remembering(AtomicReference<PlayerRecord> before, UnaryOperator<PlayerRecord> change) {

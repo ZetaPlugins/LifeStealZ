@@ -51,8 +51,17 @@ public final class Messages {
 
     public Component component(String key, Map<String, Object> placeholders) {
         String raw = messenger.getRawMessage(key, fallback.getString(key, key), false);
-        String processed = messenger.replacePlaceholdersWithAccentColors("<!i>" + raw, replaceables(placeholders));
-        return MINI_MESSAGE.deserialize(processed);
+        return format(raw, placeholders);
+    }
+
+    /** Formats a text that isn't from the language file, such as an item name. */
+    public Component format(String raw) {
+        return format(raw, Map.of());
+    }
+
+    private Component format(String raw, Map<String, Object> placeholders) {
+        return MINI_MESSAGE.deserialize(
+                messenger.replacePlaceholdersWithAccentColors("<!i>" + raw, replaceables(placeholders)));
     }
 
     private static Replaceable<?>[] replaceables(Map<String, Object> placeholders) {

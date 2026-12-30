@@ -33,8 +33,10 @@ public final class LifestealzCommand extends BaseCommand {
     private record HelpEntry(String command, Permission permission, String description) {}
 
     private static final List<HelpEntry> HELP_ENTRIES = List.of(
-            new HelpEntry("/lifestealz reload", Permissions.RELOAD, "reload the config and language files"),
+            new HelpEntry("/lifestealz reload", Permissions.RELOAD, "reload the config, items and language files"),
             new HelpEntry("/lifestealz hearts", Permissions.SET_HEARTS, "view or change a player's hearts"),
+            new HelpEntry("/lifestealz giveitem", Permissions.GIVE_ITEM, "give custom items, such as hearts"),
+            new HelpEntry("/lifestealz recipe", Permissions.VIEW_RECIPES, "view the recipes of custom items"),
             new HelpEntry("/lifestealz graceperiod", Permissions.GRACE_PERIOD, "skip or reset a player's grace period"),
             new HelpEntry("/lifestealz checkbypass", Permissions.CHECK_BYPASS, "check a player's bypass status"),
             new HelpEntry("/lifestealz data", Permissions.MANAGE_DATA, "import or export player data"),
@@ -47,10 +49,11 @@ public final class LifestealzCommand extends BaseCommand {
 
     public LifestealzCommand(JavaPlugin plugin, CommandSupport support, ReloadSubCommand reload, HeartsSubCommand hearts,
                              ReviveSubCommand revive, EliminateSubCommand eliminate,
+                             GiveItemSubCommand giveItem, RecipeSubCommand recipe,
                              GracePeriodSubCommand gracePeriod, CheckBypassSubCommand checkBypass, DataSubCommand data) {
         super(plugin, support, null);
         this.support = support;
-        for (SubCommand subCommand : List.of(reload, hearts, revive, eliminate, gracePeriod, checkBypass, data)) {
+        for (SubCommand subCommand : List.of(reload, hearts, revive, eliminate, giveItem, recipe, gracePeriod, checkBypass, data)) {
             subCommands.put(subCommand.name(), subCommand);
         }
     }

@@ -2,6 +2,7 @@ package com.zetaplugins.lifestealz.plugin.command.admin;
 
 import com.zetaplugins.lifestealz.plugin.command.Permissions;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
+import com.zetaplugins.lifestealz.plugin.item.recipe.Recipes;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
 import com.zetaplugins.zetacore.command.CommandContext;
 import com.zetaplugins.zetacore.di.annotation.Service;
@@ -16,11 +17,13 @@ import java.util.logging.Logger;
 final class ReloadSubCommand implements SubCommand {
     private final SettingsService settings;
     private final Messages messages;
+    private final Recipes recipes;
     private final Logger logger;
 
-    ReloadSubCommand(SettingsService settings, Messages messages, Logger logger) {
+    ReloadSubCommand(SettingsService settings, Messages messages, Recipes recipes, Logger logger) {
         this.settings = settings;
         this.messages = messages;
+        this.recipes = recipes;
         this.logger = logger;
     }
 
@@ -39,6 +42,7 @@ final class ReloadSubCommand implements SubCommand {
         try {
             settings.reload();
             messages.reload();
+            recipes.register();
         } catch (RuntimeException e) {
             logger.log(Level.WARNING, "Could not reload the configuration", e);
             messages.send(ctx.getSender(), "reloadError",

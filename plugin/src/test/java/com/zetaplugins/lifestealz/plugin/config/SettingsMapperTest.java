@@ -4,6 +4,8 @@ import com.zetaplugins.lifestealz.core.Health;
 import com.zetaplugins.lifestealz.core.player.RevivePolicy;
 import com.zetaplugins.lifestealz.core.settings.EliminationMode;
 import com.zetaplugins.lifestealz.core.settings.LifestealSettings;
+import com.zetaplugins.lifestealz.plugin.item.ItemCatalog;
+import com.zetaplugins.lifestealz.plugin.item.ItemParser;
 import com.zetaplugins.lifestealz.storage.jdbc.Dialect;
 import com.zetaplugins.zetacore.config.ConfigMapper;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -21,11 +23,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /** The shipped config files must map cleanly, and to the same values as the field defaults. */
 class SettingsMapperTest {
 
-    private static <T> T load(String resource, Class<T> type) {
+    private static YamlConfiguration yaml(String resource) {
         var stream = SettingsMapperTest.class.getClassLoader().getResourceAsStream(resource);
         assertThat(stream).as(resource).isNotNull();
-        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(new InputStreamReader(stream, StandardCharsets.UTF_8));
-        return ConfigMapper.map(yaml, type);
+        return YamlConfiguration.loadConfiguration(new InputStreamReader(stream, StandardCharsets.UTF_8));
+    }
+
+    private static <T> T load(String resource, Class<T> type) {
+        return ConfigMapper.map(yaml(resource), type);
     }
 
     @Test
@@ -35,8 +40,34 @@ class SettingsMapperTest {
     }
 
     @Test
+    void shippedItemSettingsMatchFieldDefaults() {
+        ItemCatalog items = ItemParser.parse(yaml("items.yml"));
+        assertThat(PluginSettings.from(load("config.yml", MainConfig.class), items).items())
+                .isEqualTo(PluginSettings.from(new MainConfig(), items).items());
+    }
+
+    @Test
+    void withdrawingToEliminationIsNeverPossibleWhenRespawning() {
+        MainConfig config = new MainConfig();
+        ItemCatalog items = ItemParser.parse(yaml("items.yml"));
+        assertThat(PluginSettings.from(config, items).items().withdrawal().rules().allowElimination()).isTrue();
+
+        config.elimination.mode = EliminationMode.RESPAWN;
+        assertThat(PluginSettings.from(config, items).items().withdrawal().rules().allowElimination()).isFalse();
+    }
+
+    @Test
+    void rejectsUnknownHeartItem() {
+        MainConfig config = new MainConfig();
+        config.heartItems.kill = "nope";
+        ItemCatalog items = ItemParser.parse(yaml("items.yml"));
+
+        assertThatThrownBy(() -> PluginSettings.from(config, items)).hasMessageContaining("heartItems.kill").hasMessageContaining("nope");
+    }
+
+    @Test
     void shippedConfigValues() {
-        PluginSettings settings = PluginSettings.from(load("config.yml", MainConfig.class));
+        PluginSettings settings = PluginSettings.from(load("config.yml", MainConfig.class), ItemParser.parse(yaml("items.yml")));
         LifestealSettings rules = settings.rules();
 
         assertThat(rules.hearts().start()).isEqualTo(Health.ofHearts(10));

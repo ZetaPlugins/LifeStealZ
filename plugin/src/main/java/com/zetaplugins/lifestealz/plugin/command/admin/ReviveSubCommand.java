@@ -1,6 +1,5 @@
 package com.zetaplugins.lifestealz.plugin.command.admin;
 
-import com.zetaplugins.lifestealz.core.player.PlayerRecord;
 import com.zetaplugins.lifestealz.core.player.RevivePolicy;
 import com.zetaplugins.lifestealz.plugin.StorageService;
 import com.zetaplugins.lifestealz.plugin.command.CommandSupport;
@@ -8,6 +7,7 @@ import com.zetaplugins.lifestealz.plugin.command.Permissions;
 import com.zetaplugins.lifestealz.plugin.command.PlayerEditor;
 import com.zetaplugins.lifestealz.plugin.command.StoredNames;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
+import com.zetaplugins.lifestealz.plugin.item.revive.Revivals;
 import com.zetaplugins.zetacore.command.ArgumentList;
 import com.zetaplugins.zetacore.command.CommandContext;
 import com.zetaplugins.zetacore.command.exception.CommandException;
@@ -29,14 +29,16 @@ final class ReviveSubCommand implements SubCommand {
     private final StoredNames names;
     private final StorageService storage;
     private final SettingsService settings;
+    private final Revivals revivals;
 
     ReviveSubCommand(CommandSupport support, PlayerEditor editor, StoredNames names,
-                     StorageService storage, SettingsService settings) {
+                     StorageService storage, SettingsService settings, Revivals revivals) {
         this.support = support;
         this.editor = editor;
         this.names = names;
         this.storage = storage;
         this.settings = settings;
+        this.revivals = revivals;
     }
 
     @Override
@@ -84,12 +86,7 @@ final class ReviveSubCommand implements SubCommand {
                 return;
             }
             if (result.unchanged().isPresent()) {
-                PlayerRecord player = result.unchanged().get();
-                if (player.isEliminated()) {
-                    support.messages().send(sender, "reviveMaxReached", Map.of("%amount%", player.timesRevived()));
-                } else {
-                    support.messages().send(sender, "onlyReviveElimPlayers", Map.of());
-                }
+                revivals.sendRejection(sender, result.unchanged().get());
                 return;
             }
             support.syncOnline(result.changed());

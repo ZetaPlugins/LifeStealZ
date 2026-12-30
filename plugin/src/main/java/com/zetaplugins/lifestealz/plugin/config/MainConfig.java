@@ -3,6 +3,8 @@ package com.zetaplugins.lifestealz.plugin.config;
 import com.zetaplugins.lifestealz.core.settings.EliminationMode;
 import com.zetaplugins.zetacore.config.annotation.ConfigFile;
 import com.zetaplugins.zetacore.config.annotation.ConfigSection;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +19,11 @@ public class MainConfig {
     public AntiAlt antiAlt = new AntiAlt();
     public GracePeriod gracePeriod = new GracePeriod();
     public Bypass bypass = new Bypass();
+    public HeartItems heartItems = new HeartItems();
+    public HeartUse heartUse = new HeartUse();
+    public Withdraw withdraw = new Withdraw();
+    public Revival revival = new Revival();
+    public boolean preventCustomItemsInItemFrames = true;
 
     @ConfigSection
     public static class Hearts {
@@ -52,6 +59,7 @@ public class MainConfig {
         public boolean enabled = false;
         public long duration = 120;
         public boolean dropOnCooldown = true;
+        public boolean preventPickup = true;
     }
 
     @ConfigSection
@@ -69,6 +77,7 @@ public class MainConfig {
         public long duration = 60;
         public boolean loseHearts = false;
         public boolean gainHearts = false;
+        public boolean useHearts = false;
     }
 
     @ConfigSection
@@ -76,5 +85,44 @@ public class MainConfig {
         public boolean enabled = true;
         public boolean loseHearts = false;
         public boolean gainHearts = false;
+        public boolean useHearts = false;
+    }
+
+    @ConfigSection
+    public static class HeartItems {
+        public String withdraw = "defaultheart";
+        public String kill = "defaultheart";
+        public String naturalDeath = "defaultheart";
+        public String heartGainCooldown = "defaultheart";
+        public String maxHearts = "defaultheart";
+    }
+
+    @ConfigSection
+    public static class HeartUse {
+        public long cooldown = 0;
+        public boolean heal = false;
+        public boolean totemEffect = false;
+        public List<String> commands = new ArrayList<>();
+    }
+
+    @ConfigSection
+    public static class Withdraw {
+        public int minRemainingHearts = 0;
+        public boolean allowElimination = true;
+        public boolean duringGracePeriod = false;
+    }
+
+    @ConfigSection
+    public static class Revival {
+        public List<String> startCommands = new ArrayList<>();
+        public List<String> commands = new ArrayList<>();
+        public Bossbar bossbar = new Bossbar();
+    }
+
+    @ConfigSection
+    public static class Bossbar {
+        public boolean enabled = false;
+        public BarColor color = BarColor.RED;
+        public BarStyle style = BarStyle.SOLID;
     }
 }

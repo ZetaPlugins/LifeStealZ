@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/** What every command needs to work with stored players: getting back to the server thread and into the game. */
+/** What commands and items need to work with stored players: getting back to the server thread and into the game. */
 @Service
 public final class CommandSupport {
     private final JavaPlugin plugin;
@@ -47,13 +47,16 @@ public final class CommandSupport {
     /** @param errorKey message sent if the future fails; the cause is logged */
     public <T> void whenDone(CommandSender sender, CompletableFuture<T> future, String errorKey, Consumer<T> onSuccess) {
         future.whenComplete((value, error) -> {
-            if (error != null) logger.log(Level.SEVERE, "A command issued by " + sender.getName() + " failed", error);
-            if (!plugin.isEnabled()) return; // the server is stopping
-            Bukkit.getScheduler().runTask(plugin, () -> {
+            if (error != null) logger.log(Level.SEVERE, "An action of " + sender.getName() + " failed", error);
+            onServerThread(() -> {
                 if (error != null) messages.send(sender, errorKey, Map.of());
                 else onSuccess.accept(value);
             });
         });
+    }
+
+    public void onServerThread(Runnable action) {
+        if (plugin.isEnabled()) Bukkit.getScheduler().runTask(plugin, action); // otherwise the server is stopping
     }
 
     /** Applies stored changes to those of the players that are online. Server thread only. */

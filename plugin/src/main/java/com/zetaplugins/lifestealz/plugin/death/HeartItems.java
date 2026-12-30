@@ -1,33 +1,23 @@
 package com.zetaplugins.lifestealz.plugin.death;
 
 import com.zetaplugins.lifestealz.core.death.DeathEffect.HeartItemKind;
+import com.zetaplugins.lifestealz.plugin.config.SettingsService;
+import com.zetaplugins.lifestealz.plugin.item.ItemStacks;
 import com.zetaplugins.zetacore.di.annotation.Service;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextDecoration;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.persistence.PersistentDataType;
-import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.Locale;
-
+/** The configured heart item for each kind of drop. */
 @Service
 public final class HeartItems {
-    private final NamespacedKey kindKey;
+    private final SettingsService settings;
+    private final ItemStacks stacks;
 
-    public HeartItems(JavaPlugin plugin) {
-        this.kindKey = new NamespacedKey(plugin, "heart");
+    public HeartItems(SettingsService settings, ItemStacks stacks) {
+        this.settings = settings;
+        this.stacks = stacks;
     }
 
     public ItemStack create(HeartItemKind kind) {
-        ItemStack item = new ItemStack(Material.RED_DYE);
-        ItemMeta meta = item.getItemMeta();
-        meta.displayName(Component.text("Heart", NamedTextColor.RED).decoration(TextDecoration.ITALIC, false));
-        meta.getPersistentDataContainer().set(kindKey, PersistentDataType.STRING, kind.name().toLowerCase(Locale.ROOT));
-        item.setItemMeta(meta);
-        return item;
+        return stacks.create(settings.get().items().droppedHearts().get(kind));
     }
 }
