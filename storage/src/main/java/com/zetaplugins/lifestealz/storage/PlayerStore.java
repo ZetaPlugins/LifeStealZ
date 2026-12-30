@@ -151,6 +151,32 @@ public final class PlayerStore implements AutoCloseable {
         });
     }
 
+    /**
+     * Changes every stored player, online or offline.
+     *
+     * @param change returns the same instance to leave a player untouched
+     * @return the new records of all players that were changed
+     */
+    public CompletableFuture<List<PlayerRecord>> modifyAll(UnaryOperator<PlayerRecord> change) {
+        return submit(() -> {
+            List<PlayerRecord> changed = new ArrayList<>();
+            repository.forEach(stored -> {
+                if (sessions.containsKey(stored.id())) return; // the session is newer
+                PlayerRecord after = checked(stored.id(), change.apply(stored));
+                if (after != stored) changed.add(after);
+            });
+            for (UUID id : sessions.keySet()) {
+                sessions.computeIfPresent(id, (key, current) -> {
+                    PlayerRecord after = checked(key, change.apply(current));
+                    if (after != current) changed.add(after);
+                    return after;
+                });
+            }
+            repository.saveAll(changed);
+            return List.copyOf(changed);
+        });
+    }
+
     public CompletableFuture<List<String>> names() {
         return submit(repository::names);
     }

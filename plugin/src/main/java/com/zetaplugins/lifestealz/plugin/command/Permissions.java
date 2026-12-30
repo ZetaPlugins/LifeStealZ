@@ -1,0 +1,25 @@
+package com.zetaplugins.lifestealz.plugin.command;
+
+import com.zetaplugins.zetacore.permission.Permission;
+import com.zetaplugins.zetacore.permission.PermissionHolder;
+import org.bukkit.permissions.PermissionDefault;
+
+/** Permissions of the commands, registered by ZetaCore. */
+@PermissionHolder
+public final class Permissions {
+    private Permissions() {}
+
+    public static final Permission ELIMINATE = op("lifestealz.admin.eliminate", "Eliminate a player");
+    public static final Permission REVIVE = op("lifestealz.admin.revive", "Revive a player");
+    public static final Permission BYPASS_REVIVE_LIMIT = op("lifestealz.bypassrevivelimit", "Revive players beyond the revive limit");
+    public static final Permission SET_HEARTS = op("lifestealz.admin.setlife", "Change a player's hearts");
+    public static final Permission RELOAD = op("lifestealz.admin.reload", "Reload the plugin");
+    public static final Permission GRACE_PERIOD = op("lifestealz.admin.graceperiod", "Manage players' grace period");
+    public static final Permission CHECK_BYPASS = op("lifestealz.admin.bypasscheck", "Check a player's bypass status");
+    public static final Permission MANAGE_DATA = op("lifestealz.managedata", "Import and export player data");
+    public static final Permission HELP = new Permission("lifestealz.help", PermissionDefault.TRUE, "See the help page");
+
+    private static Permission op(String value, String description) {
+        return new Permission(value, PermissionDefault.OP, description);
+    }
+}

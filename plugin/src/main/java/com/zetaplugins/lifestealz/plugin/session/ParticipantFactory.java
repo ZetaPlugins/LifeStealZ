@@ -33,8 +33,12 @@ public final class ParticipantFactory {
                 record.maxHealth(),
                 healthCap(player, s.rules().hearts().max()),
                 inGracePeriod(record, now, s),
-                s.bypassEnabled() && player.hasPermission(BYPASS_PERMISSION),
+                hasBypass(player),
                 cooldowns.lastGain(record.id()));
+    }
+
+    public boolean hasBypass(Player player) {
+        return settings.get().bypassEnabled() && player.hasPermission(BYPASS_PERMISSION);
     }
 
     /** The highest {@code lifestealz.maxhearts.<n>} permission, or the configured default. */
@@ -52,7 +56,7 @@ public final class ParticipantFactory {
         return highest < 0 ? configured : Health.ofHearts(highest);
     }
 
-    static boolean inGracePeriod(PlayerRecord record, Instant now, PluginSettings s) {
+    public static boolean inGracePeriod(PlayerRecord record, Instant now, PluginSettings s) {
         if (!s.gracePeriodEnabled() || record.firstJoin().equals(Instant.EPOCH)) return false;
         return now.isBefore(record.firstJoin().plus(s.gracePeriodDuration()));
     }

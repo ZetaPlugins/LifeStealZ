@@ -53,6 +53,10 @@ public record PlayerRecord(
         return new PlayerRecord(id, name, maxHealth, timesRevived, craftedHearts, craftedRevives, kills, firstJoin);
     }
 
+    public PlayerRecord withFirstJoin(Instant firstJoin) {
+        return new PlayerRecord(id, name, maxHealth, timesRevived, craftedHearts, craftedRevives, kills, firstJoin);
+    }
+
     public PlayerRecord eliminated() {
         return withMaxHealth(Health.ZERO);
     }

@@ -13,6 +13,10 @@ hearts:
   min: 0
   # Hearts after being revived (or respawning with elimination mode RESPAWN)
   revive: 1
+  # How often a player can be revived. -1 means unlimited.
+  maxRevives: -1
+  # Whether "/lifestealz hearts add" and "set" respect the heart cap
+  enforceMaxOnAdminCommands: false
 
 death:
   heartsPerKill: 1

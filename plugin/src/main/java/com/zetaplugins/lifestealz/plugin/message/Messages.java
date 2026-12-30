@@ -8,11 +8,15 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public final class Messages {
@@ -23,10 +27,14 @@ public final class Messages {
 
     private final BukkitLocalizationService localization;
     private final AdventureMessenger messenger;
+    /** The bundled English texts, for keys a translation or an outdated language file lacks. */
+    private final YamlConfiguration fallback;
 
     public Messages(JavaPlugin plugin) {
         this.localization = new BukkitLocalizationService(plugin, LANGUAGES);
         this.messenger = new AdventureMessenger(localization);
+        this.fallback = YamlConfiguration.loadConfiguration(new InputStreamReader(
+                Objects.requireNonNull(plugin.getResource("lang/en-US.yml")), StandardCharsets.UTF_8));
     }
 
     public void reload() {
@@ -42,7 +50,7 @@ public final class Messages {
     }
 
     public Component component(String key, Map<String, Object> placeholders) {
-        String raw = messenger.getRawMessage(key, key, false);
+        String raw = messenger.getRawMessage(key, fallback.getString(key, key), false);
         String processed = messenger.replacePlaceholdersWithAccentColors("<!i>" + raw, replaceables(placeholders));
         return MINI_MESSAGE.deserialize(processed);
     }

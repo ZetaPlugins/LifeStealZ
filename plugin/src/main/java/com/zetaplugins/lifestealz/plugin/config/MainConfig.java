@@ -24,6 +24,8 @@ public class MainConfig {
         public int max = 20;
         public int min = 0;
         public int revive = 1;
+        public int maxRevives = -1;
+        public boolean enforceMaxOnAdminCommands = false;
     }
 
     @ConfigSection

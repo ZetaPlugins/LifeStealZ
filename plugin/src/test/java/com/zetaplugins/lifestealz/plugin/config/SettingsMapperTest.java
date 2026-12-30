@@ -1,6 +1,7 @@
 package com.zetaplugins.lifestealz.plugin.config;
 
 import com.zetaplugins.lifestealz.core.Health;
+import com.zetaplugins.lifestealz.core.player.RevivePolicy;
 import com.zetaplugins.lifestealz.core.settings.EliminationMode;
 import com.zetaplugins.lifestealz.core.settings.LifestealSettings;
 import com.zetaplugins.lifestealz.storage.jdbc.Dialect;
@@ -46,6 +47,8 @@ class SettingsMapperTest {
         assertThat(rules.heartGainCooldown().duration()).isEqualTo(Duration.ofSeconds(120));
         assertThat(settings.gracePeriodDuration()).isEqualTo(Duration.ofSeconds(60));
         assertThat(settings.bypassEnabled()).isTrue();
+        assertThat(settings.revivePolicy()).isEqualTo(RevivePolicy.unlimited(Health.ofHearts(1)));
+        assertThat(settings.enforceMaxOnAdminCommands()).isFalse();
     }
 
     @Test
