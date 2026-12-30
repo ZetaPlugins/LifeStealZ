@@ -4,6 +4,7 @@ import com.zetaplugins.zetacore.command.CommandContext;
 import com.zetaplugins.zetacore.command.PluginCommand;
 import com.zetaplugins.zetacore.command.exception.CommandException;
 import com.zetaplugins.zetacore.command.exception.CommandPermissionException;
+import com.zetaplugins.zetacore.command.exception.CommandSenderMustBePlayerException;
 import com.zetaplugins.zetacore.command.exception.CommandUsageException;
 import com.zetaplugins.zetacore.permission.Permission;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -27,6 +28,10 @@ public abstract class BaseCommand extends PluginCommand<JavaPlugin> {
         });
         registerExceptionHandler(CommandPermissionException.class, (ctx, e) -> {
             support.messages().send(ctx.getSender(), "noPermissionError", Map.of());
+            return true;
+        });
+        registerExceptionHandler(CommandSenderMustBePlayerException.class, (ctx, e) -> {
+            support.messages().send(ctx.getSender(), "needToBePlayer", Map.of());
             return true;
         });
     }

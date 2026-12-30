@@ -18,6 +18,7 @@ public final class Permissions {
     public static final Permission CHECK_BYPASS = op("lifestealz.admin.bypasscheck", "Check a player's bypass status");
     public static final Permission MANAGE_DATA = op("lifestealz.managedata", "Import and export player data");
     public static final Permission HELP = new Permission("lifestealz.help", PermissionDefault.TRUE, "See the help page");
+    public static final Permission VIEW_HEARTS = new Permission("lifestealz.viewhearts", PermissionDefault.TRUE, "View your own hearts");
 
     private static Permission op(String value, String description) {
         return new Permission(value, PermissionDefault.OP, description);

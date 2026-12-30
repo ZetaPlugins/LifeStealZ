@@ -26,7 +26,7 @@ import java.util.Map;
 
 @Command("lifestealz")
 @Alias("lsz")
-@Description("LifeStealZ admin commands")
+@Description("LifeStealZ help and admin commands")
 public final class LifestealzCommand extends BaseCommand {
     private static final String HELP = "help";
 
@@ -39,7 +39,8 @@ public final class LifestealzCommand extends BaseCommand {
             new HelpEntry("/lifestealz checkbypass", Permissions.CHECK_BYPASS, "check a player's bypass status"),
             new HelpEntry("/lifestealz data", Permissions.MANAGE_DATA, "import or export player data"),
             new HelpEntry("/lifestealz revive", Permissions.REVIVE, "revive an eliminated player"),
-            new HelpEntry("/lifestealz eliminate", Permissions.ELIMINATE, "eliminate a player"));
+            new HelpEntry("/lifestealz eliminate", Permissions.ELIMINATE, "eliminate a player"),
+            new HelpEntry("/hearts", Permissions.VIEW_HEARTS, "view your hearts"));
 
     private final CommandSupport support;
     private final Map<String, SubCommand> subCommands = new LinkedHashMap<>();
