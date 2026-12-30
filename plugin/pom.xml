@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.zetaplugins</groupId>
+        <artifactId>lifestealz-parent</artifactId>
+        <version>3.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>lifestealz</artifactId>
+    <name>LifeStealZ</name>
+    <description>LifeStealZ - The Ultimate LifeSteal SMP Plugin!</description>
+
+    <repositories>
+        <repository>
+            <id>papermc-repo</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>zetaplugins</id>
+            <url>https://maven.zetaplugins.com/releases</url>
+        </repository>
+    </repositories>
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>strassburger</id>
+            <url>https://maven.strassburger.org/releases</url>
+        </pluginRepository>
+    </pluginRepositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.zetaplugins</groupId>
+            <artifactId>lifestealz-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.zetaplugins</groupId>
+            <artifactId>lifestealz-storage</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.zetaplugins</groupId>
+            <artifactId>zetacore</artifactId>
+            <version>${zetacore.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>${paper.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>LifeStealZ-${project.version}</finalName>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <includes>
+                    <include>plugin.yml</include>
+                </includes>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <excludes>
+                    <exclude>plugin.yml</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <createDependencyReducedPom>false</createDependencyReducedPom>
+                    <artifactSet>
+                        <!-- Paper provides the SQLite and MySQL drivers and SLF4J. -->
+                        <includes>
+                            <include>com.zetaplugins:lifestealz-core</include>
+                            <include>com.zetaplugins:lifestealz-storage</include>
+                            <include>com.zetaplugins:zetacore</include>
+                            <include>com.zaxxer:HikariCP</include>
+                        </includes>
+                    </artifactSet>
+                    <relocations>
+                        <!-- Other ZetaPlugins plugins shade their own zetacore version. -->
+                        <relocation>
+                            <pattern>com.zetaplugins.zetacore</pattern>
+                            <shadedPattern>com.zetaplugins.lifestealz.libs.zetacore</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>com.zaxxer.hikari</pattern>
+                            <shadedPattern>com.zetaplugins.lifestealz.libs.hikari</shadedPattern>
+                        </relocation>
+                    </relocations>
+                    <filters>
+                        <filter>
+                            <artifact>*:*</artifact>
+                            <excludes>
+                                <exclude>META-INF/*.SF</exclude>
+                                <exclude>META-INF/*.DSA</exclude>
+                                <exclude>META-INF/*.RSA</exclude>
+                                <exclude>META-INF/MANIFEST.MF</exclude>
+                            </excludes>
+                        </filter>
+                    </filters>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>test-server</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.strassburger</groupId>
+                        <artifactId>mcrun-maven-plugin</artifactId>
+                        <version>${mcrun.version}</version>
+                        <configuration>
+                            <mcVersion>26.3</mcVersion>
+                            <acceptEula>true</acceptEula>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <!-- Runs after the shade plugin, which is declared first in the same phase. -->
+                                <id>start-test-server</id>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>start</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

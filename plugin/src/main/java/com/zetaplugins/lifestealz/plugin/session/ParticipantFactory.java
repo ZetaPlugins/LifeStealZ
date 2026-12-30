@@ -1,0 +1,59 @@
+package com.zetaplugins.lifestealz.plugin.session;
+
+import com.zetaplugins.lifestealz.core.Health;
+import com.zetaplugins.lifestealz.core.death.Participant;
+import com.zetaplugins.lifestealz.core.player.PlayerRecord;
+import com.zetaplugins.lifestealz.plugin.config.PluginSettings;
+import com.zetaplugins.lifestealz.plugin.config.SettingsService;
+import com.zetaplugins.zetacore.di.annotation.Service;
+import org.bukkit.entity.Player;
+import org.bukkit.permissions.PermissionAttachmentInfo;
+
+import java.time.Instant;
+
+/** Captures what the core rules need to know about a player, from permissions and in-memory state. */
+@Service
+public final class ParticipantFactory {
+    static final String MAX_HEARTS_PREFIX = "lifestealz.maxhearts.";
+    static final String BYPASS_PERMISSION = "lifestealz.bypass";
+
+    private final SettingsService settings;
+    private final HeartGainCooldowns cooldowns;
+
+    public ParticipantFactory(SettingsService settings, HeartGainCooldowns cooldowns) {
+        this.settings = settings;
+        this.cooldowns = cooldowns;
+    }
+
+    public Participant of(Player player, PlayerRecord record, Instant now) {
+        PluginSettings s = settings.get();
+        return new Participant(
+                record.id(),
+                player.getName(),
+                record.maxHealth(),
+                healthCap(player, s.rules().hearts().max()),
+                inGracePeriod(record, now, s),
+                s.bypassEnabled() && player.hasPermission(BYPASS_PERMISSION),
+                cooldowns.lastGain(record.id()));
+    }
+
+    /** The highest {@code lifestealz.maxhearts.<n>} permission, or the configured default. */
+    public static Health healthCap(Player player, Health configured) {
+        int highest = -1;
+        for (PermissionAttachmentInfo info : player.getEffectivePermissions()) {
+            String permission = info.getPermission();
+            if (!info.getValue() || !permission.startsWith(MAX_HEARTS_PREFIX)) continue;
+            try {
+                highest = Math.max(highest, Integer.parseInt(permission.substring(MAX_HEARTS_PREFIX.length())));
+            } catch (NumberFormatException ignored) {
+                // not a number, e.g. lifestealz.maxhearts.*
+            }
+        }
+        return highest < 0 ? configured : Health.ofHearts(highest);
+    }
+
+    static boolean inGracePeriod(PlayerRecord record, Instant now, PluginSettings s) {
+        if (!s.gracePeriodEnabled() || record.firstJoin().equals(Instant.EPOCH)) return false;
+        return now.isBefore(record.firstJoin().plus(s.gracePeriodDuration()));
+    }
+}

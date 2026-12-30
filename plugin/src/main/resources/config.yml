@@ -1,0 +1,72 @@
+# LifeStealZ v3 configuration
+# All heart amounts are in whole hearts (1 heart = 2 health points).
+
+# Language file in plugins/LifeStealZ/lang (without .yml)
+lang: "en-US"
+
+hearts:
+  # Max hearts of a new player
+  start: 10
+  # Default heart cap. Give "lifestealz.maxhearts.<n>" to allow a player more.
+  max: 20
+  # A player whose hearts would drop to this amount or below is eliminated
+  min: 0
+  # Hearts after being revived (or respawning with elimination mode RESPAWN)
+  revive: 1
+
+death:
+  heartsPerKill: 1
+  heartsPerNaturalDeath: 1
+  # Whether being killed by a player costs hearts
+  loseHeartsToPlayers: true
+  # Whether any other death costs hearts
+  loseHeartsToNature: true
+  # Drop the hearts at the victim instead of giving them to the killer
+  dropHeartsOnKill: false
+  # Drop the lost hearts on a natural death (otherwise they are gone)
+  dropHeartsOnNaturalDeath: true
+  # Drop the hearts at the killer if they are already at their cap
+  dropHeartsIfKillerAtMax: true
+
+elimination:
+  # BAN:       the player is kicked and can't join until revived
+  # SPECTATOR: the player stays online in spectator mode until revived
+  # RESPAWN:   the player is not eliminated and continues with "hearts.revive" hearts
+  mode: BAN
+  # Broadcast eliminations (replaces the vanilla death message)
+  announce: true
+  # Whether the killer still gets (or drops) the hearts on an elimination
+  rewardKiller: true
+  # Console commands run on elimination. &player& is the eliminated player.
+  commands: []
+
+heartGainCooldown:
+  enabled: false
+  # Seconds before a player can gain hearts from a kill again
+  duration: 120
+  # Drop the hearts at the killer while they are on cooldown (otherwise they are gone)
+  dropOnCooldown: true
+
+antiAlt:
+  # Detect kills between players with the same IP address
+  enabled: true
+  logAttempt: true
+  # Don't let the kill cost or give any hearts
+  preventKill: false
+  sendMessage: false
+  # Console commands run for both players. &player& is the player's name.
+  commands: []
+
+gracePeriod:
+  enabled: false
+  # Seconds after the first join
+  duration: 60
+  # Whether players in their grace period still lose or gain hearts
+  loseHearts: false
+  gainHearts: false
+
+# Players with the "lifestealz.bypass" permission (not granted to ops by default)
+bypass:
+  enabled: true
+  loseHearts: false
+  gainHearts: false

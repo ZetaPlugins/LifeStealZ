@@ -1,0 +1,89 @@
+package com.zetaplugins.lifestealz.plugin.config;
+
+import com.zetaplugins.lifestealz.core.Health;
+import com.zetaplugins.lifestealz.core.settings.EliminationMode;
+import com.zetaplugins.lifestealz.core.settings.LifestealSettings;
+import com.zetaplugins.lifestealz.storage.jdbc.Dialect;
+import com.zetaplugins.zetacore.config.ConfigMapper;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.junit.jupiter.api.Test;
+
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+/** The shipped config files must map cleanly, and to the same values as the field defaults. */
+class SettingsMapperTest {
+
+    private static <T> T load(String resource, Class<T> type) {
+        var stream = SettingsMapperTest.class.getClassLoader().getResourceAsStream(resource);
+        assertThat(stream).as(resource).isNotNull();
+        YamlConfiguration yaml = YamlConfiguration.loadConfiguration(new InputStreamReader(stream, StandardCharsets.UTF_8));
+        return ConfigMapper.map(yaml, type);
+    }
+
+    @Test
+    void shippedConfigMatchesFieldDefaults() {
+        assertThat(SettingsMapper.toSettings(load("config.yml", MainConfig.class)))
+                .isEqualTo(SettingsMapper.toSettings(new MainConfig()));
+    }
+
+    @Test
+    void shippedConfigValues() {
+        PluginSettings settings = PluginSettings.from(load("config.yml", MainConfig.class));
+        LifestealSettings rules = settings.rules();
+
+        assertThat(rules.hearts().start()).isEqualTo(Health.ofHearts(10));
+        assertThat(rules.hearts().max()).isEqualTo(Health.ofHearts(20));
+        assertThat(rules.death().lossOnPlayerKill()).isEqualTo(Health.ofHearts(1));
+        assertThat(rules.elimination().mode()).isEqualTo(EliminationMode.BAN);
+        assertThat(rules.elimination().commands()).isEmpty();
+        assertThat(rules.heartGainCooldown().duration()).isEqualTo(Duration.ofSeconds(120));
+        assertThat(settings.gracePeriodDuration()).isEqualTo(Duration.ofSeconds(60));
+        assertThat(settings.bypassEnabled()).isTrue();
+    }
+
+    @Test
+    void readsUserValues() {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.set("elimination.mode", "spectator");
+        yaml.set("elimination.commands", List.of("say &player& is out"));
+        yaml.set("heartGainCooldown.duration", 30);
+
+        LifestealSettings rules = SettingsMapper.toSettings(ConfigMapper.map(yaml, MainConfig.class));
+
+        assertThat(rules.elimination().mode()).isEqualTo(EliminationMode.SPECTATOR);
+        assertThat(rules.elimination().commands()).containsExactly("say &player& is out");
+        assertThat(rules.heartGainCooldown().duration()).isEqualTo(Duration.ofSeconds(30));
+    }
+
+    @Test
+    void rejectsImpossibleHeartLimits() {
+        MainConfig config = new MainConfig();
+        config.hearts.max = 5;
+
+        assertThatThrownBy(() -> SettingsMapper.toSettings(config))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("hearts.max");
+    }
+
+    @Test
+    void storageTypes() {
+        Path folder = Path.of("plugins/LifeStealZ");
+        StorageConfig sqlite = load("storage.yml", StorageConfig.class);
+        assertThat(SettingsMapper.toStorage(sqlite, folder).sqliteFile()).isEqualTo(folder.resolve("userData.db"));
+
+        StorageConfig mysql = new StorageConfig();
+        mysql.type = "MySQL";
+        assertThat(SettingsMapper.toStorage(mysql, folder).dialect()).isEqualTo(Dialect.MYSQL);
+
+        StorageConfig mariadb = new StorageConfig();
+        mariadb.type = "MariaDB";
+        assertThatThrownBy(() -> SettingsMapper.toStorage(mariadb, folder)).hasMessageContaining("MariaDB");
+    }
+}

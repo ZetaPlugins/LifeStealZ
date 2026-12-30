@@ -38,6 +38,7 @@
     <modules>
         <module>core</module>
         <module>storage</module>
+        <module>plugin</module>
     </modules>
 
     <properties>
@@ -50,6 +51,9 @@
         <sqlite.version>3.45.3.0</sqlite.version>
         <mysql.version>9.2.0</mysql.version>
         <testcontainers.version>2.0.5</testcontainers.version>
+        <paper.version>1.21.4-R0.1-SNAPSHOT</paper.version>
+        <zetacore.version>3.1.0</zetacore.version>
+        <mcrun.version>1.0.1</mcrun.version>
     </properties>
 
     <dependencyManagement>
@@ -71,6 +75,11 @@
             <dependency>
                 <groupId>com.zetaplugins</groupId>
                 <artifactId>lifestealz-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.zetaplugins</groupId>
+                <artifactId>lifestealz-storage</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
