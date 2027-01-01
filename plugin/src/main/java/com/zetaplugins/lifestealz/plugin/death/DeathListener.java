@@ -7,6 +7,7 @@ import com.zetaplugins.lifestealz.core.death.Participant;
 import com.zetaplugins.lifestealz.core.player.PlayerRecord;
 import com.zetaplugins.lifestealz.plugin.StorageService;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
+import com.zetaplugins.lifestealz.plugin.region.Regions;
 import com.zetaplugins.lifestealz.plugin.session.ParticipantFactory;
 import com.zetaplugins.zetacore.event.annotation.EventListener;
 import org.bukkit.entity.Player;
@@ -26,13 +27,15 @@ public final class DeathListener implements Listener {
     private final StorageService storage;
     private final SettingsService settings;
     private final ParticipantFactory participants;
+    private final Regions regions;
     private final EffectExecutor executor;
 
     public DeathListener(StorageService storage, SettingsService settings, ParticipantFactory participants,
-                         EffectExecutor executor) {
+                         Regions regions, EffectExecutor executor) {
         this.storage = storage;
         this.settings = settings;
         this.participants = participants;
+        this.regions = regions;
         this.executor = executor;
     }
 
@@ -52,7 +55,7 @@ public final class DeathListener implements Listener {
                 participants.of(victim, victimRecord.get(), now),
                 killerParticipant,
                 now,
-                true, // TODO: WorldGuard heart-loss flag
+                regions.allowsHeartLoss(victim),
                 killerParticipant != null && sameAddress(victim, killer));
 
         DeathOutcome outcome = resolver.resolve(context, settings.get().rules());

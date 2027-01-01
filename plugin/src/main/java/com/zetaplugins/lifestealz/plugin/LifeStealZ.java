@@ -1,11 +1,17 @@
 package com.zetaplugins.lifestealz.plugin;
 
 import com.zetaplugins.lifestealz.plugin.item.menu.MenuListener;
+import com.zetaplugins.lifestealz.plugin.region.Regions;
 import com.zetaplugins.zetacore.ZetaCorePlugin;
 import com.zetaplugins.zetacore.annotation.ZetaPlugin;
 
 @ZetaPlugin(packagePrefix = "com.zetaplugins.lifestealz.plugin", commandNamespace = "lifestealz")
 public final class LifeStealZ extends ZetaCorePlugin {
+    @Override
+    public void onLoad() {
+        Regions.registerFlags(getLogger());
+    }
+
     @Override
     protected void onShutdown() {
         MenuListener.closeAll();
