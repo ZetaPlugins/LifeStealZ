@@ -31,10 +31,21 @@ class PackTest {
 
     @Test
     void namesMatchThePack() throws IOException {
-        try (Stream<Path> files = Files.list(PACK.resolve("assets/lifestealz/items"))) {
-            assertThat(files.map(f -> f.getFileName().toString().replace(".json", "")))
-                    .containsExactlyInAnyOrderElementsOf(
-                            Stream.concat(PackTextures.HEARTS.stream(), PackTextures.REVIVE_BEACONS.stream()).toList());
+        assertThat(itemModels("assets/lifestealz/items")).containsExactlyInAnyOrderElementsOf(
+                Stream.concat(PackTextures.HEARTS.stream(), PackTextures.REVIVE_BEACONS.stream()).toList());
+    }
+
+    @Test
+    void everyBeaconTextureHasAPlacedVariant() throws IOException {
+        assertThat(itemModels("assets/lifestealz/items/placed")).containsExactlyInAnyOrderElementsOf(PackTextures.REVIVE_BEACONS);
+        assertThat(PackTextures.placed(new NamespacedKey("lifestealz", "revive_beacon"))).hasToString("lifestealz:placed/revive_beacon");
+        assertThat(PackTextures.placed(new NamespacedKey("mypack", "beacon"))).hasToString("mypack:beacon");
+    }
+
+    private static List<String> itemModels(String folder) throws IOException {
+        try (Stream<Path> files = Files.list(PACK.resolve(folder))) {
+            return files.filter(Files::isRegularFile).map(f -> f.getFileName().toString())
+                    .filter(name -> name.endsWith(".json")).map(name -> name.replace(".json", "")).toList();
         }
     }
 

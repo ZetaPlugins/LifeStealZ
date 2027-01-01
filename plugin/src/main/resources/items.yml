@@ -89,7 +89,7 @@ revive:
   material: "BEACON"
   enchanted: true
   customModelId: 0
-  # Only the item changes. A placed beacon always looks like a normal one.
+  # Also used for the placed beacon
   texture: "revive_beacon"
   customItemType: "revivebeacon"
   # --- Revive Beacon specific Settings --- (only relevant if customItemType is "revivebeacon")

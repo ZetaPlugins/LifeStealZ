@@ -4,8 +4,10 @@ import com.zetaplugins.lifestealz.core.player.PlayerRecord;
 import com.zetaplugins.lifestealz.plugin.config.ItemSettings;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.item.CustomItem;
+import com.zetaplugins.lifestealz.plugin.item.ItemStacks;
 import com.zetaplugins.lifestealz.plugin.item.ItemType;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
+import com.zetaplugins.lifestealz.plugin.pack.ResourcePacks;
 import com.zetaplugins.zetacore.di.annotation.PostConstruct;
 import com.zetaplugins.zetacore.di.annotation.PreDestroy;
 import com.zetaplugins.zetacore.di.annotation.Service;
@@ -36,6 +38,8 @@ public final class ReviveBeacons {
     private final Revivals revivals;
     private final SettingsService settings;
     private final Messages messages;
+    private final ItemStacks stacks;
+    private final ResourcePacks packs;
     private final Map<Location, BeaconEffects> effects = new HashMap<>();
     private final Map<Location, Revive> revives = new HashMap<>();
 
@@ -99,12 +103,15 @@ public final class ReviveBeacons {
         }
     }
 
-    ReviveBeacons(JavaPlugin plugin, BeaconBlocks blocks, Revivals revivals, SettingsService settings, Messages messages) {
+    ReviveBeacons(JavaPlugin plugin, BeaconBlocks blocks, Revivals revivals, SettingsService settings, Messages messages,
+                  ItemStacks stacks, ResourcePacks packs) {
         this.plugin = plugin;
         this.blocks = blocks;
         this.revivals = revivals;
         this.settings = settings;
         this.messages = messages;
+        this.stacks = stacks;
+        this.packs = packs;
     }
 
     @PostConstruct
@@ -238,8 +245,23 @@ public final class ReviveBeacons {
     }
 
     private void showEffects(Block block) {
-        item(block).ifPresent(item -> effects.computeIfAbsent(block.getLocation(),
-                location -> new BeaconEffects(plugin, location, item.beacon())));
+        item(block).ifPresent(item -> effects.computeIfAbsent(block.getLocation(), location -> {
+            BeaconEffects effect = new BeaconEffects(plugin, location, item.beacon());
+            effect.setTexture(stacks.model(item), packs::isLoaded);
+            return effect;
+        }));
+    }
+
+    /** Gives all beacons the texture from the current settings. */
+    public void updateTextures() {
+        effects.forEach((location, effect) ->
+                effect.setTexture(item(location.getBlock()).map(stacks::model).orElse(null), packs::isLoaded));
+    }
+
+    /** Shows or hides the textures, depending on whether the player has the resource pack by now. */
+    public void updateTextures(Player player) {
+        boolean visible = packs.isLoaded(player);
+        effects.values().forEach(effect -> effect.setTextureVisible(player, visible));
     }
 
     private static String twoDigits(int number) {

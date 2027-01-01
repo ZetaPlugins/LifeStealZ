@@ -1,0 +1,6 @@
+{
+  "parent": "lifestealz:block/placed/core",
+  "textures": {
+    "beacon": "lifestealz:block/revive_beacon_phoenix"
+  }
+}

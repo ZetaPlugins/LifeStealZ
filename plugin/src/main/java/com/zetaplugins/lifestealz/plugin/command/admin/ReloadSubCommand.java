@@ -4,6 +4,7 @@ import com.zetaplugins.lifestealz.plugin.command.Permissions;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.item.ItemModels;
 import com.zetaplugins.lifestealz.plugin.item.recipe.Recipes;
+import com.zetaplugins.lifestealz.plugin.item.revive.ReviveBeacons;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
 import com.zetaplugins.lifestealz.plugin.pack.ResourcePacks;
 import com.zetaplugins.zetacore.command.CommandContext;
@@ -22,15 +23,17 @@ final class ReloadSubCommand implements SubCommand {
     private final Recipes recipes;
     private final ResourcePacks packs;
     private final ItemModels models;
+    private final ReviveBeacons beacons;
     private final Logger logger;
 
     ReloadSubCommand(SettingsService settings, Messages messages, Recipes recipes,
-                     ResourcePacks packs, ItemModels models, Logger logger) {
+                     ResourcePacks packs, ItemModels models, ReviveBeacons beacons, Logger logger) {
         this.settings = settings;
         this.messages = messages;
         this.recipes = recipes;
         this.packs = packs;
         this.models = models;
+        this.beacons = beacons;
         this.logger = logger;
     }
 
@@ -52,6 +55,7 @@ final class ReloadSubCommand implements SubCommand {
             recipes.register();
             packs.update();
             models.updateOnline();
+            beacons.updateTextures();
         } catch (RuntimeException e) {
             logger.log(Level.WARNING, "Could not reload the configuration", e);
             messages.send(ctx.getSender(), "reloadError",

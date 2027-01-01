@@ -2,12 +2,17 @@ package com.zetaplugins.lifestealz.plugin.item.revive;
 
 import com.zetaplugins.lifestealz.plugin.item.CustomItem;
 import com.zetaplugins.lifestealz.plugin.item.ParticleColor;
+import com.zetaplugins.lifestealz.plugin.pack.PackTextures;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
+import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
@@ -16,6 +21,8 @@ import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Predicate;
 
 /**
  * Everything there is to see at one revive beacon. The displays are not saved with the world, so none
@@ -24,6 +31,8 @@ import java.util.List;
 final class BeaconEffects {
     private static final long PARTICLE_TICKS = 10;
     private static final float DECOY_SIZE = 1.01f;
+    /** Hides the beacon below a full-size model, but stays inside the decoy. */
+    private static final float TEXTURE_SIZE = 1.005f;
     private static final int DECOY_GROW_TICKS = 5;
     private static final float LASER_HEIGHT = 150;
     private static final int LASER_GROW_TICKS = 150;
@@ -35,6 +44,8 @@ final class BeaconEffects {
     private final CustomItem.Beacon style;
     private final List<BlockDisplay> laser = new ArrayList<>();
     private BlockDisplay decoy;
+    private NamespacedKey texture;
+    private ItemDisplay textureDisplay;
     private BukkitTask idleParticles;
     private BukkitTask ring;
 
@@ -48,6 +59,37 @@ final class BeaconEffects {
             idleParticles = Bukkit.getScheduler().runTaskTimer(plugin, () ->
                     top.getWorld().spawnParticle(Particle.ENCHANT, top, 25, 0.6, 0.5, 0.6, 0), 0, PARTICLE_TICKS);
         }
+    }
+
+    /**
+     * Covers the beacon with an item model. Resource packs can't tell our beacons from normal ones.
+     * @param model   null for the normal look
+     * @param viewers who has the resource pack; everyone else would see a missing model
+     */
+    void setTexture(NamespacedKey model, Predicate<Player> viewers) {
+        if (Objects.equals(model, texture)) return;
+        texture = model;
+        if (textureDisplay != null) textureDisplay.remove();
+        textureDisplay = null;
+        if (model == null) return;
+
+        ItemStack stack = new ItemStack(Material.BEACON);
+        stack.editMeta(meta -> meta.setItemModel(PackTextures.placed(model)));
+        textureDisplay = corner.getWorld().spawn(corner.clone().add(0.5, 0.5, 0.5), ItemDisplay.class, display -> {
+            display.setItemStack(stack);
+            display.setPersistent(false);
+            display.setVisibleByDefault(false);
+            display.setViewRange(2); // else the normal core would appear from afar
+            display.setTransformation(new Transformation(new Vector3f(), new Quaternionf(),
+                    new Vector3f(TEXTURE_SIZE), new Quaternionf()));
+        });
+        for (Player player : Bukkit.getOnlinePlayers()) setTextureVisible(player, viewers.test(player));
+    }
+
+    void setTextureVisible(Player player, boolean visible) {
+        if (textureDisplay == null) return;
+        if (visible) player.showEntity(plugin, textureDisplay);
+        else player.hideEntity(plugin, textureDisplay);
     }
 
     void startReviving() {
@@ -65,6 +107,7 @@ final class BeaconEffects {
         if (idleParticles != null) idleParticles.cancel();
         if (ring != null) ring.cancel();
         if (decoy != null) decoy.remove();
+        if (textureDisplay != null) textureDisplay.remove();
         if (!animate) {
             laser.forEach(BlockDisplay::remove);
             return;

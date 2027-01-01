@@ -29,6 +29,11 @@ public final class PackTextures {
         };
     }
 
+    /** The model to put over a placed beacon. Ours only cover its core, those of other packs all of it. */
+    public static NamespacedKey placed(NamespacedKey texture) {
+        return texture.getNamespace().equals(NAMESPACE) ? new NamespacedKey(NAMESPACE, "placed/" + texture.getKey()) : texture;
+    }
+
     /**
      * @param raw a name from the official pack, the {@code namespace:path} of another pack's item model, or "none"
      * @return the item model, or empty for the item's normal look

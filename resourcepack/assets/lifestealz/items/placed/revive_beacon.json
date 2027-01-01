@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "lifestealz:block/placed/revive_beacon"
+  }
+}
