@@ -12,6 +12,13 @@ tasks:
     cmds:
       - task --list
 
+  version:set:
+    desc: Set the project version in all modules (VERSION=3.0.0)
+    requires:
+      vars: [VERSION]
+    cmds:
+      - mvn -q -B versions:set -DnewVersion={{shellQuote .VERSION}} -DgenerateBackupPoms=false
+
   pack:build:
     desc: Build the resource pack
     cmds:
