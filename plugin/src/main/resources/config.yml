@@ -80,6 +80,8 @@ gracePeriod:
   # Seconds the personal grace period lasts after the first join
   duration: 60
   # The rest applies to both kinds.
+  # Whether players in a grace period can damage other players and be damaged by them
+  pvp: false
   # Whether players in a grace period still lose or gain hearts
   loseHearts: false
   gainHearts: false

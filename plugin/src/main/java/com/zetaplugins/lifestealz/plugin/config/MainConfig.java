@@ -79,6 +79,7 @@ public class MainConfig {
     public static class GracePeriod {
         public boolean enabled = false;
         public long duration = 60;
+        public boolean pvp = false;
         public boolean loseHearts = false;
         public boolean gainHearts = false;
         public boolean useHearts = false;

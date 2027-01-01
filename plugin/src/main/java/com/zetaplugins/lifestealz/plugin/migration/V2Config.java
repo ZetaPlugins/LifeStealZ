@@ -109,6 +109,7 @@ public final class V2Config {
         if (v2.isSet("heartGainCooldown.cooldown")) {
             v3.set("heartGainCooldown.duration", seconds(v2.getLong("heartGainCooldown.cooldown")));
         }
+        v3.set("gracePeriod.pvp", v2.getBoolean("gracePeriod.damageFromPlayers") && v2.getBoolean("gracePeriod.damageToPlayers"));
         v3.set("revival.bossbar.color", constant(BarColor.class, v3.getString("revival.bossbar.color"), BarColor.RED));
         v3.set("revival.bossbar.style", constant(BarStyle.class, v3.getString("revival.bossbar.style"), BarStyle.SOLID));
 
@@ -179,9 +180,9 @@ public final class V2Config {
             if (v2.getBoolean(path)) warnings.accept(path + " was on, but no longer exists.");
         }
         if (!v2.getBoolean("gracePeriod.enabled")) return;
-        if (!v2.getBoolean("gracePeriod.damageFromPlayers") || !v2.getBoolean("gracePeriod.damageToPlayers")) {
-            warnings.accept("Grace periods no longer prevent players from damaging each other"
-                    + " (gracePeriod.damageFromPlayers and damageToPlayers).");
+        if (v2.getBoolean("gracePeriod.damageFromPlayers") != v2.getBoolean("gracePeriod.damageToPlayers")) {
+            warnings.accept("gracePeriod.damageFromPlayers and damageToPlayers have been replaced by gracePeriod.pvp, which"
+                    + " applies to both directions. It has been turned off.");
         }
         if (v2.getBoolean("gracePeriod.announce", true) || v2.getBoolean("gracePeriod.playSound", true)) {
             warnings.accept("Players are no longer notified when their grace period ends (gracePeriod.announce and playSound).");

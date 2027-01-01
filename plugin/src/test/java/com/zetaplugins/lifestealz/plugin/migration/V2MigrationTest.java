@@ -224,10 +224,12 @@ class V2MigrationTest {
         change("config.yml", "preventTotems: false", "preventTotems: true");
         change("config.yml", "gracePeriod:\n  # If a grace period should be enabled\n  enabled: false",
                 "gracePeriod:\n  enabled: true");
+        change("config.yml", "damageToPlayers: false", "damageToPlayers: true");
 
         migrate();
 
-        assertThat(warnings).anyMatch(w -> w.contains("preventTotems")).anyMatch(w -> w.contains("damaging each other"));
+        assertThat(warnings).anyMatch(w -> w.contains("preventTotems")).anyMatch(w -> w.contains("gracePeriod.pvp"));
+        assertThat(config().gracePeriod.pvp).isFalse();
     }
 
     @Test
