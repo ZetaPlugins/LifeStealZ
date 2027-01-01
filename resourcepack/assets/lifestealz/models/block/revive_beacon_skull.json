@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/beacon",
+  "textures": {
+    "beacon": "lifestealz:block/revive_beacon_skull"
+  }
+}

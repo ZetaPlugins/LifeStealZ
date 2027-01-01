@@ -11,7 +11,7 @@ public final class PackTextures {
     public static final List<String> NAMES = List.of(
             "heart", "hardcore_heart", "golden_heart", "poisoned_heart", "withered_heart", "frozen_heart",
             "crystal_heart", "broken_heart", "soul_heart", "shiny_golden_heart",
-            "revive_beacon");
+            "revive_beacon", "revive_beacon_arrow", "revive_beacon_phoenix", "revive_beacon_skull", "revive_beacon_hourglass");
 
     private PackTextures() {}
 

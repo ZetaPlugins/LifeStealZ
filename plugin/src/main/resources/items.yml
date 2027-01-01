@@ -22,7 +22,7 @@ defaultheart: # <- This is the item id that can be used in recipes and for permi
     # - "none" for the normal texture of the material
     # - "heart", "hardcore_heart", "golden_heart", "poisoned_heart", "withered_heart" or "frozen_heart" for the hearts of the health bar
     # - "crystal_heart", "broken_heart", "soul_heart" or "shiny_golden_heart"
-    # - "revive_beacon"
+    # - "revive_beacon", "revive_beacon_arrow", "revive_beacon_phoenix", "revive_beacon_skull" or "revive_beacon_hourglass"
     # - "namespace:name" for an item model from another resource pack
   texture: "hardcore_heart"
   # Custom item type for the item. You can use:
