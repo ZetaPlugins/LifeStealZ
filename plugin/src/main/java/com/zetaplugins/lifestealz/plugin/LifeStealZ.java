@@ -8,6 +8,16 @@ import com.zetaplugins.zetacore.annotation.ZetaPlugin;
 
 @ZetaPlugin(packagePrefix = "com.zetaplugins.lifestealz.plugin", commandNamespace = "lifestealz", bstatsId = 18735)
 public final class LifeStealZ extends ZetaCorePlugin {
+    // In the constructor, because Bukkit still enables a plugin whose onLoad has failed.
+    public LifeStealZ() {
+        if (!isPaper()) {
+            getLogger().severe("LifeStealZ does not work on Spigot or CraftBukkit. It needs Paper or a fork of Paper, "
+                    + "such as Purpur. You can usually swap the server jar and keep your worlds, plugins and configs: "
+                    + "https://papermc.io/downloads/paper");
+            throw new IllegalStateException("LifeStealZ needs Paper, but this server is not running it");
+        }
+    }
+
     @Override
     public void onLoad() {
         Regions.registerFlags(getLogger());
@@ -17,5 +27,14 @@ public final class LifeStealZ extends ZetaCorePlugin {
     @Override
     protected void onShutdown() {
         MenuListener.closeAll();
+    }
+
+    private static boolean isPaper() {
+        try {
+            Class.forName("io.papermc.paper.ServerBuildInfo", false, LifeStealZ.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
     }
 }
