@@ -184,8 +184,8 @@ public final class V2Config {
             warnings.accept("gracePeriod.damageFromPlayers and damageToPlayers have been replaced by gracePeriod.pvp, which"
                     + " applies to both directions. It has been turned off.");
         }
-        if (v2.getBoolean("gracePeriod.announce", true) || v2.getBoolean("gracePeriod.playSound", true)) {
-            warnings.accept("Players are no longer notified when their grace period ends (gracePeriod.announce and playSound).");
+        if (v2.getBoolean("gracePeriod.playSound", true)) {
+            warnings.accept("There is no longer a sound when a player's grace period ends (gracePeriod.playSound).");
         }
         for (String path : List.of("gracePeriod.startCommands", "gracePeriod.endCommands")) {
             if (!v2.getStringList(path).isEmpty()) warnings.accept(path + " no longer exists. The commands won't be run.");

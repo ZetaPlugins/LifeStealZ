@@ -228,7 +228,8 @@ class V2MigrationTest {
 
         migrate();
 
-        assertThat(warnings).anyMatch(w -> w.contains("preventTotems")).anyMatch(w -> w.contains("gracePeriod.pvp"));
+        assertThat(warnings).anyMatch(w -> w.contains("preventTotems")).anyMatch(w -> w.contains("gracePeriod.pvp"))
+                .anyMatch(w -> w.contains("gracePeriod.playSound")).noneMatch(w -> w.contains("gracePeriod.announce"));
         assertThat(config().gracePeriod.pvp).isFalse();
     }
 
