@@ -5,7 +5,6 @@ import com.zetaplugins.lifestealz.core.player.PlayerRecord;
 import com.zetaplugins.lifestealz.core.settings.EliminationMode;
 import com.zetaplugins.lifestealz.plugin.StorageService;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
-import com.zetaplugins.lifestealz.plugin.message.Messages;
 import com.zetaplugins.zetacore.event.annotation.EventListener;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -19,7 +18,6 @@ import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.time.Instant;
-import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
@@ -33,18 +31,15 @@ public final class SessionListener implements Listener {
 
     private final StorageService storage;
     private final SettingsService settings;
-    private final Messages messages;
     private final EliminationEnforcer enforcer;
     private final Logger logger;
 
     public SessionListener(StorageService storage,
                            SettingsService settings,
-                           Messages messages,
                            EliminationEnforcer enforcer,
                            Logger logger) {
         this.storage = storage;
         this.settings = settings;
-        this.messages = messages;
         this.enforcer = enforcer;
         this.logger = logger;
     }
@@ -60,6 +55,11 @@ public final class SessionListener implements Listener {
             record = storage.players()
                     .openSession(id, name, () -> PlayerRecord.create(id, name, settings.get().rules().hearts().start(), Instant.now()))
                     .get(LOAD_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            if (record.isEliminated()) {
+                // Don't make them wait for the next check of EliminationExpiry.
+                record = storage.players().update(id, r -> settings.get().eliminationTimer().apply(r, Instant.now()))
+                        .orElse(record);
+            }
         } catch (Exception e) {
             logger.log(Level.SEVERE, "Could not load player data for " + name + " (" + id + ")", e);
             event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_OTHER, LOAD_FAILED);
@@ -67,8 +67,7 @@ public final class SessionListener implements Listener {
         }
 
         if (record.isEliminated() && settings.get().rules().elimination().mode() == EliminationMode.BAN) {
-            event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_BANNED,
-                    messages.component(EliminationEnforcer.ELIMINATED_JOIN_MESSAGE, Map.of()));
+            event.disallow(AsyncPlayerPreLoginEvent.Result.KICK_BANNED, enforcer.banMessage(record));
         }
     }
 

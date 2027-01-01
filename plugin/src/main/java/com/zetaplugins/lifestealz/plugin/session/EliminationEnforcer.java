@@ -5,6 +5,7 @@ import com.zetaplugins.lifestealz.core.settings.EliminationMode;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
 import com.zetaplugins.zetacore.di.annotation.Service;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -13,12 +14,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.time.Instant;
 import java.util.Map;
 
 @Service
 public final class EliminationEnforcer {
-    public static final String ELIMINATED_JOIN_MESSAGE = "eliminatedJoin";
-
     private final JavaPlugin plugin;
     private final SettingsService settings;
     private final Messages messages;
@@ -39,17 +39,24 @@ public final class EliminationEnforcer {
         }
         EliminationMode mode = settings.get().rules().elimination().mode();
         switch (mode) {
-            case BAN -> kick(player);
+            case BAN -> kick(player, record);
             case SPECTATOR -> lockInSpectator(player);
             case RESPAWN -> { } // RESPAWN never eliminates; an eliminated record here stems from another mode
         }
     }
 
     /** Kicks next tick, so it never happens in the middle of another event. */
-    public void kick(Player player) {
+    public void kick(Player player, PlayerRecord record) {
         Bukkit.getScheduler().runTask(plugin, () -> {
-            if (player.isOnline()) player.kick(messages.component(ELIMINATED_JOIN_MESSAGE, Map.of()));
+            if (player.isOnline()) player.kick(banMessage(record));
         });
+    }
+
+    /** What an eliminated player sees when they are kicked or can't join. */
+    Component banMessage(PlayerRecord record) {
+        return settings.get().eliminationTimer().left(record, Instant.now())
+                .map(left -> messages.component("eliminatedJoinTemporary", Map.of("%time%", left)))
+                .orElseGet(() -> messages.component("eliminatedJoin", Map.of()));
     }
 
     private void lockInSpectator(Player player) {

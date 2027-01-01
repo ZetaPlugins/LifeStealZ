@@ -18,6 +18,7 @@ massReviveError: "&cEr is een fout opgetreden bij het tot leven wekken van alle 
 reviveMaxReached: "&cDeze speler is al %amount% keer tot leven gewekt!"
 onlyReviveElimPlayers: "&cJe kunt alleen uitgeschakelde spelers tot leven wekken!"
 eliminatedJoin: "&cJe hebt geen hartjes meer over!"
+eliminatedJoinTemporary: "&cJe hebt geen hartjes meer over! &7Je kunt weer meedoen over &c%time%&7."
 eliminationAnnouncement: "&c%player% &7 is uitgeschakeld door &c%killer%&7!"
 eliminateionAnnouncementNature: "&c%player% &7 is uitgeschakeld!"
 setHeartsConfirmSingle: "&7Succesvol &c%player%'s &7hartjes ingesteld op &c%amount%

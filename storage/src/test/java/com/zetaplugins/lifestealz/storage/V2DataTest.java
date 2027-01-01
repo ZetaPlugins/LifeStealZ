@@ -70,4 +70,12 @@ class V2DataTest {
         assertThat(PlayerCsv.format(record)).isEqualTo(OLD + ",Old,14.0,2,0,0,0,1000");
         assertThat(PlayerCsv.parse(PlayerCsv.format(record))).isEqualTo(record);
     }
+
+    @Test
+    void csvKeepsTheEliminationTime() {
+        PlayerRecord record = new PlayerRecord(OLD, "Old", Health.ZERO, 2, Instant.ofEpochMilli(1000), Instant.ofEpochMilli(5000));
+
+        assertThat(PlayerCsv.format(record)).isEqualTo(OLD + ",Old,0.0,2,0,0,0,1000,5000");
+        assertThat(PlayerCsv.parse(PlayerCsv.format(record))).isEqualTo(record);
+    }
 }

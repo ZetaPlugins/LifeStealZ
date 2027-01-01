@@ -42,6 +42,13 @@ public final class SchemaMigrator {
                         statement.executeUpdate("ALTER TABLE hearts ADD COLUMN firstJoin BIGINT DEFAULT 0");
                     }
                 }
+            },
+            // 2: when a player was eliminated. 0 if they aren't or it is unknown, which is also what v2 leaves it at.
+            (connection, dialect) -> {
+                if (columnExists(connection, "hearts", "eliminatedAt")) return;
+                try (Statement statement = connection.createStatement()) {
+                    statement.executeUpdate("ALTER TABLE hearts ADD COLUMN eliminatedAt BIGINT NOT NULL DEFAULT 0");
+                }
             }
     );
 

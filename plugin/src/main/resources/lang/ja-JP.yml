@@ -19,6 +19,7 @@ reviveMaxReached: "&cこのプレイヤーは既に %amount% 回復活済みで�
 onlyReviveElimPlayers: "&c排除されたプレイヤーのみ復活可能です！"
 reviveBossbarTitle: "&c%target% を復活中 &7&l| &r&3残り時間: &remainingH&:&remainingM&:&remainingS& &7&l| &r&6X: &locationX& Y: &locationY& Z: &locationZ&"
 eliminatedJoin: "&cあなたは残りハートがありません！"
+eliminatedJoinTemporary: "&cあなたは残りハートがありません！ &7&c%time% &7後に再参加できます。"
 eliminationAnnouncement: "&c%player% &7は &c%killer% &7により排除されました！"
 eliminateionAnnouncementNature: "&c%player% &7は排除されました！"
 setHeartsConfirmSingle: "&7&c%player% &7のハートを &c%amount% &7に設定しました"

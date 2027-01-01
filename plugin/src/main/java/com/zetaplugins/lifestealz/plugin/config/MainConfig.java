@@ -51,6 +51,7 @@ public class MainConfig {
     @ConfigSection
     public static class Elimination {
         public EliminationMode mode = EliminationMode.BAN;
+        // duration is not mapped, as it may be a text or a number; see SettingsMapper#toEliminationTimer
         public boolean announce = true;
         public boolean rewardKiller = true;
         public List<String> commands = new ArrayList<>();

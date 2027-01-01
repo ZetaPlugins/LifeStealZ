@@ -21,6 +21,7 @@ onlyReviveElimPlayers: "&cВы можете возродить только ун
 reviveBossbarTitle: "&cВозрождение &target& &7&l| &r&3&осталосьH&:&remainingM&:&remainingS&
   осталось &7&l| &r&6X: &locationX& Y: &locationY& Z: &locationZ&"
 eliminatedJoin: "&cУ вас не осталось сердец!"
+eliminatedJoinTemporary: "&cУ вас не осталось сердец! &7Вы сможете вернуться через &c%time%&7."
 eliminationAnnouncement: "&c%player% &7был уничтожен игроком &c%killer%&7!"
 eliminateionAnnouncementNature: "&c%player% &7был уничтожен!"
 setHeartsConfirmSingle: "&7Количество сердец для &c%player% &7теперь &c%amount%"

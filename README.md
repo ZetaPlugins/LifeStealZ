@@ -26,7 +26,7 @@ Drop it in your plugins folder and your lifesteal server is ready to play. If yo
 
 - **Heart items** you can withdraw, craft, drop and trade
 - **Revive Beacons** with lasers, particles and an optional boss bar
-- **Your choice of elimination:** ban players, make them spectators or let them respawn
+- **Your choice of elimination:** ban players, make them spectators or let them respawn. Bans and spectating can end on their own after a time you set
 - **Grace periods** for new players, or for the whole server at the start of a season
 - **Alt account detection** to spot heart farming
 - **Heart gain cooldowns** to slow down kill streaks

@@ -21,6 +21,7 @@ onlyReviveElimPlayers: "&cDu kannst nur eliminierte Spieler wiederbeleben!"
 reviveBossbarTitle: "&c&target& wird wiederbelebt &7&l| &r&3&remainingH&:&remainingM&:&remainingS&
   übrig &7&l| &r&6X: &locationX& Y: &locationY& Z: &locationZ&"
 eliminatedJoin: "&cDu hast keine Herzen mehr!"
+eliminatedJoinTemporary: "&cDu hast keine Herzen mehr! &7Du kannst in &c%time% &7wieder beitreten."
 eliminationAnnouncement: "&c%player% &7wurde von &c%killer%&7 eliminiert!"
 eliminateionAnnouncementNature: "&c%player% &7wurde eliminiert!"
 setHeartsConfirmSingle: "&7Erfolgreich &c%player%'s &7Herzen auf &c%amount% Herzen

@@ -18,6 +18,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -75,9 +76,9 @@ public final class EffectExecutor {
             case Heal heal -> online(heal.player()).ifPresent(p -> PlayerHealth.heal(p, heal.amount()));
             case RecordHeartGain gain -> cooldowns.record(gain.player(), gain.at());
             case DropHearts drop -> dropHearts(drop, scene);
-            case Eliminate eliminate -> change(eliminate.player(), PlayerRecord::eliminated, record -> {
+            case Eliminate eliminate -> change(eliminate.player(), r -> r.eliminated(Instant.now()), record -> {
                 // SPECTATOR is applied when the player respawns (see SessionListener).
-                if (eliminate.mode() == EliminationMode.BAN) online(eliminate.player()).ifPresent(enforcer::kick);
+                if (eliminate.mode() == EliminationMode.BAN) online(eliminate.player()).ifPresent(p -> enforcer.kick(p, record));
             });
             case Message message -> online(message.recipient())
                     .ifPresent(p -> messages.send(p, message.key(), message.placeholders()));

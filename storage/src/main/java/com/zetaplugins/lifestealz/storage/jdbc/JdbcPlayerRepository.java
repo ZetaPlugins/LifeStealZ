@@ -19,7 +19,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 public final class JdbcPlayerRepository implements PlayerRepository {
-    private static final String SELECT = "SELECT uuid, name, maxhp, hasbeenRevived, firstJoin FROM hearts";
+    private static final String SELECT = "SELECT uuid, name, maxhp, hasbeenRevived, firstJoin, eliminatedAt FROM hearts";
 
     private final Database database;
     private final String upsert;
@@ -101,7 +101,7 @@ public final class JdbcPlayerRepository implements PlayerRepository {
 
     @Override
     public int reviveAll(RevivePolicy policy) {
-        String sql = "UPDATE hearts SET maxhp = ?, hasbeenRevived = hasbeenRevived + 1 WHERE maxhp <= 0"
+        String sql = "UPDATE hearts SET maxhp = ?, hasbeenRevived = hasbeenRevived + 1, eliminatedAt = 0 WHERE maxhp <= 0"
                 + (policy.isUnlimited() ? "" : " AND hasbeenRevived < ?");
         try (Connection c = database.connection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setDouble(1, policy.reviveHealth().points());
@@ -165,6 +165,7 @@ public final class JdbcPlayerRepository implements PlayerRepository {
         ps.setDouble(3, r.maxHealth().points());
         ps.setInt(4, r.timesRevived());
         ps.setLong(5, r.firstJoin().toEpochMilli());
+        ps.setLong(6, r.eliminatedAt().toEpochMilli());
     }
 
     /** Maps a row, tolerating v2 quirks: fractional/negative maxhp and missing firstJoin (0). */
@@ -175,7 +176,8 @@ public final class JdbcPlayerRepository implements PlayerRepository {
                 rs.getString("name"),
                 Health.ofPoints(points),
                 Math.max(0, rs.getInt("hasbeenRevived")),
-                Instant.ofEpochMilli(rs.getLong("firstJoin"))
+                Instant.ofEpochMilli(rs.getLong("firstJoin")),
+                Instant.ofEpochMilli(rs.getLong("eliminatedAt"))
         );
     }
 }

@@ -19,6 +19,7 @@ massReviveError: "&cUne erreur s'est produite lors de la réanimation de tous le
 reviveMaxReached: "&cCe joueur a déjà été ressusciter %amount% fois!"
 onlyReviveElimPlayers: "&cVous ne pouvez ressusciter que les joueurs éliminés!"
 eliminatedJoin: "&cIl ne vous reste plus de cœur!"
+eliminatedJoinTemporary: "&cIl ne vous reste plus de cœur! &7Vous pourrez revenir dans &c%time%&7."
 eliminationAnnouncement: "&c%player% &7a été éliminé par &c%killer%&7!"
 eliminateionAnnouncementNature: "&c%player% &7a été éliminé!"
 setHeartsConfirmSingle: "&c%player% a maintenant &c%amount% cœurs avec succès"

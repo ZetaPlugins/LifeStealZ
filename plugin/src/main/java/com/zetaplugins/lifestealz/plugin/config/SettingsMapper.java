@@ -1,10 +1,13 @@
 package com.zetaplugins.lifestealz.plugin.config;
 
 import com.zetaplugins.lifestealz.core.Health;
+import com.zetaplugins.lifestealz.core.player.EliminationTimer;
 import com.zetaplugins.lifestealz.core.settings.LifestealSettings;
 import com.zetaplugins.lifestealz.core.settings.LifestealSettings.*;
+import com.zetaplugins.lifestealz.plugin.command.DurationParser;
 import com.zetaplugins.lifestealz.storage.StorageSettings;
 import com.zetaplugins.lifestealz.storage.jdbc.Dialect;
+import org.bukkit.configuration.ConfigurationSection;
 
 import java.nio.file.Path;
 import java.time.Duration;
@@ -40,6 +43,20 @@ public final class SettingsMapper {
                 new Protection(c.gracePeriod.loseHearts, c.gracePeriod.gainHearts),
                 new Protection(c.bypass.loseHearts, c.bypass.gainHearts)
         );
+    }
+
+    /**
+     * Reads config.yml directly, because {@link MainConfig} can't have a setting that is either a text like "7d" or a
+     * number of seconds without quotes.
+     *
+     * @throws IllegalArgumentException with a message fit for the console if the duration is invalid
+     */
+    public static EliminationTimer toEliminationTimer(ConfigurationSection config, Health returnHealth) {
+        String text = config.getString("elimination.duration", "0").trim();
+        Duration duration = text.equals("0") ? Duration.ZERO : DurationParser.parse(text)
+                .orElseThrow(() -> new IllegalArgumentException("config.yml: elimination.duration must be a time like "
+                        + "\"12h\" or \"7d\", or \"0\" for no limit (is \"" + text + "\")"));
+        return new EliminationTimer(duration, returnHealth);
     }
 
     public static StorageSettings toStorage(StorageConfig c, Path dataFolder) {

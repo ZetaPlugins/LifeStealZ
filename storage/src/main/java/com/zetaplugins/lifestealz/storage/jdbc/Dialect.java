@@ -26,7 +26,7 @@ public enum Dialect {
         }
     };
 
-    static final String[] COLUMNS = {"uuid", "name", "maxhp", "hasbeenRevived", "firstJoin"};
+    static final String[] COLUMNS = {"uuid", "name", "maxhp", "hasbeenRevived", "firstJoin", "eliminatedAt"};
 
     private final String driverClass;
 

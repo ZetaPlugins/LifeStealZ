@@ -24,6 +24,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import java.util.logging.Level;
@@ -177,23 +178,32 @@ public final class PlayerStore implements AutoCloseable {
      * @return the new records of all players that were changed
      */
     public CompletableFuture<List<PlayerRecord>> modifyAll(UnaryOperator<PlayerRecord> change) {
-        return submit(() -> {
-            List<PlayerRecord> changed = new ArrayList<>();
-            repository.forEach(stored -> {
-                if (sessions.containsKey(stored.id())) return; // the session is newer
-                PlayerRecord after = checked(stored.id(), change.apply(stored));
-                if (after != stored) changed.add(after);
-            });
-            for (UUID id : sessions.keySet()) {
-                sessions.computeIfPresent(id, (key, current) -> {
-                    PlayerRecord after = checked(key, change.apply(current));
-                    if (after != current) changed.add(after);
-                    return after;
-                });
-            }
-            repository.saveAll(changed);
-            return List.copyOf(changed);
+        return submit(() -> modifyEach(repository::forEach, change));
+    }
+
+    /** Like {@link #modifyAll}, but only for eliminated players. */
+    public CompletableFuture<List<PlayerRecord>> modifyEliminated(UnaryOperator<PlayerRecord> change) {
+        return submit(() -> modifyEach(repository.eliminated()::forEach,
+                player -> player.isEliminated() ? change.apply(player) : player));
+    }
+
+    /** @param stored passes on the stored players to change; those with a session are changed there instead */
+    private List<PlayerRecord> modifyEach(Consumer<Consumer<PlayerRecord>> stored, UnaryOperator<PlayerRecord> change) {
+        List<PlayerRecord> changed = new ArrayList<>();
+        stored.accept(player -> {
+            if (sessions.containsKey(player.id())) return; // the session is newer
+            PlayerRecord after = checked(player.id(), change.apply(player));
+            if (after != player) changed.add(after);
         });
+        for (UUID id : sessions.keySet()) {
+            sessions.computeIfPresent(id, (key, current) -> {
+                PlayerRecord after = checked(key, change.apply(current));
+                if (after != current) changed.add(after);
+                return after;
+            });
+        }
+        repository.saveAll(changed);
+        return List.copyOf(changed);
     }
 
     public CompletableFuture<List<String>> names() {

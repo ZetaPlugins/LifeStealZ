@@ -21,6 +21,7 @@ massReviveError: "&cHiba történt az összes játékos újraélesztésekor: %er
 reviveMaxReached: "&cEz a játékos már újra lett élesztve %amount% -szor/szer/ször!"
 onlyReviveElimPlayers: "&cCsak kivégzett játékosokat tudsz újraéleszteni!"
 eliminatedJoin: "&cNem maradt már több szíved!"
+eliminatedJoinTemporary: "&cNem maradt már több szíved! &7Ennyi idő múlva csatlakozhatsz újra: &c%time%&7."
 eliminationAnnouncement: "&c%player% &7 ki lett végezve &c%killer%&7 által!"
 eliminateionAnnouncementNature: "&c%player% &7 ki lett végezve!"
 setHeartsConfirmSingle: "&7Sikeresen beállítottad &c%player% &7szíveit &c%amount%

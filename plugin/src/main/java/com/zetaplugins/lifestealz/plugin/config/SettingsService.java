@@ -30,7 +30,8 @@ public final class SettingsService {
         }
         ItemCatalog items = ItemParser.parse(configService.getConfig("items"));
         ItemValidator.validate(items);
-        current = PluginSettings.from(configService.getSnapshot(MainConfig.class), items, officialPack);
+        current = PluginSettings.from(configService.getSnapshot(MainConfig.class), configService.getConfig("config"),
+                items, officialPack);
     }
 
     /** Written by the build. */

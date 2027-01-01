@@ -24,7 +24,7 @@ class GracePeriodTest {
         MainConfig config = new MainConfig();
         config.gracePeriod.enabled = enabled;
         config.gracePeriod.duration = 60;
-        return PluginSettings.from(config, ItemParser.parse(YamlConfiguration.loadConfiguration(new InputStreamReader(
+        return PluginSettings.from(config, new YamlConfiguration(), ItemParser.parse(YamlConfiguration.loadConfiguration(new InputStreamReader(
                 GracePeriodTest.class.getResourceAsStream("/items.yml"), StandardCharsets.UTF_8))), new Properties());
     }
 

@@ -20,6 +20,7 @@ onlyReviveElimPlayers: "&cSadece elenen oyuncuları canlandırabilirsin!"
 reviveBossbarTitle: "&cCanlandırılıyor: &target& &7&l| &r&3&remainingH&:&remainingM&:&remainingS&
   kaldı &7&l| &r&6X: &locationX& Y: &locationY& Z: &locationZ&"
 eliminatedJoin: "&cHiç kalbin kalmadı!"
+eliminatedJoinTemporary: "&cHiç kalbin kalmadı! &7Tekrar katılabilmen için kalan süre: &c%time%&7."
 eliminationAnnouncement: "&c%player%&7, &c%killer% &7tarafından elendi!"
 eliminateionAnnouncementNature: "&c%player% &7elendi!"
 setHeartsConfirmSingle: "&7%player% &7adlı oyuncunun canı başarıyla &c%amount% &7kalp

@@ -90,7 +90,7 @@ class V2MigrationTest {
 
     /** Loads everything like the plugin does. */
     private PluginSettings settings() {
-        return PluginSettings.from(config(), ItemParser.parse(file("items.yml")), new Properties());
+        return PluginSettings.from(config(), new YamlConfiguration(), ItemParser.parse(file("items.yml")), new Properties());
     }
 
     @Test
@@ -195,6 +195,7 @@ class V2MigrationTest {
         YamlConfiguration defaults = shipped("config.yml");
         List<String> unchanged = defaults.getKeys(true).stream()
                 .filter(key -> !defaults.isConfigurationSection(key) && !key.startsWith("resourcePack."))
+                .filter(key -> !key.equals("elimination.duration")) // new in v3
                 .filter(key -> defaults.get(key).equals(converted.get(key))).toList();
         assertThat(unchanged).isEmpty();
         settings();

@@ -8,6 +8,7 @@ import com.zetaplugins.lifestealz.plugin.item.ItemCatalog;
 import com.zetaplugins.lifestealz.plugin.item.ItemParser;
 import com.zetaplugins.lifestealz.storage.jdbc.Dialect;
 import com.zetaplugins.zetacore.config.ConfigMapper;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
@@ -43,18 +44,18 @@ class SettingsMapperTest {
     @Test
     void shippedItemSettingsMatchFieldDefaults() {
         ItemCatalog items = ItemParser.parse(yaml("items.yml"));
-        assertThat(PluginSettings.from(load("config.yml", MainConfig.class), items, new Properties()).items())
-                .isEqualTo(PluginSettings.from(new MainConfig(), items, new Properties()).items());
+        assertThat(PluginSettings.from(load("config.yml", MainConfig.class), new YamlConfiguration(), items, new Properties()).items())
+                .isEqualTo(PluginSettings.from(new MainConfig(), new YamlConfiguration(), items, new Properties()).items());
     }
 
     @Test
     void withdrawingToEliminationIsNeverPossibleWhenRespawning() {
         MainConfig config = new MainConfig();
         ItemCatalog items = ItemParser.parse(yaml("items.yml"));
-        assertThat(PluginSettings.from(config, items, new Properties()).items().withdrawal().rules().allowElimination()).isTrue();
+        assertThat(PluginSettings.from(config, new YamlConfiguration(), items, new Properties()).items().withdrawal().rules().allowElimination()).isTrue();
 
         config.elimination.mode = EliminationMode.RESPAWN;
-        assertThat(PluginSettings.from(config, items, new Properties()).items().withdrawal().rules().allowElimination()).isFalse();
+        assertThat(PluginSettings.from(config, new YamlConfiguration(), items, new Properties()).items().withdrawal().rules().allowElimination()).isFalse();
     }
 
     @Test
@@ -63,12 +64,12 @@ class SettingsMapperTest {
         config.heartItems.kill = "nope";
         ItemCatalog items = ItemParser.parse(yaml("items.yml"));
 
-        assertThatThrownBy(() -> PluginSettings.from(config, items, new Properties())).hasMessageContaining("heartItems.kill").hasMessageContaining("nope");
+        assertThatThrownBy(() -> PluginSettings.from(config, new YamlConfiguration(), items, new Properties())).hasMessageContaining("heartItems.kill").hasMessageContaining("nope");
     }
 
     @Test
     void shippedConfigValues() {
-        PluginSettings settings = PluginSettings.from(load("config.yml", MainConfig.class), ItemParser.parse(yaml("items.yml")), new Properties());
+        PluginSettings settings = PluginSettings.from(load("config.yml", MainConfig.class), new YamlConfiguration(), ItemParser.parse(yaml("items.yml")), new Properties());
         LifestealSettings rules = settings.rules();
 
         assertThat(rules.hearts().start()).isEqualTo(Health.ofHearts(10));
@@ -95,6 +96,34 @@ class SettingsMapperTest {
         assertThat(rules.elimination().mode()).isEqualTo(EliminationMode.SPECTATOR);
         assertThat(rules.elimination().commands()).containsExactly("say &player& is out");
         assertThat(rules.heartGainCooldown().duration()).isEqualTo(Duration.ofSeconds(30));
+    }
+
+    @Test
+    void eliminationsLastUntilRevivedByDefault() {
+        assertThat(eliminationDuration(yaml("config.yml"))).isEqualTo(Duration.ZERO);
+        assertThat(eliminationDuration(new YamlConfiguration())).isEqualTo(Duration.ZERO);
+    }
+
+    @Test
+    void readsEliminationDurationWithAndWithoutQuotes() throws InvalidConfigurationException {
+        assertThat(eliminationDuration("\"1d12h\"")).isEqualTo(Duration.ofHours(36));
+        assertThat(eliminationDuration("7d")).isEqualTo(Duration.ofDays(7));
+        assertThat(eliminationDuration("3600")).isEqualTo(Duration.ofHours(1));
+        assertThat(eliminationDuration("0")).isEqualTo(Duration.ZERO);
+        assertThatThrownBy(() -> eliminationDuration("a week"))
+                .hasMessageContaining("elimination.duration").hasMessageContaining("a week");
+        assertThatThrownBy(() -> eliminationDuration("-1")).hasMessageContaining("elimination.duration");
+    }
+
+    private static Duration eliminationDuration(String value) throws InvalidConfigurationException {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.loadFromString("elimination:\n  duration: " + value);
+        ConfigMapper.map(yaml, MainConfig.class); // must not fail either
+        return eliminationDuration(yaml);
+    }
+
+    private static Duration eliminationDuration(YamlConfiguration yaml) {
+        return SettingsMapper.toEliminationTimer(yaml, Health.ofHearts(1)).duration();
     }
 
     @Test

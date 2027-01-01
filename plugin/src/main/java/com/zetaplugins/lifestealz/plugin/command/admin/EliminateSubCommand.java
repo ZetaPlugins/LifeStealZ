@@ -20,6 +20,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
@@ -64,7 +65,7 @@ final class EliminateSubCommand implements SubCommand {
 
         support.whenDone(sender, editor.edit(target, record -> {
             if (record.isEliminated()) return record;
-            return respawn ? record.withMaxHealth(rules.hearts().revive()) : record.eliminated();
+            return respawn ? record.withMaxHealth(rules.hearts().revive()) : record.eliminated(Instant.now());
         }), result -> {
             if (!result.known()) {
                 support.sendNotFound(sender, result.ambiguous());

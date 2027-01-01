@@ -105,7 +105,7 @@ public final class WithdrawHeartCommand extends BaseCommand {
 
     /** The hearts are dropped with everything else, as the player can't use them anymore. */
     private void eliminate(Player player, ItemStack item, int hearts, PluginSettings current) {
-        storage.players().update(player.getUniqueId(), PlayerRecord::eliminated).ifPresent(eliminated -> {
+        storage.players().update(player.getUniqueId(), r -> r.eliminated(Instant.now())).ifPresent(eliminated -> {
             Inventories.dropEverything(player);
             for (int left = hearts; left > 0; left -= item.getMaxStackSize()) {
                 player.getWorld().dropItem(player.getLocation(), item.asQuantity(Math.min(left, item.getMaxStackSize())));

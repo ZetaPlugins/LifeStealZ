@@ -94,6 +94,8 @@ public final class Messages {
     public static String display(Object value) {
         if (value instanceof Duration d) {
             long seconds = Math.max(0, (d.toMillis() + 999) / 1000);
+            long days = seconds / 86400;
+            if (days > 0) return days + "d " + (seconds % 86400) / 3600 + "h " + (seconds % 3600) / 60 + "m";
             long h = seconds / 3600, m = (seconds % 3600) / 60, s = seconds % 60;
             if (h > 0) return h + "h " + m + "m " + s + "s";
             if (m > 0) return m + "m " + s + "s";
