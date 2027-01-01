@@ -23,6 +23,8 @@ defaultheart: # <- This is the item id that can be used in recipes and for permi
     # Only for items with the type "heart":
     # - "heart", "hardcore_heart", "golden_heart", "poisoned_heart", "withered_heart" or "frozen_heart" for the hearts of the health bar
     # - "crystal_heart", "broken_heart", "soul_heart" or "shiny_golden_heart"
+    # Only for items with the type "revive":
+    # - "revive_crystal", "revive_ankh" or "revive_feather"
     # Only for items with the type "revivebeacon":
     # - "revive_beacon", "revive_beacon_arrow", "revive_beacon_phoenix", "revive_beacon_skull" or "revive_beacon_hourglass"
     # For all items:

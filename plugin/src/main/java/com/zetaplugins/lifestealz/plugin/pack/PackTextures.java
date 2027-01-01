@@ -13,6 +13,7 @@ public final class PackTextures {
     public static final List<String> HEARTS = List.of(
             "heart", "hardcore_heart", "golden_heart", "poisoned_heart", "withered_heart", "frozen_heart",
             "crystal_heart", "broken_heart", "soul_heart", "shiny_golden_heart");
+    public static final List<String> REVIVES = List.of("revive_crystal", "revive_ankh", "revive_feather");
     public static final List<String> REVIVE_BEACONS = List.of(
             "revive_beacon", "revive_beacon_arrow", "revive_beacon_phoenix", "revive_beacon_skull", "revive_beacon_hourglass");
 
@@ -25,7 +26,8 @@ public final class PackTextures {
         return switch (type) {
             case HEART -> HEARTS;
             case REVIVE_BEACON -> REVIVE_BEACONS;
-            case REVIVE, NONE, NON_USABLE -> List.of();
+            case REVIVE -> REVIVES;
+            case NONE, NON_USABLE -> List.of();
         };
     }
 
@@ -45,7 +47,7 @@ public final class PackTextures {
         if (key == null) throw new IllegalArgumentException("'" + raw + "' is not a valid texture");
         if (!key.getNamespace().equals(NAMESPACE) || namesFor(type).contains(key.getKey())) return Optional.of(key);
 
-        boolean exists = HEARTS.contains(key.getKey()) || REVIVE_BEACONS.contains(key.getKey());
+        boolean exists = HEARTS.contains(key.getKey()) || REVIVES.contains(key.getKey()) || REVIVE_BEACONS.contains(key.getKey());
         List<String> options = new ArrayList<>(List.of(NONE));
         options.addAll(namesFor(type));
         throw new IllegalArgumentException((exists

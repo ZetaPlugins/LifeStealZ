@@ -32,7 +32,7 @@ class PackTest {
     @Test
     void namesMatchThePack() throws IOException {
         assertThat(itemModels("assets/lifestealz/items")).containsExactlyInAnyOrderElementsOf(
-                Stream.concat(PackTextures.HEARTS.stream(), PackTextures.REVIVE_BEACONS.stream()).toList());
+                Stream.of(PackTextures.HEARTS, PackTextures.REVIVES, PackTextures.REVIVE_BEACONS).flatMap(List::stream).toList());
     }
 
     @Test
@@ -72,6 +72,8 @@ class PackTest {
     @Test
     void texturesOnlyFitTheirItemType() {
         assertThat(PackTextures.parse("revive_beacon_skull", ItemType.REVIVE_BEACON)).isPresent();
+        assertThat(PackTextures.parse("revive_crystal", ItemType.REVIVE)).isPresent();
+        assertThatThrownBy(() -> PackTextures.parse("revive_crystal", ItemType.REVIVE_BEACON)).hasMessageContaining("\"revivebeacon\"");
         assertThatThrownBy(() -> PackTextures.parse("broken_heart", ItemType.REVIVE_BEACON))
                 .hasMessageContaining("broken_heart").hasMessageContaining("\"revivebeacon\"").hasMessageContaining("revive_beacon_skull");
         assertThatThrownBy(() -> PackTextures.parse("revive_beacon", ItemType.HEART)).hasMessageContaining("\"heart\"");
