@@ -26,11 +26,15 @@ public final class ParticipantFactory {
         this.cooldowns = cooldowns;
     }
 
+    /**
+     * @param player an NPC if the player has logged out during combat
+     * @param record the player's own data, also for an NPC
+     */
     public Participant of(Player player, PlayerRecord record, Instant now) {
         PluginSettings s = settings.get();
         return new Participant(
                 record.id(),
-                player.getName(),
+                record.name(),
                 record.maxHealth(),
                 healthCap(player, s.rules().hearts().max()),
                 inGracePeriod(record, now, s),
