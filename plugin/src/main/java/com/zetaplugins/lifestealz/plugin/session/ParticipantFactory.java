@@ -9,6 +9,7 @@ import com.zetaplugins.zetacore.di.annotation.Service;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.PermissionAttachmentInfo;
 
+import java.time.Duration;
 import java.time.Instant;
 
 /** Captures what the core rules need to know about a player, from permissions and in-memory state. */
@@ -57,7 +58,13 @@ public final class ParticipantFactory {
     }
 
     public static boolean inGracePeriod(PlayerRecord record, Instant now, PluginSettings s) {
-        if (!s.gracePeriodEnabled() || record.firstJoin().equals(Instant.EPOCH)) return false;
-        return now.isBefore(record.firstJoin().plus(s.gracePeriodDuration()));
+        return !gracePeriodLeft(record, now, s).isZero();
+    }
+
+    /** @return zero if the player is not in their grace period */
+    public static Duration gracePeriodLeft(PlayerRecord record, Instant now, PluginSettings s) {
+        if (!s.gracePeriodEnabled() || record.firstJoin().equals(Instant.EPOCH)) return Duration.ZERO;
+        Duration left = Duration.between(now, record.firstJoin().plus(s.gracePeriodDuration()));
+        return left.isNegative() ? Duration.ZERO : left;
     }
 }

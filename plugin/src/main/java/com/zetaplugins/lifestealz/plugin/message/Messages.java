@@ -74,7 +74,8 @@ public final class Messages {
                 .toArray(Replaceable<?>[]::new);
     }
 
-    static String display(Object value) {
+    /** How a value is shown to players, e.g. "1m 30s" for a {@link Duration}. */
+    public static String display(Object value) {
         if (value instanceof Duration d) {
             long seconds = Math.max(0, (d.toMillis() + 999) / 1000);
             long h = seconds / 3600, m = (seconds % 3600) / 60, s = seconds % 60;

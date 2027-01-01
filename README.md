@@ -489,7 +489,13 @@ If you are using [PlaceholderAPI](https://www.spigotmc.org/resources/placeholder
 - **%lifestealz_health%** - The current health, that the player has (half hearts rounded up)
 - **%lifestealz_revived%** - The amount of times a player has been revived
 - **%lifestealz_isInGracePeriod%** - If the player is in the grace period
-- **%lifestealz_gracePeriodRemaining%** - The remaining time of the grace period in seconds
+- **%lifestealz_gracePeriodRemaining%** - The remaining time of the grace period, e.g. "1m 30s" (-1 if grace periods are disabled)
+- **%lifestealz_heartCooldown%** - The time until the player can use a heart item again, e.g. "1m 30s"
+- **%lifestealz_hasBypass%** - If the player has the bypass permission (and it is enabled)
+- **%lifestealz_maxrevives%** - How often a player can be revived (-1 if unlimited)
+- **%lifestealz_name%** - The name of the player
+
+These placeholders only work for players who are online.
 
 <br>
 

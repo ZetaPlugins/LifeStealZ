@@ -19,11 +19,12 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.time.Duration;
 import java.time.Instant;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Applies heart items to the player using them. */
 @Service
@@ -38,7 +39,8 @@ public final class HeartConsumer {
     private final ItemStacks stacks;
     private final ItemAccess access;
     private final Messages messages;
-    private final Map<UUID, Instant> lastUse = new HashMap<>();
+    /** Placeholders may read this from other threads. */
+    private final Map<UUID, Instant> lastUse = new ConcurrentHashMap<>();
 
     public HeartConsumer(JavaPlugin plugin, StorageService storage, SettingsService settings,
                          ParticipantFactory participants, ItemStacks stacks, ItemAccess access, Messages messages) {
@@ -100,8 +102,15 @@ public final class HeartConsumer {
         ItemSettings.HeartConsumption rules = current.items().heartUse();
         if (participants.hasBypass(player) && !rules.withBypass()) return "noHeartUseWithBypass";
         if (ParticipantFactory.inGracePeriod(record, now, current) && !rules.inGracePeriod()) return "noHeartUseInGracePeriod";
-        Instant last = lastUse.get(player.getUniqueId());
-        return last != null && now.isBefore(last.plus(rules.cooldown())) ? "heartconsumeCooldown" : null;
+        return cooldownLeft(player.getUniqueId(), now).isZero() ? null : "heartconsumeCooldown";
+    }
+
+    /** @return time until the player can use a heart again, or zero if they can */
+    public Duration cooldownLeft(UUID player, Instant now) {
+        Instant last = lastUse.get(player);
+        if (last == null) return Duration.ZERO;
+        Duration left = Duration.between(now, last.plus(settings.get().items().heartUse().cooldown()));
+        return left.isNegative() ? Duration.ZERO : left;
     }
 
     /** The client animates the totem it believes to be holding, so the real inventory stays untouched. */

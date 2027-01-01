@@ -52,7 +52,7 @@
         <mysql.version>9.2.0</mysql.version>
         <testcontainers.version>2.0.5</testcontainers.version>
         <paper.version>1.21.4-R0.1-SNAPSHOT</paper.version>
-        <zetacore.version>3.1.0</zetacore.version>
+        <zetacore.version>3.1.1</zetacore.version>
         <mcrun.version>1.0.1</mcrun.version>
     </properties>
 
