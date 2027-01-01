@@ -72,6 +72,16 @@ Yours is missing, or something sounds off? [Help translate LifeStealZ](https://t
 
 You need **Paper** or **Purpur** (or any other fork of Paper) for Minecraft **1.21.4 or newer**.
 
+### Why not Spigot?
+
+LifeStealZ is built on Paper's API, which is more modern than Spigot's. It gives us better text formatting, items, events and resource pack handling, so we can spend our time on features instead of workarounds for older server software.
+
+Still on Spigot? We recommend **switching to [Paper](https://papermc.io/downloads/paper)**. It's faster, actively developed and runs almost all Spigot plugins, so you can usually keep your setup as it is:
+
+1. Back up your server.
+2. Replace your Spigot jar with the Paper jar for the same Minecraft version.
+3. Start the server. Your worlds, plugins and configs stay in place.
+
 <details>
 <summary><b>Commands and permissions</b></summary>
 
