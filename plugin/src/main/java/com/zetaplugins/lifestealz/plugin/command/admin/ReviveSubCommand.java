@@ -86,7 +86,7 @@ final class ReviveSubCommand implements SubCommand {
     private void reviveOne(CommandSender sender, String name, RevivePolicy policy) {
         support.whenDone(sender, editor.edit(name, policy::apply), result -> {
             if (!result.known()) {
-                support.messages().send(sender, "noPlayerData", Map.of());
+                support.sendNotFound(sender, result.ambiguous());
                 return;
             }
             if (result.unchanged().isPresent()) {

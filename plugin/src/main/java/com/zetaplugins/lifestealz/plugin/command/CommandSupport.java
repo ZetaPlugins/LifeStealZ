@@ -5,12 +5,16 @@ import com.zetaplugins.lifestealz.plugin.StorageService;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
 import com.zetaplugins.lifestealz.plugin.session.EliminationEnforcer;
 import com.zetaplugins.zetacore.di.annotation.Service;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -53,6 +57,24 @@ public final class CommandSupport {
                 else onSuccess.accept(value);
             });
         });
+    }
+
+    /**
+     * Tells the sender why a name didn't lead to a single player.
+     *
+     * @param ambiguous the players sharing the name, or empty if the player is unknown
+     */
+    public void sendNotFound(CommandSender sender, List<PlayerRecord> ambiguous) {
+        if (ambiguous.isEmpty()) {
+            messages.send(sender, "noPlayerData", Map.of());
+            return;
+        }
+        messages.send(sender, "ambiguousPlayer", Map.of("%player%", ambiguous.getFirst().name()));
+        for (PlayerRecord player : ambiguous) {
+            String id = player.id().toString();
+            sender.sendMessage(Component.text("- " + id, NamedTextColor.GRAY)
+                    .clickEvent(ClickEvent.copyToClipboard(id)));
+        }
     }
 
     public void onServerThread(Runnable action) {

@@ -19,8 +19,11 @@ public interface PlayerRepository {
 
     Optional<PlayerRecord> find(UUID id);
 
-    /** Case-insensitive lookup by last known name. */
-    Optional<PlayerRecord> findByName(String name);
+    /**
+     * Case-insensitive lookup by last known name. Several players can have the same one: someone who
+     * changed their name keeps the old one here until they join again, even if it was taken by another player.
+     */
+    List<PlayerRecord> findByName(String name);
 
     /** Insert or fully overwrite. */
     void save(PlayerRecord record);

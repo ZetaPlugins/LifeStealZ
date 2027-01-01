@@ -35,8 +35,18 @@ public final class JdbcPlayerRepository implements PlayerRepository {
     }
 
     @Override
-    public Optional<PlayerRecord> findByName(String name) {
-        return queryOne(SELECT + " WHERE LOWER(name) = LOWER(?)", name);
+    public List<PlayerRecord> findByName(String name) {
+        String sql = SELECT + " WHERE LOWER(name) = LOWER(?)";
+        List<PlayerRecord> result = new ArrayList<>();
+        try (Connection c = database.connection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, name);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) result.add(map(rs));
+            }
+        } catch (SQLException e) {
+            throw new StorageException("Query failed: " + sql, e);
+        }
+        return result;
     }
 
     @Override

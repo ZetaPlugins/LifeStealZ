@@ -111,7 +111,7 @@ final class GracePeriodSubCommand implements SubCommand {
     private void apply(CommandSender sender, String target, String successKey, UnaryOperator<PlayerRecord> change) {
         support.whenDone(sender, editor.edit(target, change), result -> {
             if (!result.known()) {
-                support.messages().send(sender, "noPlayerData", Map.of());
+                support.sendNotFound(sender, result.ambiguous());
             } else if (result.changed().size() == 1) {
                 support.messages().send(sender, successKey + "OnePlayer",
                         Map.of("%player%", result.changed().getFirst().name()));

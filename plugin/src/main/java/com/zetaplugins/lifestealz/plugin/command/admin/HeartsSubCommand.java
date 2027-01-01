@@ -83,11 +83,16 @@ final class HeartsSubCommand implements SubCommand {
         adjust(ctx.getSender(), target, new HeartAdjustment(operation, Health.ofHearts(amount)));
     }
 
-    private void get(CommandSender sender, String name) {
-        support.whenDone(sender, storage.players().findByName(name), found -> found.ifPresentOrElse(
-                player -> support.messages().send(sender, "getHearts",
-                        Map.of("%player%", player.name(), "%amount%", player.maxHealth().hearts())),
-                () -> support.messages().send(sender, "noPlayerData", Map.of())));
+    private void get(CommandSender sender, String nameOrId) {
+        support.whenDone(sender, storage.players().lookup(nameOrId), found -> {
+            if (found.size() != 1) {
+                support.sendNotFound(sender, found);
+                return;
+            }
+            PlayerRecord player = found.getFirst();
+            support.messages().send(sender, "getHearts",
+                    Map.of("%player%", player.name(), "%amount%", player.maxHealth().hearts()));
+        });
     }
 
     private void adjust(CommandSender sender, String target, HeartAdjustment adjustment) {
@@ -98,7 +103,7 @@ final class HeartsSubCommand implements SubCommand {
                         : record.withMaxHealth(adjustment.applyTo(record.maxHealth()))
         ), result -> {
             if (!result.known()) {
-                support.messages().send(sender, "noPlayerData", Map.of());
+                support.sendNotFound(sender, result.ambiguous());
                 return;
             }
             if (result.unchanged().isPresent()) {

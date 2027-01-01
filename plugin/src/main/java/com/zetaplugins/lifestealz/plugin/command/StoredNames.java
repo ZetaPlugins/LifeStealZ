@@ -49,7 +49,7 @@ public final class StoredNames {
 
     private static List<String> complete(List<String> names, String input, String... selectors) {
         List<String> options = new ArrayList<>(List.of(selectors));
-        options.addAll(names);
+        names.stream().distinct().forEach(options::add);
         return CommandUtils.getDisplayOptions(options, input);
     }
 

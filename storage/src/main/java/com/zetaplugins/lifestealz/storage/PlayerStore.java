@@ -124,13 +124,32 @@ public final class PlayerStore implements AutoCloseable {
         });
     }
 
-    public CompletableFuture<Optional<PlayerRecord>> findByName(String name) {
+    /**
+     * Finds the players meant by a name or a full UUID. An online player is certain to own their name, so
+     * they win over offline players. Among offline players the name may be outdated, so all of them are returned.
+     *
+     * @return empty if the player is unknown; more than one if the name is ambiguous
+     */
+    public CompletableFuture<List<PlayerRecord>> lookup(String nameOrId) {
+        Optional<UUID> id = parseId(nameOrId);
+        if (id.isPresent()) return find(id.get()).thenApply(found -> found.stream().toList());
         return submit(() -> {
-            for (PlayerRecord open : sessions.values()) {
-                if (open.name().equalsIgnoreCase(name)) return Optional.of(open);
-            }
-            return repository.findByName(name);
+            List<PlayerRecord> online = sessions.values().stream()
+                    .filter(open -> open.name().equalsIgnoreCase(nameOrId)).toList();
+            if (!online.isEmpty()) return online;
+            return repository.findByName(nameOrId).stream()
+                    .filter(stored -> !sessions.containsKey(stored.id())) // online under another name
+                    .toList();
         });
+    }
+
+    private static Optional<UUID> parseId(String text) {
+        if (text.length() != 36) return Optional.empty(); // UUID.fromString also accepts shortened ids
+        try {
+            return Optional.of(UUID.fromString(text));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
     }
 
     /**

@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.UnaryOperator;
 
-/** Changes the players selected by a command argument: a name, {@code +} (online) or {@code *} (everyone). */
+/** Changes the players selected by a command argument: a name or UUID, {@code +} (online) or {@code *} (everyone). */
 @Service
 public final class PlayerEditor {
     public static final String ONLINE = "+";
@@ -27,15 +27,17 @@ public final class PlayerEditor {
     }
 
     /**
-     * @param known     false if a single player was given and they aren't stored
+     * @param known     false if a single player was given and they aren't stored, or the name is ambiguous
      * @param changed   new records of the changed players
      * @param unchanged the single player that was given, if the change left them untouched
+     * @param ambiguous the players sharing the given name, if there are several; none of them was changed
      */
-    public record Result(boolean known, List<PlayerRecord> changed, Optional<PlayerRecord> unchanged) {
-        static final Result UNKNOWN = new Result(false, List.of(), Optional.empty());
+    public record Result(boolean known, List<PlayerRecord> changed, Optional<PlayerRecord> unchanged,
+                         List<PlayerRecord> ambiguous) {
+        static final Result UNKNOWN = new Result(false, List.of(), Optional.empty(), List.of());
 
         static Result of(List<PlayerRecord> changed) {
-            return new Result(true, changed, Optional.empty());
+            return new Result(true, changed, Optional.empty(), List.of());
         }
     }
 
@@ -49,7 +51,7 @@ public final class PlayerEditor {
         return switch (target) {
             case ONLINE -> CompletableFuture.completedFuture(Result.of(editOnline(change)));
             case EVERYONE -> storage.players().modifyAll(change).thenApply(Result::of);
-            default -> editByName(target, change);
+            default -> editSingle(target, change);
         };
     }
 
@@ -64,10 +66,12 @@ public final class PlayerEditor {
         return changed;
     }
 
-    private CompletableFuture<Result> editByName(String name, UnaryOperator<PlayerRecord> change) {
-        return storage.players().findByName(name).thenCompose(found -> found.isEmpty()
-                ? CompletableFuture.completedFuture(Result.UNKNOWN)
-                : edit(found.get().id(), change));
+    private CompletableFuture<Result> editSingle(String nameOrId, UnaryOperator<PlayerRecord> change) {
+        return storage.players().lookup(nameOrId).thenCompose(found -> switch (found.size()) {
+            case 0 -> CompletableFuture.completedFuture(Result.UNKNOWN);
+            case 1 -> edit(found.getFirst().id(), change);
+            default -> CompletableFuture.completedFuture(new Result(false, List.of(), Optional.empty(), found));
+        });
     }
 
     /** Like {@link #edit(String, UnaryOperator)} for a single player. May be called on any thread. */
@@ -77,7 +81,7 @@ public final class PlayerEditor {
             if (result.isEmpty()) return Result.UNKNOWN;
             PlayerRecord after = result.get();
             return after == before.get()
-                    ? new Result(true, List.of(), Optional.of(after))
+                    ? new Result(true, List.of(), Optional.of(after), List.of())
                     : Result.of(List.of(after));
         });
     }

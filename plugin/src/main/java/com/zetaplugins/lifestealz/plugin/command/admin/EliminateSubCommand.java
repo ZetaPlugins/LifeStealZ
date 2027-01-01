@@ -67,7 +67,7 @@ final class EliminateSubCommand implements SubCommand {
             return respawn ? record.withMaxHealth(rules.hearts().revive()) : record.eliminated();
         }), result -> {
             if (!result.known()) {
-                support.messages().send(sender, "noPlayerData", Map.of());
+                support.sendNotFound(sender, result.ambiguous());
                 return;
             }
             if (result.unchanged().isPresent()) {
