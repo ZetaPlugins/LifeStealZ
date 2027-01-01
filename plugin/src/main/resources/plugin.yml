@@ -3,7 +3,7 @@ version: '${project.version}'
 main: com.zetaplugins.lifestealz.plugin.LifeStealZ
 api-version: '1.21.4'
 author: Kartoffelchipss
-website: https://zetaplugins.com/
+website: https://lifestealz.com/
 description: The Ultimate LifeSteal SMP Plugin!
 softdepend:
   - PlaceholderAPI
