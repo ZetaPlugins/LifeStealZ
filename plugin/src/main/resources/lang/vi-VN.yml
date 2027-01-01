@@ -7,8 +7,6 @@ newVersionAvailable: |-
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cCách sử dụng: %usage%"
 playerNotFound: "&cKhông tìm thấy người chơi!"
-specifyPlayerOrBePlayer: "&cBạn cần chỉ định một người chơi hoặc tự mình trở thành
-  người chơi!"
 noPermissionError: "&cBạn không có quyền sử dụng cái này!"
 noPlayerData: "&cNgười chơi này chưa chơi trên máy chủ này!"
 eliminateSuccess: "&7Bạn đã loại bỏ thành công người chơi &c%player%&7!"
@@ -33,7 +31,6 @@ nextBtn: "&cTiếp theo"
 reviveTitle: "&8Hồi sinh người chơi"
 revivePlayerDesc: "&7Nhấn Vào Nút để hồi sinh người chơi này"
 viewheartsYou: "&7Bạn hiện có &c%amount% &7trái tim!"
-viewheartsOther: "&c%player% &7hiện có &c%amount% &7trái tim!"
 heartconsume: "&7Bạn đã nhận được &c%amount% &7trái tim!"
 heartconsumeCooldown: "&cBạn phải đợi trước khi sử dụng trái tim khác!"
 recipeNotCraftable: "&cVật phẩm này không thể chế tạo được!"

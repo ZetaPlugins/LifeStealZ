@@ -6,14 +6,11 @@ newVersionAvailable: |-
 usageError: "&cИспользованик: %usage%"
 needToBePlayer: "&cВам необходимо быть игроком для выполнения команды!"
 playerNotFound: "&cИгрок не найден!"
-specifyPlayerOrBePlayer: "&cВам необходимо указать никнейм игрока, или самому быть
-  игроком!"
 noPermissionError: "&cУ вас недостаточно прав для использования предмета!"
 noPlayerData: "&cДанный игрок ни разу не заходил на сервер!"
 eliminateSuccess: "&7Вы успешно уничтожили &c%player%&7!"
 reviveSuccess: "&7Вы успешно возродили &c%player%!"
 massReviveSuccess: "&7Вы успешно возродили &c%amount% &7игроков!"
-massReviveError: "&cВозникла ошибка при воскрешении игроков: %error%"
 reviveMaxReached: "&cИгрок уже был возрождён %amount% раз!"
 onlyReviveElimPlayers: "&cВы можете возродить только уничтоженных игроков!"
 reviveBossbarTitle: "&cВозрождение &target& &7&l| &r&3&осталосьH&:&remainingM&:&remainingS&
@@ -50,7 +47,6 @@ nextBtn: "&cДалее"
 reviveTitle: "&8Возродить игрока"
 revivePlayerDesc: "&7Нажмите для возрождения игрока"
 viewheartsYou: "&7Вы имеете &c%amount% &7сердец!"
-viewheartsOther: "&c%player% &7имеет &c%amount% &7сердец!"
 heartconsume: "&7Вы получили &c%amount% &7сердец!"
 heartconsumeCooldown: "&cВы должны подождать перед использованием следующего сердца!"
 recipeNotCraftable: "&cЭтот предмет нельзя создать!"
@@ -92,12 +88,7 @@ gracePeriodSkipSuccess: "&7Период активной защиты для &c%
 gracePeriodResetSuccess: "&7Период активной защиты для &c%playerCount% &7сброшен."
 gracePeriodSkipSuccessOnePlayer: "&7Период активной защиты для &c%player%&7 пропущен."
 gracePeriodResetSuccessOnePlayer: "&7Период активной защиты для &c%player%&7 сброшен."
-interactionNotAllowed: "&cВам запрещено взаимодействовать с этим!"
 generatingDebugReport: "&7Создание отчёта отладки..."
-debugReportUploaded: "&aОтчёт отладки был загружен: "
-clickToOpenDebugReport: "&eНажмите, чтобы открыть отчёт отладки"
-failedToUploadDebugReport: "&cОшибка загрузки отчёта отладки. Пожалуйста, попробуйте
-  позже."
 errorWhileGeneratingDebugReport: "&cПроизошла ошибка во время создания отчёта отладки."
 recipeInventoryTitle: "&8Рецепт создания"
 reviveBeaconAlreadyInUse: "&cЭтот маяк возрождения уже используется! Пожалуйста, подождите,
@@ -114,7 +105,6 @@ noReviveBeaconBreak: "&cВы не можете разрушить маяк во�
 noItemUseInWorld: "&cВы не можете использовать этот предмет в этом мире!"
 bypassVictim: "&aВаши сердца защищены из-за права обхода!"
 bypassKiller: "&eУ %player% включено право обхода; сердца не получены."
-noDamageWithBypass: "&cВы не можете наносить урон людям с включенным обходом!"
 noHeartUseWithBypass: "&cВы не можете использовать сердца со включенным обходом!"
 bypassStatusActive: "&7Обход &aвключен &7для %player%."
 bypassStatusInactive: "&7Обход &cвыключен &7для %player%."
@@ -129,7 +119,6 @@ debugFailedUpload: "&cОшибка загрузки запроса отладк�
 debugUploadSuccess: |
   &8 [&a✔&8] &7Запрос отладки успешно загружен! Вы можете посмотреть его здесь:
    <u><#8b73f6><click:OPEN_URL:%url%>%url%</click></u>
-debugFailedToCreateFile: "&cОшибка создания файла для отладки: %error%"
 debugFileCreated: |-
   &8 [&a✔&8] &7Отладочная информация сохранена в следующие файлы:
   <click:COPY_TO_CLIPBOARD:%jsonPath%><#8b73f6>%jsonPath%</click>

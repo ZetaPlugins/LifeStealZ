@@ -6,13 +6,11 @@ newVersionAvailable: |-
 usageError: "&cKullanım: %usage%"
 needToBePlayer: "&cBu komutu kullanmak için bir oyuncu olmalısın!"
 playerNotFound: "&cOyuncu bulunamadı!"
-specifyPlayerOrBePlayer: "&cYa bir oyuncu belirtmeli ya da kendin bir oyuncu olmalısın!"
 noPermissionError: "&cBunu kullanmak için yetkin yok!"
 noPlayerData: "&cBu oyuncu henüz bu sunucuda oynamadı!"
 eliminateSuccess: "&7Başarıyla &c%player%&7 adlı oyuncuyu eledin!"
 reviveSuccess: "&7Başarıyla &c%player%&7 adlı oyuncuyu canlandırdın!"
 massReviveSuccess: "&7Başarıyla &c%amount% &7oyuncuyu canlandırdın!"
-massReviveError: "&cTüm oyuncular canlandırılırken bir hata oluştu: %error%"
 reviveMaxReached: "&cBu oyuncu zaten %amount% kez canlandırıldı!"
 onlyReviveElimPlayers: "&cSadece elenen oyuncuları canlandırabilirsin!"
 reviveBossbarTitle: "&cCanlandırılıyor: &target& &7&l| &r&3&remainingH&:&remainingM&:&remainingS&
@@ -49,7 +47,6 @@ nextBtn: "&cİleri"
 reviveTitle: "&8Bir oyuncuyu canlandır"
 revivePlayerDesc: "&7Bu oyuncuyu canlandırmak için tıkla"
 viewheartsYou: "&7Şu anda &c%amount% &7kalbin var!"
-viewheartsOther: "&c%player% &7oyuncusunun şu anda &c%amount% &7kalbi var!"
 heartconsume: "&c%amount% &7kalp kazandın!"
 heartconsumeCooldown: "&cBaşka bir kalp kullanmadan önce beklemelisin!"
 recipeNotCraftable: "&cBu eşya üretilemez!"
@@ -87,12 +84,7 @@ gracePeriodResetSuccess: "&7Dokunulmazlık süresi başarıyla sıfırlandı: &c
   &7oyuncu."
 gracePeriodSkipSuccessOnePlayer: "&7Dokunulmazlık süresi başarıyla atlandı: &c%player%&7."
 gracePeriodResetSuccessOnePlayer: "&7Dokunulmazlık süresi başarıyla sıfırlandı: &c%player%&7."
-interactionNotAllowed: "&cBununla etkileşime giremezsin!"
 generatingDebugReport: "&7Hata ayıklama raporu oluşturuluyor..."
-debugReportUploaded: "&aHata ayıklama raporu yüklendi:"
-clickToOpenDebugReport: "&eHata ayıklama raporunu açmak için tıkla"
-failedToUploadDebugReport: "&cHata ayıklama raporu yüklenemedi. Lütfen daha sonra
-  tekrar dene."
 errorWhileGeneratingDebugReport: "&cHata ayıklama raporu oluşturulurken bir hata oluştu!"
 recipeInventoryTitle: "&8Üretim Tarifi"
 reviveBeaconAlreadyInUse: "&cBu diriltme feneri zaten kullanımda! Lütfen mevcut diriltme
@@ -109,7 +101,6 @@ noReviveBeaconBreak: "&cKullanımdayken bir diriltme fenerini kıramazsın!"
 noItemUseInWorld: "&cBu eşyayı bu dünyada kullanamazsın!"
 bypassVictim: "&aKalplerin bypass yetkisi ile korunuyor!"
 bypassKiller: "&c%player% &7oyuncusunun bypass yetkisi aktif, kalp kazanılmadı!"
-noDamageWithBypass: "&cBypass yetkisine sahip oyunculara zarar veremezsin!"
 noHeartUseWithBypass: "&cBypass yetkisi varken kalp kullanamazsın!"
 bypassStatusActive: "&7Bypass yetkisi &aaktif &7→ &c%player%"
 bypassStatusInactive: "&7Bypass yetkisi &cinaktif &7→ &c%player%"
@@ -124,7 +115,6 @@ debugFailedUpload: "&cHata ayıklama raporu yüklenemedi!"
 debugUploadSuccess: |-
   &8 [&a✔&8] &7Hata ayıklama raporu başarıyla yüklendi! Buradan görebilirsin:
   <u><#8b73f6><click:OPEN_URL:%url%>%url%</click></u>
-debugFailedToCreateFile: "&cHata ayıklama raporu dosyası oluşturulamadı! &7Hata: %error%"
 debugFileCreated: |-
   &8 [&a✔&8] &7Hata ayıklama verileri aşağıdaki dosyalara kaydedildi:
   <click:COPY_TO_CLIPBOARD:%jsonPath%><#8b73f6>%jsonPath%</click>

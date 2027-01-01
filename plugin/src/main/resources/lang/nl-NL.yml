@@ -5,14 +5,11 @@ newVersionAvailable: |-
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cGebruik: %usage%"
 playerNotFound: "&cSpeler niet gevonden!"
-specifyPlayerOrBePlayer: "&cJe moet een speler opgeven of zelf een speler zijn!"
 noPermissionError: "&cJe hebt geen toegang om dit te gebruiken!!"
 noPlayerData: "&cDeze speler heeft nog niet op deze server gespeeld!"
 eliminateSuccess: "&7Je hebt &c%player%&7 succesvol uitgeschakeld!"
 reviveSuccess: "&7Je hebt &c%player% succesvol tot leven gewekt!"
 massReviveSuccess: "&7Je hebt &c%amount% &7speler(s) succesvol tot leven gewekt!"
-massReviveError: "&cEr is een fout opgetreden bij het tot leven wekken van alle spelers:
-  %error%"
 reviveMaxReached: "&cDeze speler is al %amount% keer tot leven gewekt!"
 onlyReviveElimPlayers: "&cJe kunt alleen uitgeschakelde spelers tot leven wekken!"
 eliminatedJoin: "&cJe hebt geen hartjes meer over!"
@@ -49,7 +46,6 @@ nextBtn: "&cVolgende"
 reviveTitle: "&Wek een speler tot leven"
 revivePlayerDesc: "&7Klik om deze speler tot leven te wekken"
 viewheartsYou: "&7Je hebt momenteel &c%amount% &7hartjes!"
-viewheartsOther: "&c%player% &7heeft momenteel &c%amount% &7hartjes!"
 heartconsume: "&7Je hebt &c%amount% &7hearts!"
 heartconsumeCooldown: "&cJe moet wachten voordat je nog een hartje kunt gebruiken!"
 recipeNotCraftable: "&cDit voorwerp kan niet vervaardigd worden!"
@@ -90,11 +86,6 @@ gracePeriodSkipSuccessOnePlayer: "&7De genadeperiode voor &c%player%&7 is succes
   overgeslagen."
 gracePeriodResetSuccessOnePlayer: "&7De genadeperiode voor &c%player%&7 is succesvol
   opnieuw ingesteld."
-interactionNotAllowed: "&cJe mag hier niet mee interacteren!"
 generatingDebugReport: "&7Debugrapport genereren..."
-debugReportUploaded: "&aDebugrapport geüpload:"
-clickToOpenDebugReport: "&eKlik om het debugrapport te openen"
-failedToUploadDebugReport: "&cHet uploaden van het debugrapport is mislukt. Probeer
-  het later opnieuw."
 errorWhileGeneratingDebugReport: "&cEr is een fout opgetreden tijdens het genereren
   van het debugrapport."

@@ -6,14 +6,11 @@ newVersionAvailable: |-
 usageError: "&cVerwendung: %usage%"
 needToBePlayer: "&cDu musst ein Spieler sein, um diesen Befehl ausführen zu können!"
 playerNotFound: "&cSpieler nicht gefunden!"
-specifyPlayerOrBePlayer: "&cDu musst entweder einen Spieler angeben oder selbst ein
-  Spieler sein!"
 noPermissionError: "&cDu hast keine Berechtigung, das zu benutzen!"
 noPlayerData: "&cDieser Spieler hat noch nicht auf diesem Server gespielt!"
 eliminateSuccess: "&7Du hast &c%player%&7 erfolgreich eliminiert!"
 reviveSuccess: "&7Du hast &c%player%&7 erfolgreich wiederbelebt!"
 massReviveSuccess: "&7Du hast &c%amount% Spieler &7erfolgreich wiederbelebt!"
-massReviveError: "&cBeim Wiederbeleben aller Spieler ist ein Fehler aufgetreten: %error%"
 reviveMaxReached: "&cDieser Spieler wurde bereits %amount% mal wiederbelebt!"
 onlyReviveElimPlayers: "&cDu kannst nur eliminierte Spieler wiederbeleben!"
 reviveBossbarTitle: "&c&target& wird wiederbelebt &7&l| &r&3&remainingH&:&remainingM&:&remainingS&
@@ -53,7 +50,6 @@ nextBtn: "&cNächste Seite"
 reviveTitle: "&8Spieler wiederbeleben"
 revivePlayerDesc: "&7Klicke hier, um diesen Spieler wiederzubeleben"
 viewheartsYou: "&7Du hast derzeit &c%amount% &7Herzen!"
-viewheartsOther: "&c%player% &7hat derzeit &c%amount% &7Herzen!"
 heartconsume: "&7Du hast &c%amount% &7Herzen erhalten!"
 heartconsumeCooldown: "&cDu musst warten, bevor du ein weiteres Herz benutzen kannst!"
 recipeNotCraftable: "&cDieser Gegenstand kann nicht hergestellt werden!"
@@ -94,12 +90,7 @@ gracePeriodResetSuccess: "&7Erfolgreich die Schutzzeit für &c%playerCount% &7Sp
   zurückgesetzt."
 gracePeriodSkipSuccessOnePlayer: "&7Erfolgreich die Schutzzeit für &c%player% &7übersprungen."
 gracePeriodResetSuccessOnePlayer: "&7Erfolgreich die Schutzzeit für &c%player% &7zurückgesetzt."
-interactionNotAllowed: "&cDamit darfst du nicht interagieren!"
 generatingDebugReport: "&7Dubug Bericht wird generiert..."
-debugReportUploaded: "&aDebug Bericht hochgeladen: "
-clickToOpenDebugReport: "&eKlicke hier, um den Debug Bericht zu öffnen"
-failedToUploadDebugReport: "&cFehler beim Hochladen des Debug Berichts. Bitte versuche
-  es später erneut."
 errorWhileGeneratingDebugReport: "&cBeim Generieren des Debug Berichts ist ein Fehler
   aufgetreten."
 recipeInventoryTitle: "&8Rezept"
@@ -118,7 +109,6 @@ noReviveBeaconBreak: "&cDu kannst einen Wiederbelebungsblock nicht zerstören, w
 noItemUseInWorld: "&cDu kannst diesen Gegenstand in dieser Welt nicht benutzen!"
 bypassVictim: "&aDeine Herzen sind durch die Bypass-Berechtigung geschützt!"
 bypassKiller: "&e%player% hat die Bypass-Berechtigung aktiviert; kein Herz gewonnen."
-noDamageWithBypass: "&cDu kannst Spielern mit Bypass-Berechtigung keinen Schaden zufügen!"
 noHeartUseWithBypass: "&cDu kannst keine Herzen mit Bypass-Berechtigung verwenden!"
 bypassStatusActive: "&7Bypass-Berechtigung ist &aaktiv &7für %player%."
 bypassStatusInactive: "&7Bypass-Berechtigung ist &cinaktiv &7für %player%."
@@ -133,7 +123,6 @@ debugFailedUpload: "&cFehler beim Hochladen des Debug-Berichts!"
 debugUploadSuccess: |
   &8 [&a✔&8] &7Debug-Bericht erfolgreich hochgeladen! Du kannst ihn hier ansehen:
   <u><#8b73f6><click:OPEN_URL:%url%>%url%</click></u>
-debugFailedToCreateFile: "&cFehler beim Erstellen der Debug-Berichtsdatei: %error%"
 debugFileCreated: |-
   &8 [&a✔&8] &7 Debug-Daten in den folgenden Dateien gespeichert:
   <click:COPY_TO_CLIPBOARD:%jsonPath%><#8b73f6>%jsonPath%</click>

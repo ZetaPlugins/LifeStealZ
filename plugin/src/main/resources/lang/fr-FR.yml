@@ -5,15 +5,11 @@ newVersionAvailable: |-
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cUtilisation : %utilisation%"
 playerNotFound: "&cJoueur non trouvé!"
-specifyPlayerOrBePlayer: "&cVous devez soit spécifier un joueur, soit être vous-même
-  un joueur!"
 noPermissionError: "&cVous n'avez pas la permission d'utiliser ceci!"
 noPlayerData: "&cCe joueur n’a pas encore joué sur ce serveur!"
 eliminateSuccess: "&7Vous avez éliminer &c%player%&7!"
 reviveSuccess: "&7Vous avez réussi à ressusciter &c%player%!"
 massReviveSuccess: "&7Vous avez ressusciter avec succès &c%amount% &7joueur(s)!"
-massReviveError: "&cUne erreur s'est produite lors de la réanimation de tous les joueurs :
-  %error%"
 reviveMaxReached: "&cCe joueur a déjà été ressusciter %amount% fois!"
 onlyReviveElimPlayers: "&cVous ne pouvez ressusciter que les joueurs éliminés!"
 eliminatedJoin: "&cIl ne vous reste plus de cœur!"
@@ -48,7 +44,6 @@ nextBtn: "&cSuivant"
 reviveTitle: "&8Ressusciter un joueur"
 revivePlayerDesc: "&7Cliquez pour ressusciter ce joueur"
 viewheartsYou: "&7Vous avez actuellement &c%amount% &7coeurs!"
-viewheartsOther: "&c%player% &7possède actuellement &c%amount% &7coeurs!"
 heartconsume: "&7Vous avez obtenu &c%amount% &7cœurs!"
 heartconsumeCooldown: "&cVous devez attendre avant d’utiliser un autre cœur!"
 recipeNotCraftable: "&cCet objet ne peut pas être crafter!"

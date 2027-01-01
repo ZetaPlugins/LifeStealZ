@@ -5,7 +5,6 @@ newVersionAvailable: |-
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cUżycie: %usage%"
 playerNotFound: "&cNie znaleziono gracza"
-specifyPlayerOrBePlayer: "&cMusisz albo określić gracza, albo sam być graczem!"
 noPermissionError: "&cNie masz do tego permisji!"
 noPlayerData: "&cTen gracz nie grał jeszcze na tym serwerze!"
 eliminateSuccess: "&7Pomyślnie wyeliminowałeś gracza &c%player%&7!"
@@ -30,7 +29,6 @@ nextBtn: "&cNastępne"
 reviveTitle: "&8Odrodź gracza"
 revivePlayerDesc: "&7Kliknij, aby ożywić tego gracza"
 viewheartsYou: "&7Aktualnie posiadasz &c%amount% &7serc!"
-viewheartsOther: "&c%player% &7ma aktualnie &c%amount% &7serc!"
 heartconsume: "&7Masz &c%amount% &7serc!"
 heartconsumeCooldown: "&cMusisz poczekać zanim użyjesz kolejnego serca!"
 recipeNotCraftable: Ten item nie jest do stworzenia!
