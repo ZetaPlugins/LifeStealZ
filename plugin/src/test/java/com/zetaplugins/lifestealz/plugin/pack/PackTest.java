@@ -1,6 +1,7 @@
 package com.zetaplugins.lifestealz.plugin.pack;
 
 import com.zetaplugins.lifestealz.plugin.config.MainConfig;
+import com.zetaplugins.lifestealz.plugin.item.ItemType;
 import org.bukkit.NamespacedKey;
 import org.junit.jupiter.api.Test;
 
@@ -10,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Properties;
 import java.util.stream.Stream;
 
@@ -31,7 +33,8 @@ class PackTest {
     void namesMatchThePack() throws IOException {
         try (Stream<Path> files = Files.list(PACK.resolve("assets/lifestealz/items"))) {
             assertThat(files.map(f -> f.getFileName().toString().replace(".json", "")))
-                    .containsExactlyInAnyOrderElementsOf(PackTextures.NAMES);
+                    .containsExactlyInAnyOrderElementsOf(
+                            Stream.concat(PackTextures.HEARTS.stream(), PackTextures.REVIVE_BEACONS.stream()).toList());
         }
     }
 
@@ -48,11 +51,25 @@ class PackTest {
 
     @Test
     void parsesTextures() {
-        assertThat(PackTextures.parse("none")).isEmpty();
-        assertThat(PackTextures.parse("heart")).contains(new NamespacedKey("lifestealz", "heart"));
-        assertThat(PackTextures.parse("mypack:hearts/ruby")).contains(new NamespacedKey("mypack", "hearts/ruby"));
-        assertThatThrownBy(() -> PackTextures.parse("hart")).hasMessageContaining("hart").hasMessageContaining("crystal_heart");
-        assertThatThrownBy(() -> PackTextures.parse("My Pack:x")).hasMessageContaining("My Pack:x");
+        assertThat(PackTextures.parse("none", ItemType.HEART)).isEmpty();
+        assertThat(PackTextures.parse("heart", ItemType.HEART)).contains(new NamespacedKey("lifestealz", "heart"));
+        assertThat(PackTextures.parse("mypack:hearts/ruby", ItemType.NONE)).contains(new NamespacedKey("mypack", "hearts/ruby"));
+        assertThatThrownBy(() -> PackTextures.parse("hart", ItemType.HEART)).hasMessageContaining("hart").hasMessageContaining("crystal_heart");
+        assertThatThrownBy(() -> PackTextures.parse("My Pack:x", ItemType.HEART)).hasMessageContaining("My Pack:x");
+    }
+
+    @Test
+    void texturesOnlyFitTheirItemType() {
+        assertThat(PackTextures.parse("revive_beacon_skull", ItemType.REVIVE_BEACON)).isPresent();
+        assertThatThrownBy(() -> PackTextures.parse("broken_heart", ItemType.REVIVE_BEACON))
+                .hasMessageContaining("broken_heart").hasMessageContaining("\"revivebeacon\"").hasMessageContaining("revive_beacon_skull");
+        assertThatThrownBy(() -> PackTextures.parse("revive_beacon", ItemType.HEART)).hasMessageContaining("\"heart\"");
+        assertThatThrownBy(() -> PackTextures.parse("lifestealz:revive_beacon", ItemType.HEART)).hasMessageContaining("\"heart\"");
+        for (ItemType type : List.of(ItemType.REVIVE, ItemType.NONE, ItemType.NON_USABLE)) {
+            assertThat(PackTextures.parse("none", type)).isEmpty();
+            assertThatThrownBy(() -> PackTextures.parse("heart", type)).hasMessageContaining(type.id());
+            assertThatThrownBy(() -> PackTextures.parse("revive_beacon", type)).hasMessageContaining(type.id());
+        }
     }
 
     @Test

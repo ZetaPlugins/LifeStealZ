@@ -54,7 +54,7 @@ public final class ItemParser {
                 type == ItemType.REVIVE_BEACON ? Material.BEACON : material(id, s, "material", "NETHER_STAR"),
                 s.getBoolean("enchanted", false),
                 s.getInt("customModelId", 0),
-                texture(id, s),
+                texture(id, s, type),
                 type,
                 heart(id, s),
                 beacon(id, s),
@@ -67,9 +67,9 @@ public final class ItemParser {
                 sound(id, s));
     }
 
-    private static Optional<NamespacedKey> texture(String id, ConfigurationSection s) {
+    private static Optional<NamespacedKey> texture(String id, ConfigurationSection s, ItemType type) {
         try {
-            return PackTextures.parse(s.getString("texture", PackTextures.NONE));
+            return PackTextures.parse(s.getString("texture", PackTextures.NONE), type);
         } catch (IllegalArgumentException e) {
             throw invalid(id + ".texture", e.getMessage());
         }

@@ -41,6 +41,7 @@ class ItemParserTest {
         assertThat(beacon.type()).isEqualTo(ItemType.REVIVE_BEACON);
         assertThat(beacon.beacon().reviveSeconds()).isEqualTo(30);
         assertThat(beacon.sound()).isEmpty();
+        assertThat(beacon.texture()).hasValueSatisfying(t -> assertThat(t).hasToString("lifestealz:revive_beacon"));
     }
 
     @Test
@@ -75,7 +76,8 @@ class ItemParserTest {
         assertThatThrownBy(() -> parse("a: {material: NOPE}")).hasMessage("items.yml: a.material: unknown material 'NOPE'");
         assertThatThrownBy(() -> parse("a: {customItemType: hart}")).hasMessageContaining("a.customItemType").hasMessageContaining("hart");
         assertThatThrownBy(() -> parse("a: {customHeartValue: 0}")).hasMessageContaining("a.customHeartValue");
-        assertThatThrownBy(() -> parse("a: {texture: hart}")).hasMessageContaining("a.texture").hasMessageContaining("hart");
+        assertThatThrownBy(() -> parse("a: {customItemType: heart, texture: hart}")).hasMessageContaining("a.texture").hasMessageContaining("hart");
+        assertThatThrownBy(() -> parse("a: {customItemType: revivebeacon, texture: heart}")).hasMessageStartingWith("items.yml: a.texture: 'heart' can't be used");
         assertThatThrownBy(() -> parse("a: {particleColor: BEIGE}")).hasMessageContaining("a.particleColor");
         assertThatThrownBy(() -> parse("a: {recipes: {1: {rowOne: [DIRT]}}}")).hasMessageContaining("a.recipes.1.rowOne");
         assertThatThrownBy(() -> parse("\"a b\": {}")).hasMessageContaining("a b");
