@@ -8,6 +8,7 @@ import com.zetaplugins.lifestealz.plugin.config.ItemSettings;
 import com.zetaplugins.lifestealz.plugin.config.PluginSettings;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
+import com.zetaplugins.lifestealz.plugin.session.GracePeriods;
 import com.zetaplugins.lifestealz.plugin.session.ParticipantFactory;
 import com.zetaplugins.lifestealz.plugin.session.PlayerHealth;
 import com.zetaplugins.zetacore.di.annotation.Service;
@@ -36,6 +37,7 @@ public final class HeartConsumer {
     private final StorageService storage;
     private final SettingsService settings;
     private final ParticipantFactory participants;
+    private final GracePeriods gracePeriods;
     private final ItemStacks stacks;
     private final ItemAccess access;
     private final Messages messages;
@@ -43,11 +45,13 @@ public final class HeartConsumer {
     private final Map<UUID, Instant> lastUse = new ConcurrentHashMap<>();
 
     public HeartConsumer(JavaPlugin plugin, StorageService storage, SettingsService settings,
-                         ParticipantFactory participants, ItemStacks stacks, ItemAccess access, Messages messages) {
+                         ParticipantFactory participants, GracePeriods gracePeriods, ItemStacks stacks, ItemAccess access,
+                         Messages messages) {
         this.plugin = plugin;
         this.storage = storage;
         this.settings = settings;
         this.participants = participants;
+        this.gracePeriods = gracePeriods;
         this.stacks = stacks;
         this.access = access;
         this.messages = messages;
@@ -101,7 +105,7 @@ public final class HeartConsumer {
     private String refusal(Player player, PlayerRecord record, PluginSettings current, Instant now) {
         ItemSettings.HeartConsumption rules = current.items().heartUse();
         if (participants.hasBypass(player) && !rules.withBypass()) return "noHeartUseWithBypass";
-        if (ParticipantFactory.inGracePeriod(record, now, current) && !rules.inGracePeriod()) return "noHeartUseInGracePeriod";
+        if (gracePeriods.isActive(record, now) && !rules.inGracePeriod()) return "noHeartUseInGracePeriod";
         return cooldownLeft(player.getUniqueId(), now).isZero() ? null : "heartconsumeCooldown";
     }
 

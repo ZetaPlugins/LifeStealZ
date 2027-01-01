@@ -31,8 +31,7 @@ class GracePeriodTest {
     private static void assertLeft(Instant firstJoin, long secondsLater, boolean enabled, long expected) {
         PlayerRecord player = PlayerRecord.create(UUID.randomUUID(), "alice", Health.ofHearts(10), firstJoin);
         Instant now = JOIN.plusSeconds(secondsLater);
-        assertThat(ParticipantFactory.gracePeriodLeft(player, now, settings(enabled))).isEqualTo(Duration.ofSeconds(expected));
-        assertThat(ParticipantFactory.inGracePeriod(player, now, settings(enabled))).isEqualTo(expected > 0);
+        assertThat(GracePeriods.personalLeft(player, now, settings(enabled))).isEqualTo(Duration.ofSeconds(expected));
     }
 
     @Test

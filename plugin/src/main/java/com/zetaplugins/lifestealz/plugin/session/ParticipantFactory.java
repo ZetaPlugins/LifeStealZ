@@ -9,7 +9,6 @@ import com.zetaplugins.zetacore.di.annotation.Service;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.PermissionAttachmentInfo;
 
-import java.time.Duration;
 import java.time.Instant;
 
 /** Captures what the core rules need to know about a player, from permissions and in-memory state. */
@@ -20,10 +19,12 @@ public final class ParticipantFactory {
 
     private final SettingsService settings;
     private final HeartGainCooldowns cooldowns;
+    private final GracePeriods gracePeriods;
 
-    public ParticipantFactory(SettingsService settings, HeartGainCooldowns cooldowns) {
+    public ParticipantFactory(SettingsService settings, HeartGainCooldowns cooldowns, GracePeriods gracePeriods) {
         this.settings = settings;
         this.cooldowns = cooldowns;
+        this.gracePeriods = gracePeriods;
     }
 
     /**
@@ -37,7 +38,7 @@ public final class ParticipantFactory {
                 record.name(),
                 record.maxHealth(),
                 healthCap(player, s.rules().hearts().max()),
-                inGracePeriod(record, now, s),
+                gracePeriods.isActive(record, now),
                 hasBypass(player),
                 cooldowns.lastGain(record.id()));
     }
@@ -59,16 +60,5 @@ public final class ParticipantFactory {
             }
         }
         return highest < 0 ? configured : Health.ofHearts(highest);
-    }
-
-    public static boolean inGracePeriod(PlayerRecord record, Instant now, PluginSettings s) {
-        return !gracePeriodLeft(record, now, s).isZero();
-    }
-
-    /** @return zero if the player is not in their grace period */
-    public static Duration gracePeriodLeft(PlayerRecord record, Instant now, PluginSettings s) {
-        if (!s.gracePeriodEnabled() || record.firstJoin().equals(Instant.EPOCH)) return Duration.ZERO;
-        Duration left = Duration.between(now, record.firstJoin().plus(s.gracePeriodDuration()));
-        return left.isNegative() ? Duration.ZERO : left;
     }
 }

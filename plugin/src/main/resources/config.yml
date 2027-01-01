@@ -64,11 +64,16 @@ antiAlt:
   # Console commands run for both players. &player& is the player's name.
   commands: []
 
+# There are two kinds of grace periods:
+# - a personal one for each player, which starts when they first join
+# - a global one for everyone, which admins control with "/lifestealz graceperiod global <start [duration] | stop>"
 gracePeriod:
+  # Whether players get a personal grace period. The global one works either way.
   enabled: false
-  # Seconds after the first join
+  # Seconds the personal grace period lasts after the first join
   duration: 60
-  # Whether players in their grace period still lose or gain hearts
+  # The rest applies to both kinds.
+  # Whether players in a grace period still lose or gain hearts
   loseHearts: false
   gainHearts: false
   # Whether they can use heart items
@@ -112,7 +117,7 @@ withdraw:
   # Whether players can withdraw their last hearts, which eliminates them. They have to confirm it.
   # Never possible with elimination mode RESPAWN.
   allowElimination: true
-  # Whether players in their grace period can withdraw hearts
+  # Whether players in a grace period can withdraw hearts
   duringGracePeriod: false
 
 # Reviving with a revive item or beacon

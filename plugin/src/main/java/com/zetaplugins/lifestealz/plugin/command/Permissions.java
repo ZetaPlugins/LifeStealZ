@@ -14,7 +14,7 @@ public final class Permissions {
     public static final Permission BYPASS_REVIVE_LIMIT = op("lifestealz.bypassrevivelimit", "Revive players beyond the revive limit");
     public static final Permission SET_HEARTS = op("lifestealz.admin.setlife", "Change a player's hearts");
     public static final Permission RELOAD = op("lifestealz.admin.reload", "Reload the plugin");
-    public static final Permission GRACE_PERIOD = op("lifestealz.admin.graceperiod", "Manage players' grace period");
+    public static final Permission GRACE_PERIOD = op("lifestealz.admin.graceperiod", "Manage players' grace periods and the global one");
     public static final Permission CHECK_BYPASS = op("lifestealz.admin.bypasscheck", "Check a player's bypass status");
     public static final Permission MANAGE_DATA = op("lifestealz.managedata", "Import and export player data");
     public static final Permission GIVE_ITEM = op("lifestealz.admin.giveitem", "Give custom items to players");

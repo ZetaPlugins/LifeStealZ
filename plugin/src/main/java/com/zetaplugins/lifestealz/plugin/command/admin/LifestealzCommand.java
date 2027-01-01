@@ -37,7 +37,7 @@ public final class LifestealzCommand extends BaseCommand {
             new HelpEntry("/lifestealz hearts", Permissions.SET_HEARTS, "view or change a player's hearts"),
             new HelpEntry("/lifestealz giveitem", Permissions.GIVE_ITEM, "give custom items, such as hearts"),
             new HelpEntry("/lifestealz recipe", Permissions.VIEW_RECIPES, "view the recipes of custom items"),
-            new HelpEntry("/lifestealz graceperiod", Permissions.GRACE_PERIOD, "skip or reset a player's grace period"),
+            new HelpEntry("/lifestealz graceperiod", Permissions.GRACE_PERIOD, "manage players' grace periods and the global one"),
             new HelpEntry("/lifestealz checkbypass", Permissions.CHECK_BYPASS, "check a player's bypass status"),
             new HelpEntry("/lifestealz data", Permissions.MANAGE_DATA, "import or export player data"),
             new HelpEntry("/lifestealz revive", Permissions.REVIVE, "revive an eliminated player"),

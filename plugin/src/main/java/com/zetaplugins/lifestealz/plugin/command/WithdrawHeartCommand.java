@@ -10,8 +10,8 @@ import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.item.ItemStacks;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
 import com.zetaplugins.lifestealz.plugin.session.EliminationEnforcer;
+import com.zetaplugins.lifestealz.plugin.session.GracePeriods;
 import com.zetaplugins.lifestealz.plugin.session.Inventories;
-import com.zetaplugins.lifestealz.plugin.session.ParticipantFactory;
 import com.zetaplugins.lifestealz.plugin.session.PlayerHealth;
 import com.zetaplugins.lifestealz.plugin.webhook.Webhooks;
 import com.zetaplugins.zetacore.command.ArgumentList;
@@ -40,17 +40,19 @@ public final class WithdrawHeartCommand extends BaseCommand {
     private final Messages messages;
     private final StorageService storage;
     private final SettingsService settings;
+    private final GracePeriods gracePeriods;
     private final ItemStacks stacks;
     private final EliminationEnforcer enforcer;
     private final Webhooks webhooks;
 
     public WithdrawHeartCommand(JavaPlugin plugin, CommandSupport support, StorageService storage,
-                                SettingsService settings, ItemStacks stacks, EliminationEnforcer enforcer,
-                                Webhooks webhooks) {
+                                SettingsService settings, GracePeriods gracePeriods, ItemStacks stacks,
+                                EliminationEnforcer enforcer, Webhooks webhooks) {
         super(plugin, support, Permissions.WITHDRAW);
         this.messages = support.messages();
         this.storage = storage;
         this.settings = settings;
+        this.gracePeriods = gracePeriods;
         this.stacks = stacks;
         this.enforcer = enforcer;
         this.webhooks = webhooks;
@@ -66,7 +68,7 @@ public final class WithdrawHeartCommand extends BaseCommand {
         if (record.isEmpty()) return;
         PluginSettings current = settings.get();
         ItemSettings.Withdrawal withdrawal = current.items().withdrawal();
-        if (!withdrawal.inGracePeriod() && ParticipantFactory.inGracePeriod(record.get(), Instant.now(), current)) {
+        if (!withdrawal.inGracePeriod() && gracePeriods.isActive(record.get(), Instant.now())) {
             messages.send(player, "gracePeriodWithdraw", Map.of());
             return;
         }

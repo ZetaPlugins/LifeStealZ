@@ -5,6 +5,7 @@ import com.zetaplugins.lifestealz.plugin.StorageService;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.item.HeartConsumer;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
+import com.zetaplugins.lifestealz.plugin.session.GracePeriods;
 import com.zetaplugins.lifestealz.plugin.session.ParticipantFactory;
 import com.zetaplugins.zetacore.di.annotation.Service;
 import com.zetaplugins.zetacore.integration.papi.annotation.Papi;
@@ -26,13 +27,15 @@ public final class Placeholders {
     private final StorageService storage;
     private final SettingsService settings;
     private final ParticipantFactory participants;
+    private final GracePeriods gracePeriods;
     private final HeartConsumer hearts;
 
     public Placeholders(StorageService storage, SettingsService settings, ParticipantFactory participants,
-                        HeartConsumer hearts) {
+                        GracePeriods gracePeriods, HeartConsumer hearts) {
         this.storage = storage;
         this.settings = settings;
         this.participants = participants;
+        this.gracePeriods = gracePeriods;
         this.hearts = hearts;
     }
 
@@ -70,15 +73,16 @@ public final class Placeholders {
 
     @Papi(identifier = "isInGracePeriod")
     public String isInGracePeriod(Player player) {
-        return fromRecord(player, record -> ParticipantFactory.inGracePeriod(record, Instant.now(), settings.get()));
+        return fromRecord(player, record -> gracePeriods.isActive(record, Instant.now()));
     }
 
-    /** -1 if there is no grace period on this server. */
+    /** -1 if there is no grace period on this server, ∞ if the global one lasts until an admin stops it. */
     @Papi(identifier = "gracePeriodRemaining")
     public String gracePeriodRemaining(Player player) {
-        if (!settings.get().gracePeriodEnabled()) return "-1";
-        return fromRecord(player, record -> Messages.display(
-                ParticipantFactory.gracePeriodLeft(record, Instant.now(), settings.get())));
+        Instant now = Instant.now();
+        if (gracePeriods.globalLastsUntilStopped()) return "∞";
+        if (!settings.get().gracePeriodEnabled() && gracePeriods.globalLeft(now).isZero()) return "-1";
+        return fromRecord(player, record -> Messages.display(gracePeriods.left(record, now)));
     }
 
     @Papi(identifier = "hasBypass")
