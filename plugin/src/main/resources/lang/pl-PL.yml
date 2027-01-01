@@ -58,6 +58,7 @@ itemMinHearts: Aby użyć tego przedmiotu, potrzebujesz co najmniej %amount% ser
 itemMaxHearts: "&cOsiągnąłeś maksymalną liczbę serc dla tego przedmiotu!"
 webhookEliminationTitle: Gracz Wyeliminowany
 webhookElimination: Gracz **%player%** został wyeliminowany przez **%killer%**!
+webhookEliminationNature: "**%player%** został wyeliminowany!"
 webhookEliminationColor: ea3323
 webhookReviveTitle: Ożywiono Gracza
 webhookRevive: Gracz **%player%** został ożywiony przez **%reviver%**!

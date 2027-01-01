@@ -8,6 +8,7 @@ import com.zetaplugins.lifestealz.plugin.command.PlayerEditor;
 import com.zetaplugins.lifestealz.plugin.command.StoredNames;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.item.revive.Revivals;
+import com.zetaplugins.lifestealz.plugin.webhook.Webhooks;
 import com.zetaplugins.zetacore.command.ArgumentList;
 import com.zetaplugins.zetacore.command.CommandContext;
 import com.zetaplugins.zetacore.command.exception.CommandException;
@@ -30,15 +31,18 @@ final class ReviveSubCommand implements SubCommand {
     private final StorageService storage;
     private final SettingsService settings;
     private final Revivals revivals;
+    private final Webhooks webhooks;
 
     ReviveSubCommand(CommandSupport support, PlayerEditor editor, StoredNames names,
-                     StorageService storage, SettingsService settings, Revivals revivals) {
+                     StorageService storage, SettingsService settings, Revivals revivals,
+                     Webhooks webhooks) {
         this.support = support;
         this.editor = editor;
         this.names = names;
         this.storage = storage;
         this.settings = settings;
         this.revivals = revivals;
+        this.webhooks = webhooks;
     }
 
     @Override
@@ -91,7 +95,7 @@ final class ReviveSubCommand implements SubCommand {
             }
             support.syncOnline(result.changed());
             support.messages().send(sender, "reviveSuccess", Map.of("%player%", result.changed().getFirst().name()));
-            // TODO: revive webhook, once WebHookManager is ported
+            webhooks.revived(result.changed().getFirst().name(), sender.getName());
         });
     }
 

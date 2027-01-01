@@ -79,6 +79,7 @@ itemMinHearts: "&cBu eşyayı kullanmak için en az &c%amount% &ckalbe sahip olm
 itemMaxHearts: "&cBu eşya için maksimum kalp sınırına ulaştın!"
 webhookEliminationTitle: Oyuncu Elendi
 webhookElimination: "**%player%**, **%killer%** tarafından elendi!"
+webhookEliminationNature: "**%player%** elendi!"
 webhookEliminationColor: ea3323
 webhookReviveTitle: Oyuncu canlandırıldı
 webhookRevive: "**%player%**, **%reviver%** tarafından canlandırıldı!"

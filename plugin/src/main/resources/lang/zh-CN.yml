@@ -67,6 +67,7 @@ itemMinHearts: "&c你需要至少 %amount% 颗心才能使用此物品！"
 itemMaxHearts: "&c你已经达到了此物品可用的最大心数！"
 webhookEliminationTitle: 玩家被淘汰
 webhookElimination: "**%player%** 被 **%killer%** 淘汰了！"
+webhookEliminationNature: "**%player%** 被淘汰了！"
 webhookEliminationColor: ea3323
 webhookReviveTitle: 玩家已复活
 webhookRevive: "**%player%** 被 **%reviver%** 复活了！"

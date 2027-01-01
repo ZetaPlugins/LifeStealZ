@@ -9,6 +9,7 @@ import com.zetaplugins.lifestealz.plugin.message.Messages;
 import com.zetaplugins.lifestealz.plugin.session.EliminationEnforcer;
 import com.zetaplugins.lifestealz.plugin.session.HeartGainCooldowns;
 import com.zetaplugins.lifestealz.plugin.session.PlayerHealth;
+import com.zetaplugins.lifestealz.plugin.webhook.Webhooks;
 import com.zetaplugins.zetacore.di.annotation.Service;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -29,6 +30,7 @@ public final class EffectExecutor {
     private final HeartItems heartItems;
     private final HeartGainCooldowns cooldowns;
     private final EliminationEnforcer enforcer;
+    private final Webhooks webhooks;
     private final Logger logger;
 
     public EffectExecutor(JavaPlugin plugin,
@@ -37,6 +39,7 @@ public final class EffectExecutor {
                           HeartItems heartItems,
                           HeartGainCooldowns cooldowns,
                           EliminationEnforcer enforcer,
+                          Webhooks webhooks,
                           Logger logger) {
         this.plugin = plugin;
         this.storage = storage;
@@ -44,6 +47,7 @@ public final class EffectExecutor {
         this.heartItems = heartItems;
         this.cooldowns = cooldowns;
         this.enforcer = enforcer;
+        this.webhooks = webhooks;
         this.logger = logger;
     }
 
@@ -78,7 +82,7 @@ public final class EffectExecutor {
                     commands.commands().forEach(c -> Bukkit.dispatchCommand(Bukkit.getConsoleSender(), c)));
             case LogAltKill alt -> logger.info("[ALT WARNING] " + alt.killerName() + " killed " + alt.victimName()
                     + " from the same IP address (probably an alt account).");
-            case EliminationWebhook webhook -> { } // TODO: port WebHookManager
+            case EliminationWebhook webhook -> webhooks.eliminated(webhook.victimName(), webhook.killerName());
         }
     }
 

@@ -25,6 +25,7 @@ public class MainConfig {
     public Revival revival = new Revival();
     public boolean preventCustomItemsInItemFrames = true;
     public ResourcePack resourcePack = new ResourcePack();
+    public Webhook webhook = new Webhook();
 
     @ConfigSection
     public static class Hearts {
@@ -127,6 +128,13 @@ public class MainConfig {
         public String prompt = "";
         public String url = "";
         public String sha1 = "";
+    }
+
+    @ConfigSection
+    public static class Webhook {
+        public boolean elimination = false;
+        public boolean revive = false;
+        public String url = "";
     }
 
     @ConfigSection

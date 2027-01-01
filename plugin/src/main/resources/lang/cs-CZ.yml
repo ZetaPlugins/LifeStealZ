@@ -67,6 +67,7 @@ itemMinHearts: "&cPro použití tohoto itemu potřebujete alespoň %amount% srdc
 itemMaxHearts: "&cDosáhli jste maximálního počtu srdcí pro tento item!"
 webhookEliminationTitle: "Hráč eliminován"
 webhookElimination: "**%player%** byl eliminován hráčem **%killer%**!"
+webhookEliminationNature: "**%player%** byl eliminován!"
 webhookEliminationColor: "ea3323"
 webhookReviveTitle: "Hráč oživen"
 webhookRevive: "**%player%** byl oživen hráčem **%reviver%**!"

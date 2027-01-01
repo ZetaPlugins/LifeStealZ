@@ -63,6 +63,7 @@ itemMinHearts: "&cこのアイテムを使用するには最低 %amount% ハー�
 itemMaxHearts: "&cこのアイテムの最大ハート数に達しています！"
 webhookEliminationTitle: "プレイヤー排除"
 webhookElimination: "**%player%** が **%killer%** により排除されました！"
+webhookEliminationNature: "**%player%** が排除されました！"
 webhookEliminationColor: "ea3323"
 webhookReviveTitle: "プレイヤー復活"
 webhookRevive: "**%player%** が **%reviver%** により復活しました！"

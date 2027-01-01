@@ -79,6 +79,7 @@ itemMinHearts: "&cVous avez besoin d’au moins %amount% cœurs pour utiliser ce
 itemMaxHearts: "&cVous avez atteint le nombre maximum de cœurs pour cet objet!"
 webhookEliminationTitle: Joueur éliminé
 webhookElimination: "**%player%** a été éliminé par **%killer%** !"
+webhookEliminationNature: "**%player%** a été éliminé!"
 webhookEliminationColor: ea3323
 webhookReviveTitle: Joueur ressuscité
 webhookRevive: "**%player%** a été ressuscité par **%reviver%**!"

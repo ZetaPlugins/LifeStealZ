@@ -144,5 +144,15 @@ resourcePack:
   # SHA-1 hash of the file behind your link. Without it, players may keep an outdated version.
   sha1: ""
 
+# Messages to a Discord channel. The texts are the "webhook..." entries in the language file.
+webhook:
+  # When a player is eliminated
+  elimination: false
+  # When a player is revived
+  revive: false
+  # Create one in Discord under "Edit Channel" > "Integrations" > "Webhooks" and copy its link.
+  # Keep it secret: anyone with the link can post to the channel.
+  url: ""
+
 # Recommended, as custom items in item frames may allow duplicating them
 preventCustomItemsInItemFrames: true

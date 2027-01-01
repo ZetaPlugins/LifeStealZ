@@ -10,6 +10,7 @@ import com.zetaplugins.lifestealz.plugin.command.PlayerEditor;
 import com.zetaplugins.lifestealz.plugin.command.StoredNames;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.session.Inventories;
+import com.zetaplugins.lifestealz.plugin.webhook.Webhooks;
 import com.zetaplugins.zetacore.command.CommandContext;
 import com.zetaplugins.zetacore.command.exception.CommandException;
 import com.zetaplugins.zetacore.command.exception.CommandUsageException;
@@ -28,13 +29,15 @@ final class EliminateSubCommand implements SubCommand {
     private final PlayerEditor editor;
     private final StoredNames names;
     private final SettingsService settings;
+    private final Webhooks webhooks;
 
     EliminateSubCommand(CommandSupport support, PlayerEditor editor, StoredNames names,
-                        SettingsService settings) {
+                        SettingsService settings, Webhooks webhooks) {
         this.support = support;
         this.editor = editor;
         this.names = names;
         this.settings = settings;
+        this.webhooks = webhooks;
     }
 
     @Override
@@ -82,7 +85,7 @@ final class EliminateSubCommand implements SubCommand {
             if (rules.elimination().announce() && !respawn) {
                 support.messages().broadcast(MessageKeys.ELIMINATED_BY_NATURE, Map.of("%player%", eliminated.name()));
             }
-            // TODO: elimination webhook, once WebHookManager is ported
+            if (!respawn) webhooks.eliminated(eliminated.name(), sender.getName());
         });
     }
 

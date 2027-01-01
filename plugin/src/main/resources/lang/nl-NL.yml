@@ -82,6 +82,7 @@ itemMinHearts: "&cJe hebt minimaal %amount% hartjes nodig om dit voorwerp te geb
 itemMaxHearts: "&cJe hebt het maximale aantal hartjes voor dit voorwerp bereikt!"
 webhookEliminationTitle: Speler uitgeschakeld
 webhookElimination: "**%player%** is uitgeschakeld door **%killer%**!"
+webhookEliminationNature: "**%player%** is uitgeschakeld!"
 webhookEliminationColor: ea3323
 webhookReviveTitle: Speler tot leven gewekt
 webhookRevive: "**%player%** is tot leven gewekt door **%reviver%**!"

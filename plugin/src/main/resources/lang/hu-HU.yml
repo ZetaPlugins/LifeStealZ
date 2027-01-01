@@ -87,6 +87,7 @@ itemMinHearts: "&cLegalább %amount% darab szívednek kell lennie, hogy használ
 itemMaxHearts: "&cElérted a maximális számú szíveket ezzel a tárggyal!"
 webhookEliminationTitle: Játékos kiiktatva
 webhookElimination: "**%player%** ki lett iktatva **%killer%** által!"
+webhookEliminationNature: "**%player%** ki lett iktatva!"
 webhookEliminationColor: ea3323
 webhookReviveTitle: Játékos újraélesztve
 webhookRevive: "**%player%** újra lett élesztve **%reviver%** által!"

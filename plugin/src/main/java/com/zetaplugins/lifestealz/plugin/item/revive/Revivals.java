@@ -8,6 +8,7 @@ import com.zetaplugins.lifestealz.plugin.command.PlayerEditor;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.item.menu.ReviveMenu;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
+import com.zetaplugins.lifestealz.plugin.webhook.Webhooks;
 import com.zetaplugins.zetacore.di.annotation.Service;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -29,14 +30,16 @@ public final class Revivals {
     private final StorageService storage;
     private final SettingsService settings;
     private final Messages messages;
+    private final Webhooks webhooks;
 
     public Revivals(CommandSupport support, PlayerEditor editor, StorageService storage, SettingsService settings,
-                    Messages messages) {
+                    Messages messages, Webhooks webhooks) {
         this.support = support;
         this.editor = editor;
         this.storage = storage;
         this.settings = settings;
         this.messages = messages;
+        this.webhooks = webhooks;
     }
 
     /** Opens a menu of all eliminated players once they are loaded. */
@@ -83,7 +86,7 @@ public final class Revivals {
             onFinished.accept(true);
             messages.send(reviver, "reviveSuccess", Map.of("%player%", revived.name()));
             runCommands(settings.get().items().revival().commands(), reviver, revived, beacon);
-            // TODO: revive webhook, once WebHookManager is ported
+            webhooks.revived(revived.name(), reviver.getName());
         });
     }
 

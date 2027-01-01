@@ -56,3 +56,11 @@ unwhitelistedWorld: |2
   Thế giới này không nằm trong danh sách trắng. LSZ sẽ không kích hoạt ở đây.</gray>
 
   <red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>Tài liệu</click></u></red> <red><u><click:open_url :'https://strassburger.org/discord'>Hỗ trợ Discord</click></u></red> <u><hover:show_text:'<gray>Để bỏ qua: Đặt 'supressWhitelistMessage' thành <b> true</b> trong tệp cấu hình.</gray>'><red>Ẩn tin nhắn</red></hover></u>
+
+webhookEliminationTitle: "Người chơi bị loại bỏ"
+webhookElimination: "**%player%** đã bị loại bỏ bởi **%killer%**!"
+webhookEliminationNature: "**%player%** đã bị loại bỏ!"
+webhookEliminationColor: "ea3323"
+webhookReviveTitle: "Người chơi được hồi sinh"
+webhookRevive: "**%player%** đã được hồi sinh bởi **%reviver%**!"
+webhookReviveColor: "b094ee"

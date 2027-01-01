@@ -50,8 +50,12 @@ public final class Messages {
     }
 
     public Component component(String key, Map<String, Object> placeholders) {
-        String raw = messenger.getRawMessage(key, fallback.getString(key, key), false);
-        return format(raw, placeholders);
+        return format(raw(key), placeholders);
+    }
+
+    /** The text as it is in the language file, for use outside of the game. */
+    public String raw(String key) {
+        return messenger.getRawMessage(key, fallback.getString(key, key), false);
     }
 
     /** Formats a text that isn't from the language file, such as an item name. */

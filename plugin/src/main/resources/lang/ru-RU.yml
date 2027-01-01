@@ -85,6 +85,7 @@ itemMaxHearts: "&cВы достигли максимального количе�
   предмета!"
 webhookEliminationTitle: Игрок уничтожен
 webhookElimination: "**%player%** был уничтожен благодаря **%killer%**!"
+webhookEliminationNature: "**%player%** был уничтожен!"
 webhookEliminationColor: ea3323
 webhookReviveTitle: Игрок возраждён
 webhookRevive: "**%player%** был возрождён благодаря **%reviver%**!"

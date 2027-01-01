@@ -13,6 +13,7 @@ import com.zetaplugins.lifestealz.plugin.session.EliminationEnforcer;
 import com.zetaplugins.lifestealz.plugin.session.Inventories;
 import com.zetaplugins.lifestealz.plugin.session.ParticipantFactory;
 import com.zetaplugins.lifestealz.plugin.session.PlayerHealth;
+import com.zetaplugins.lifestealz.plugin.webhook.Webhooks;
 import com.zetaplugins.zetacore.command.ArgumentList;
 import com.zetaplugins.zetacore.command.CommandContext;
 import com.zetaplugins.zetacore.command.annotation.Command;
@@ -41,15 +42,18 @@ public final class WithdrawHeartCommand extends BaseCommand {
     private final SettingsService settings;
     private final ItemStacks stacks;
     private final EliminationEnforcer enforcer;
+    private final Webhooks webhooks;
 
     public WithdrawHeartCommand(JavaPlugin plugin, CommandSupport support, StorageService storage,
-                                SettingsService settings, ItemStacks stacks, EliminationEnforcer enforcer) {
+                                SettingsService settings, ItemStacks stacks, EliminationEnforcer enforcer,
+                                Webhooks webhooks) {
         super(plugin, support, Permissions.WITHDRAW);
         this.messages = support.messages();
         this.storage = storage;
         this.settings = settings;
         this.stacks = stacks;
         this.enforcer = enforcer;
+        this.webhooks = webhooks;
     }
 
     @Override
@@ -108,7 +112,7 @@ public final class WithdrawHeartCommand extends BaseCommand {
             if (current.rules().elimination().announce()) {
                 messages.broadcast(MessageKeys.ELIMINATED_BY_NATURE, Map.of("%player%", player.getName()));
             }
-            // TODO: elimination webhook, once WebHookManager is ported
+            webhooks.eliminated(player.getName(), null);
         });
     }
 
