@@ -1,0 +1,172 @@
+# LifeStealZ v3 configuration
+# All heart amounts are in whole hearts (1 heart = 2 health points).
+
+# Language file in plugins/LifeStealZ/lang (without .yml)
+lang: "en-US"
+
+# Look for a new version on Modrinth when the server starts, and tell the console and operators who join
+checkForUpdates: true
+
+hearts:
+  # How many hearts a new player starts with
+  start: 10
+  # The most hearts a player can reach by gaining hearts.
+  # The permission "lifestealz.maxhearts.<n>" overrides this for a player.
+  max: 20
+  # A player whose hearts would drop to this amount or below is eliminated
+  min: 0
+  # Hearts after being revived (or respawning with elimination mode RESPAWN)
+  revive: 1
+  # How often a player can be revived. -1 means unlimited.
+  maxRevives: -1
+  # Whether "/lifestealz hearts add" and "set" respect the heart cap
+  enforceMaxOnAdminCommands: false
+
+death:
+  heartsPerKill: 1
+  heartsPerNaturalDeath: 1
+  # Whether being killed by a player costs hearts
+  loseHeartsToPlayers: true
+  # Whether any other death costs hearts
+  loseHeartsToNature: true
+  # Drop the hearts at the victim instead of giving them to the killer
+  dropHeartsOnKill: false
+  # Drop the lost hearts on a natural death (otherwise they are gone)
+  dropHeartsOnNaturalDeath: true
+  # Drop the hearts at the killer if they are already at their cap
+  dropHeartsIfKillerAtMax: true
+
+elimination:
+  # BAN:       the player is kicked and can't join until revived
+  # SPECTATOR: the player stays online in spectator mode until revived
+  # RESPAWN:   the player is not eliminated and continues with "hearts.revive" hearts
+  mode: BAN
+  # How long BAN and SPECTATOR last, e.g. "12h", "7d" or "1d12h". "0" means until revived.
+  # Players then come back with "hearts.revive" hearts. This doesn't count towards "hearts.maxRevives".
+  # A change also applies to players who are already eliminated.
+  duration: "0"
+  # Broadcast eliminations (replaces the vanilla death message)
+  announce: true
+  # Whether the killer still gets (or drops) the hearts on an elimination
+  rewardKiller: true
+  # Console commands run on elimination. &player& is the eliminated player.
+  commands: []
+
+heartGainCooldown:
+  enabled: false
+  # Seconds before a player can gain hearts from a kill again
+  duration: 120
+  # Drop the hearts at the killer while they are on cooldown (otherwise they are gone)
+  dropOnCooldown: true
+  # Don't let players pick up heart items during the cooldown. Picking one up also starts it.
+  preventPickup: true
+
+antiAlt:
+  # Detect kills between players with the same IP address
+  enabled: true
+  logAttempt: true
+  # Don't let the kill cost or give any hearts
+  preventKill: false
+  sendMessage: false
+  # Console commands run for both players. &player& is the player's name.
+  commands: []
+
+# There are two kinds of grace periods:
+# - a personal one for each player, which starts when they first join
+# - a global one for everyone, which admins control with "/lifestealz graceperiod global <start [duration] | stop>"
+gracePeriod:
+  # Whether players get a personal grace period. The global one works either way.
+  enabled: false
+  # Seconds the personal grace period lasts after the first join
+  duration: 60
+  # The rest applies to both kinds.
+  # Whether players in a grace period can damage other players and be damaged by them
+  pvp: false
+  # Whether players in a grace period still lose or gain hearts
+  loseHearts: false
+  gainHearts: false
+  # Whether they can use heart items
+  useHearts: false
+
+# Players with the "lifestealz.bypass" permission (not granted to ops by default)
+bypass:
+  enabled: true
+  loseHearts: false
+  gainHearts: false
+  useHearts: false
+
+# Which item from items.yml is used ...
+heartItems:
+  # ... or handed out by /withdrawheart. Should be worth 1 heart, or withdrawing creates or loses hearts.
+  withdraw: "defaultheart"
+  # ... when a player is killed by a player (death.dropHeartsOnKill)
+  kill: "defaultheart"
+  # ... on any other death (death.dropHeartsOnNaturalDeath)
+  naturalDeath: "defaultheart"
+  # ... when the killer is on cooldown (heartGainCooldown.dropOnCooldown)
+  heartGainCooldown: "defaultheart"
+  # ... when the killer is at their cap (death.dropHeartsIfKillerAtMax)
+  maxHearts: "defaultheart"
+
+# What happens when a player uses a heart item
+heartUse:
+  # Seconds before a player can use another heart
+  cooldown: 0
+  # Also heal the player by the gained hearts
+  heal: false
+  # Play the totem animation
+  totemEffect: false
+  # Console commands. &player& is the player's name.
+  commands: []
+
+# Turning hearts into items with /withdrawheart
+withdraw:
+  # Hearts a player must have left afterwards
+  minRemainingHearts: 0
+  # Whether players can withdraw their last hearts, which eliminates them. They have to confirm it.
+  # Never possible with elimination mode RESPAWN.
+  allowElimination: true
+  # Whether players in a grace period can withdraw hearts
+  duringGracePeriod: false
+
+# Reviving with a revive item or beacon
+revival:
+  # Console commands run when a revive beacon starts reviving.
+  # Placeholders: &player&, &target&, &location&, &locationX&, &locationY&, &locationZ&
+  startCommands: []
+  # Console commands run when a player has been revived. The location is "null" without a beacon.
+  commands: []
+  # Shown to everyone while a beacon is reviving. The title is "reviveBossbarTitle" in the language file.
+  bossbar:
+    enabled: false
+    # BLUE, GREEN, PINK, PURPLE, RED, WHITE or YELLOW
+    color: RED
+    # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12 or SEGMENTED_20
+    style: SOLID
+
+# The official resource pack with textures for the items. It is added to the server's own resource pack and
+# those of other plugins instead of replacing them. Choose the textures with "texture" in items.yml.
+resourcePack:
+  # While this is off, all items look like their material
+  enabled: false
+  # Kick players who decline the pack. Without the pack, items with a texture show as a purple and black square.
+  force: false
+  # Shown when players are asked to accept the pack. Leave empty for the default text.
+  prompt: ""
+  # Link to your own version of the pack. Leave empty for the official one.
+  url: ""
+  # SHA-1 hash of the file behind your link. Without it, players may keep an outdated version.
+  sha1: ""
+
+# Messages to a Discord channel. The texts are the "webhook..." entries in the language file.
+webhook:
+  # When a player is eliminated
+  elimination: false
+  # When a player is revived
+  revive: false
+  # Create one in Discord under "Edit Channel" > "Integrations" > "Webhooks" and copy its link.
+  # Keep it secret: anyone with the link can post to the channel.
+  url: ""
+
+# Recommended, as custom items in item frames may allow duplicating them
+preventCustomItemsInItemFrames: true

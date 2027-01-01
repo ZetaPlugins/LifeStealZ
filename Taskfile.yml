@@ -1,0 +1,65 @@
+# https://taskfile.dev
+version: '3'
+
+vars:
+  PACK: plugin/target/LifeStealZ-Pack.zip
+  PORT: '{{.PORT | default "8000"}}'
+  SERVER_CONFIG: '{{.SERVER_CONFIG | default "plugin/server/plugins/LifeStealZ/config.yml"}}'
+
+tasks:
+  default:
+    silent: true
+    cmds:
+      - task --list
+
+  version:set:
+    desc: Set the project version in all modules (VERSION=3.0.0)
+    requires:
+      vars: [VERSION]
+    cmds:
+      - mvn -q -B versions:set -DnewVersion={{shellQuote .VERSION}} -DgenerateBackupPoms=false
+
+  pack:build:
+    desc: Build the resource pack
+    cmds:
+      - mvn -q -pl plugin -am compile
+
+  pack:update:
+    desc: Build the resource pack and put its link and hash into the test server's config
+    deps: [pack:build]
+    silent: true
+    cmds:
+      - |
+        python3 - "{{.PACK}}" "{{.PORT}}" "{{.SERVER_CONFIG}}" <<'EOF'
+        import hashlib, pathlib, re, sys
+
+        pack, port, config = sys.argv[1:]
+        values = {
+            "enabled": "true",
+            "url": f'"http://127.0.0.1:{port}/LifeStealZ-Pack.zip"',
+            "sha1": f'"{hashlib.sha1(pathlib.Path(pack).read_bytes()).hexdigest()}"',
+        }
+        path = pathlib.Path(config)
+        text = path.read_text("utf-8") if path.exists() else ""
+        # The section ends at the next line that is neither indented nor empty.
+        section = re.search(r"^resourcePack:[^\n]*\n(?:[ \t]+[^\n]*\n?|\n)*", text, re.M)
+        updated = section.group() if section else ""
+        complete = bool(section)
+        for key, value in values.items():
+            updated, count = re.subn(rf"^(  {key}:).*$", lambda m: f"{m[1]} {value}", updated, flags=re.M)
+            complete &= count == 1
+        if complete:
+            path.write_text(text[:section.start()] + updated + text[section.end():], "utf-8")
+            print(f'Updated {config}. Run "/lifestealz reload" on the server to apply it.')
+        else:
+            print(f"Could not update {config}. Put this into it:\n\nresourcePack:")
+            print("\n".join(f"  {key}: {value}" for key, value in values.items()))
+        EOF
+
+  pack:serve:
+    desc: Update the test server's config and serve the pack to a game on this computer (PORT=8000)
+    deps: [pack:update]
+    silent: true
+    cmds:
+      - echo "After changing the pack, run \"task pack:update\" in another terminal. Stop with Ctrl+C."
+      - python3 -m http.server {{.PORT}} --bind 127.0.0.1 --directory plugin/target

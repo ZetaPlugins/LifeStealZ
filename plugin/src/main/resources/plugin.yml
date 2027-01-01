@@ -1,0 +1,16 @@
+name: LifeStealZ
+version: '${project.version}'
+main: com.zetaplugins.lifestealz.plugin.LifeStealZ
+api-version: '1.21.4'
+author: Kartoffelchipss
+website: https://lifestealz.com/
+description: The Ultimate LifeSteal SMP Plugin!
+softdepend:
+  - PlaceholderAPI
+  - WorldGuard
+  - floodgate
+
+permissions:
+  lifestealz.bypass:
+    description: Protects hearts on death (see "bypass" in config.yml)
+    default: false

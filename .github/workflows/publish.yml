@@ -4,6 +4,9 @@ on:
   release:
     types: [published]
 
+env:
+  MIN_MC_VERSION: '1.21.4'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,7 +37,15 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lifestealz-jar
-          path: target/lifestealz-${{ github.event.release.tag_name }}.jar
+          path: plugin/target/LifeStealZ-${{ github.event.release.tag_name }}.jar
+          if-no-files-found: error
+
+      - name: Upload resource pack artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lifestealz-pack
+          path: plugin/target/LifeStealZ-Pack.zip
+          if-no-files-found: error
 
   upload_release_asset:
     needs: build
@@ -46,10 +57,18 @@ jobs:
           name: lifestealz-jar
           path: target/
 
-      - name: Upload JAR to GitHub Release
+      - name: Download resource pack artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: lifestealz-pack
+          path: target/
+
+      - name: Upload JAR and resource pack to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: target/lifestealz-${{ github.event.release.tag_name }}.jar
+          files: |
+            target/LifeStealZ-${{ github.event.release.tag_name }}.jar
+            target/LifeStealZ-Pack.zip
           body: ${{ github.event.release.body }}
 
   publish_modrinth:
@@ -70,23 +89,11 @@ jobs:
           version: ${{ github.event.release.tag_name }}
           name: 'LifeStealZ ${{ github.event.release.tag_name }}'
           changelog: ${{ github.event.release.body }}
-          files: '["target/lifestealz-${{ github.event.release.tag_name }}.jar"]'
+          files: '["target/LifeStealZ-${{ github.event.release.tag_name }}.jar"]'
           loaders: |-
             paper
             purpur
-          game-versions: |-
-            1.21.4
-            1.21.5
-            1.21.6
-            1.21.7
-            1.21.8
-            1.21.9
-            1.21.10
-            1.21.11
-            26.1
-            26.1.1
-            26.1.2
-            26.2
+          game-versions: '>=${{ env.MIN_MC_VERSION }}'
           status: 'listed'
           channel: 'release'
 
@@ -100,6 +107,14 @@ jobs:
           name: lifestealz-jar
           path: target/
 
+      - name: Get supported Paper versions
+        id: paper
+        run: |
+          set -o pipefail
+          deps=$(curl -sSf https://hangar.papermc.io/api/v1/platforms/PAPER/versions \
+            | jq -ce --arg min "$MIN_MC_VERSION" '[.[] | if .subVersions == [] then .version else .subVersions[] end] | {PAPER: .[:(index($min) // error("Hangar does not list version " + $min)) + 1]}')
+          echo "deps=$deps" >> "$GITHUB_OUTPUT"
+
       - name: Publish to Hangar
         uses: benwoo1110/hangar-upload-action@v1
         with:
@@ -111,11 +126,8 @@ jobs:
             [
               {
                 "platforms": ["PAPER"],
-                "path": "target/lifestealz-${{ github.event.release.tag_name }}.jar"
+                "path": "target/LifeStealZ-${{ github.event.release.tag_name }}.jar"
               }
             ]
           description: ${{ github.event.release.body }}
-          platform_dependencies: |
-            {
-              "PAPER": ["1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10", "1.21.11", "26.1", "26.1.1", "26.1.2", "26.2"]
-            }
+          platform_dependencies: ${{ steps.paper.outputs.deps }}

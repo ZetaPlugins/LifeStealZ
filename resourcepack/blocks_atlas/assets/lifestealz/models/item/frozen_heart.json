@@ -1,0 +1,6 @@
+{
+  "parent": "lifestealz:item/vanilla_heart",
+  "textures": {
+    "layer0": "lifestealz:item/frozen_heart"
+  }
+}

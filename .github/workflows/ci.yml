@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Test and build with Maven
+        run: mvn -B clean package
+
+      - name: Upload plugin and resource pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: lifestealz
+          path: |
+            plugin/target/LifeStealZ-*.jar
+            plugin/target/LifeStealZ-Pack.zip
+          if-no-files-found: error

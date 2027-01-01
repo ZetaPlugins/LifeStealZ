@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:item/generated",
+  "display": {
+    "gui": {
+      "translation": [
+        -1,
+        1,
+        0
+      ]
+    }
+  }
+}
