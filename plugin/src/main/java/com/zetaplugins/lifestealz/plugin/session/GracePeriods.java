@@ -1,18 +1,23 @@
 package com.zetaplugins.lifestealz.plugin.session;
 
 import com.zetaplugins.lifestealz.core.player.PlayerRecord;
+import com.zetaplugins.lifestealz.plugin.StorageService;
 import com.zetaplugins.lifestealz.plugin.config.PluginSettings;
 import com.zetaplugins.lifestealz.plugin.config.SettingsService;
 import com.zetaplugins.lifestealz.plugin.message.Messages;
 import com.zetaplugins.zetacore.di.annotation.PostConstruct;
 import com.zetaplugins.zetacore.di.annotation.Service;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -26,13 +31,17 @@ public final class GracePeriods {
     private static final long CHECK_TICKS = 20;
 
     private final JavaPlugin plugin;
+    private final StorageService storage;
     private final SettingsService settings;
     private final Messages messages;
     private final Logger logger;
     private final GlobalGracePeriod global;
+    private final PersonalGracePeriodEnds personalEnds = new PersonalGracePeriodEnds();
 
-    public GracePeriods(JavaPlugin plugin, SettingsService settings, Messages messages, Logger logger) {
+    public GracePeriods(JavaPlugin plugin, StorageService storage, SettingsService settings, Messages messages,
+                        Logger logger) {
         this.plugin = plugin;
+        this.storage = storage;
         this.settings = settings;
         this.messages = messages;
         this.logger = logger;
@@ -46,10 +55,28 @@ public final class GracePeriods {
         } catch (IOException e) {
             logger.log(Level.SEVERE, "Could not load the global grace period", e);
         }
-        Bukkit.getScheduler().runTaskTimer(plugin, this::announceEnd, CHECK_TICKS, CHECK_TICKS);
+        Bukkit.getScheduler().runTaskTimer(plugin, this::announceEnds, CHECK_TICKS, CHECK_TICKS);
     }
 
-    private void announceEnd() {
+    private void announceEnds() {
+        boolean globalOver = announceGlobalEnd();
+        Instant now = Instant.now();
+        PluginSettings current = settings.get();
+        List<PlayerRecord> online = Bukkit.getOnlinePlayers().stream()
+                .map(player -> storage.players().session(player.getUniqueId()))
+                .flatMap(Optional::stream)
+                .toList();
+        List<UUID> ended = personalEnds.update(online, record -> !personalLeft(record, now, current).isZero());
+        // They are still protected by the global one, or were just told that it ended.
+        if (globalOver || !global.left(now).isZero()) return;
+        for (UUID id : ended) {
+            Player player = Bukkit.getPlayer(id);
+            if (player != null) messages.send(player, "gracePeriodEnd", Map.of());
+        }
+    }
+
+    /** @return whether it has just ended */
+    private boolean announceGlobalEnd() {
         boolean over;
         try {
             over = global.clearIfOver(Instant.now());
@@ -58,6 +85,7 @@ public final class GracePeriods {
             over = true;
         }
         if (over) messages.broadcast("globalGracePeriodEnd", Map.of());
+        return over;
     }
 
     /** Starts the global grace period for the given time, replacing the current one. Server thread only. */
