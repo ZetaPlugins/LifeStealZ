@@ -1,512 +1,160 @@
-<img width="900" height="300" alt="LifeStealZ Banner" src="https://github.com/user-attachments/assets/e231ef9c-0f5e-46d3-a86e-44b8e42ccc52" />
+<p align="center">
+  <img width="900" alt="LifeStealZ, a lifesteal SMP plugin for Minecraft" src="https://raw.githubusercontent.com/KartoffelChipss/LifeStealZ/main/.github/assets/banner.png" />
+</p>
 
----
+<h3 align="center">Kill players and steal their hearts</h3>
 
-![paper](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/supported/paper_vector.svg)
-![purpur](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/supported/purpur_vector.svg)
-[![github](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/github_vector.svg)](https://github.com/KartoffelChipss/lifestealz)
-[![modrinth](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/modrinth_vector.svg)](https://modrinth.com/plugin/lifestealz)
-[![hangar](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/available/hangar_vector.svg)](https://hangar.papermc.io/KartoffelChipss/LifestealZ)
-[![discord-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/social/discord-plural_vector.svg)](https://strassburger.org/discord)
-[![gitbook](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/documentation/gitbook_vector.svg)](https://docs.zetaplugins.com/lifestealz)
-[![generic-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/translate/generic-plural_vector.svg)](https://twoglot.com/@KartoffelChipss/lifestealz/)
-[![website](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/documentation/website_vector.svg)](https://lifestealz.com)
+<p align="center">
+  <a href="https://modrinth.com/plugin/lifestealz"><img alt="Download on Modrinth" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/modrinth_vector.svg" /></a>
+  <a href="https://docs.zetaplugins.com/lifestealz"><img alt="Read the docs" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/documentation/gitbook_vector.svg" /></a>
+  <a href="https://strassburger.org/discord"><img alt="Join the Discord" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg" /></a>
+</p>
 
-LifeStealZ is a lifesteal SMP plugin, that allows you to steal hearts from other players, when you kill them. If a player has no more hearts, he is eliminated. You can craft additional hearts or a revive crystal. With this crystal, you can bring back eliminated teammates.
+**LifeStealZ** is a **lifesteal SMP plugin** for Minecraft servers running **Paper** or **Purpur**. Every kill takes a heart from your victim and adds it to your health bar. Lose your last heart and you're eliminated, until a friend brings you back.
 
-LifeStealZ offers a great amount of admin tools and is highly customizable. You can change every message and change everything about the custom items.
+Drop it in your plugins folder and your lifesteal server is ready to play. If you want, you can then customize the plugin to whatever you want.
 
-<br>
+## How it works
 
----
+1. **Steal:** kill a player to take one of their hearts, up to 20 by default.
+2. **Trade:** turn your hearts into items with `/withdrawheart`, then gift them, sell them or hide them in your base.
+3. **Craft:** make new hearts from rare materials.
+4. **Survive:** at zero hearts, you're out.
+5. **Revive:** craft a **Revive Beacon**, place it and protect it while it brings your teammate back. If someone breaks it, the revive fails!
 
-![FeaturesBanner](https://strassburger.org/img/lifestealz/banner_features.png)
+## Features
 
-**Main Features**
+- **Heart items** you can withdraw, craft, drop and trade
+- **Revive Beacons** with lasers, particles and an optional boss bar
+- **Your choice of elimination:** ban players, make them spectators or let them respawn
+- **Grace periods** for new players, or for the whole server at the start of a season
+- **Alt account detection** to spot heart farming
+- **Heart gain cooldowns** to slow down kill streaks
+- **In-game recipe viewer**, so nobody has to ask how to craft a heart
+- **Discord webhooks** that announce eliminations and revives
+- **Admin commands** to manage hearts, items, revives and player data
+- **SQLite and MySQL** storage
+- Works with **PlaceholderAPI**, **WorldGuard** and **PvPManager**
 
-* ✅ Stealing hearts
-* ✅ Withdraw hearts
-* ✅ Customizable heart items
-* ✅ Custom crafting recipes
-* ✅ Revive beacon
-* ✅ Maximal and starter hearts
-* ✅ Disable totems
-* ✅ Disable crystal pvp
-* ✅ Ingame recipe viewer
-* ✅ PlaceholderAPI placeholders
-* ✅ Custom WorldGuard flags
-* ✅ Admin commands
-* ✅ HEX colors and gradients support
-* ✅ SQLite and MySQL support
+## Custom textures
 
-**Languages**
+<p align="center">
+  <img width="900" alt="LifeStealZ resource pack textures: custom hearts, a revive crystal, ankh and feather, and five Revive Beacon designs" src="https://raw.githubusercontent.com/KartoffelChipss/LifeStealZ/main/.github/assets/textures.png" />
+</p>
 
-* English (`en-US`)
-* German (`de-DE`)
-* Spanish (`es-ES`)
-* French (`fr-FR`)
-* Czech (`cs-CZ`)
-* Polish (`pl-PL`)
-* Vietnamese (`vi-VN`)
-* Chinese (Simplified) (`zh-CN`)
-* Russian (`ru-RU`)
-* Dutch (`nl-NL`)
-* Portuguese (`pt-BR`)
-* Japanese (`ja-JP`)
+LifeStealZ has its own **resource pack** with 10 hearts, 5 Revive Beacons and 3 revive item textures to choose from. Turn it on in the config and players are asked to load it when they join. No extra plugins or mods needed.
 
-<br>
+Got your own pack? Use your own item models instead.
 
----
+## Make it yours
 
-![PermissionsBanner](https://strassburger.org/img/lifestealz/banner_permissions.png)
+- **Create your own items:** a heart worth 5 hearts? A heart that only works when you're almost out? Go for it.
+- **Design your own recipes:** add as many as you like, and even use custom items as ingredients.
+- **Set your own rules:** choose starting hearts, maximum hearts, hearts per kill, revive limits and what happens on natural deaths.
+- **Rewrite every message:** with HEX colors, gradients and [MiniMessage](https://docs.advntr.dev/minimessage/format.html) formatting.
+- **Run your own commands** when someone is eliminated, gets revived or uses a heart.
 
-- **lifestealz.admin.reload** - Allow to reload the plugin
-- **lifestealz.admin.setlife** - Allow to set the amount of hearts, a player has
-- **lifestealz.admin.giveitem** - Allow to give custom items to a player
-- **lifestealz.admin.eliminate** - Allows to eliminate players with the `/eliminate` command
-- **lifestealz.admin.revive** - Allow a player to revive another player with the `/revive` command
-- **lifestealz.bypassrevivelimit** - Allow a player to bypass the revive limit
-- **lifestealz.bypass** - Prevent heart loss/drops/rewards on death (default: false)
-- **lifestealz.bypass.check** - Check bypass status for yourself and other players (default: op)
-- **lifestealz.withdraw** - Allow a player to withdraw hearts (true by default)
-- **lifestealz.revive** - Allow a player to revive others with a revive crystal (true by default)
-- **lifestealz.viewrecipes** - Allow a player to view the custom recipes (true by default)
-- **lifestealz.help** - Allow a player to access the help menu (true by default)
-- **lifestealz.viewhearts** - Allow a player to view the amount of hearts (`/hearts`) he has (true by default)
-- **lifestealz.maxhearts.[amount]** - Set the max hearts for a player. This overwrites the maxHearts in the config
+Everything is explained in the [documentation](https://docs.zetaplugins.com/lifestealz/).
 
-<br>
+## Speaks your language
 
----
+LifeStealZ comes with **15 languages**:
 
-![ConfigBanner](https://strassburger.org/img/lifestealz/banner_config.png)
+English, German, Spanish, French, Italian, Portuguese (Brazil), Dutch, Polish, Czech, Hungarian, Russian, Turkish, Vietnamese, Japanese and Chinese (Simplified)
 
-The conifuration is split into multiple files located at `plugins/LifeStealZ/`:
+Yours is missing, or something sounds off? [Help translate LifeStealZ](https://twoglot.com/@KartoffelChipss/lifestealz/) or add your own language file.
+
+## Get started
+
+1. Download LifeStealZ from [Modrinth](https://modrinth.com/plugin/lifestealz) or [Hangar](https://hangar.papermc.io/KartoffelChipss/LifestealZ).
+2. Put the file in your server's `plugins` folder.
+3. Restart the server and start stealing hearts.
+
+You need **Paper** or **Purpur** (or any other fork of Paper) for Minecraft **1.21.4 or newer**.
 
 <details>
-<summary>config.yml</summary>
+<summary><b>Commands and permissions</b></summary>
 
-```yml
-#     _      _  __        _____ _             _   ______
-#    | |    (_)/ _|      / ____| |           | | |___  /
-#    | |     _| |_ ___  | (___ | |_ ___  __ _| |    / /
-#    | |    | |  _/ _ \  \___ \| __/ _ \/ _` | |   / /
-#    | |____| | ||  __/  ____) | ||  __/ (_| | |  / /__
-#    |______|_|_| \___| |_____/ \__\___|\__,_|_| /_____|
+**Players** (allowed by default)
 
-# === COLOR CODES ===
-# This plugin supports old color codes like: &c, &l, &o, etc.
-# It also supports MiniMessage, a more advanced way to format messages:
-# https://docs.advntr.dev/minimessage/format.html
-# With MiniMessage, you can add HEX colors, gradients, hover and click events, etc.
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/hearts` | Shows your hearts | `lifestealz.viewhearts` |
+| `/withdrawheart [amount]` | Turns your hearts into items | `lifestealz.withdraw` |
+| `/lifestealz recipe` | Shows the recipes of custom items | `lifestealz.viewrecipes` |
+| `/lifestealz help` | Shows the help page | `lifestealz.help` |
 
+**Admins** (operators only by default)
 
-# === GENERAL SETTINGS ===
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/lifestealz hearts` | Views or changes a player's hearts | `lifestealz.admin.setlife` |
+| `/lifestealz giveitem` | Gives custom items | `lifestealz.admin.giveitem` |
+| `/lifestealz revive` | Revives a player | `lifestealz.admin.revive` |
+| `/lifestealz eliminate` | Eliminates a player | `lifestealz.admin.eliminate` |
+| `/lifestealz graceperiod` | Manages grace periods | `lifestealz.admin.graceperiod` |
+| `/lifestealz checkbypass` | Checks a player's bypass status | `lifestealz.admin.bypasscheck` |
+| `/lifestealz data` | Imports or exports player data | `lifestealz.managedata` |
+| `/lifestealz reload` | Reloads the config, items and language files | `lifestealz.admin.reload` |
 
-# If set to true, LifeStealZ will check for updates and let you know if there's a newer version
-checkForUpdates: true
+**Other permissions**
 
-# Set the language to any code found in the "lang" folder (don't add the .yml extension)
-# You can add your own language files. Use https://github.com/KartoffelChipss/LifeStealZ/tree/main/src/main/resources/lang/en-US.yml as a template
-# If you want to help translating the plugin, please refer to this article: https://lsz.strassburger.dev/contributing/localization
-#  | en-US | de-DE | es-ES | fr-FR | cs-CZ | vi-VN | zh-CN | pl-PL | nl-NL | ru-RU
-lang: "en-US"
+| Permission | What it does | Default |
+| --- | --- | --- |
+| `lifestealz.revive` | Lets players use revive items and beacons | Everyone |
+| `lifestealz.bypassrevivelimit` | Lets players revive beyond the revive limit | Operators |
+| `lifestealz.maxhearts.<number>` | Sets a player's maximum hearts | Nobody |
+| `lifestealz.bypass` | Protects a player's hearts on death | Nobody |
+| `lifestealz.item.<item id>` | Lets players use an item that requires a permission | Operators |
 
-
-# === HEART SETTINGS ===
-
-# The amount of hearts a player has when joining for the first time
-startHearts: 10
-# The maximal amount of hearts, a player can have
-# You can also set a per player limit using the lifestealz.maxhearts.[amount] permission or a per item limit in the items.yml file
-maxHearts: 20
-# The amount of hp a player should have after getting revived
-reviveHearts: 1
-# The amount of hearts the killer should gain and the victim should lose
-heartsPerKill: 1
-# The amount of hearts a player should lose when dying naturally
-heartsPerNaturalDeath: 1
-# The minimal amount of hearts. If a player gets to this amount of hearts, they will be eliminated.
-# PLEASE ONLY CHANGE IF YOU KNOW WHAT YOU ARE DOING!
-minHearts: 0
-# This option will enforce the heart limit on admin commands like /lifestealz hearts <add, set> <player> <amount>
-# Note that this
-enforceMaxHeartsOnAdminCommands: false
-# The custom items that should be used for the following scenarios (Must be an id from the items.yml)
-heartItem:
-  # This item will be used for anything that is not listed below (mostly legacy)
-  default: "defaultheart"
-  # This item will be given when a user withdraws a heart
-  withdraw: "defaultheart"
-  # This item will be dropped when a player is killed by another player and "dropHeartsPlayer" is enabled
-  kill: "defaultheart"
-  # This item will be dropped when a player is killed by natural causes and "dropHeartsNatural" is enabled
-  naturalDeath: "defaultheart"
-  # This item will be dropped if a player is killed, the killer is still on cooldown and "heartGainCooldown.dropOnCooldown" is enabled
-  heartGainCooldown: "defaultheart"
-  # This item will be dropped if a player is killed, the killer has reached the max amount of hearts and "dropHeartsIfMax" is enabled
-  maxHearts: "defaultheart"
-
-
-# === HEART BEHAVIOR SETTINGS ===
-
-# If hearts should be dropped when killed by player
-dropHeartsPlayer: false
-# If hearts should be dropped when killed naturally
-dropHeartsNatural: true
-# If a heart should be dropped, when the killer already has the max amount of hearts
-dropHeartsIfMax: true
-# If a player should lose a heart, when dying to hostile mobs or falldamage, lava, etc
-looseHeartsToNature: true
-# If a player should lose a heart, when being killed by another player
-looseHeartsToPlayer: true
-# Whether it should be announced, when a player got eliminated (has no more hearts)
-announceElimination: true
-
-# Allows players to withdraw a heart, even if they only have one left
-allowDyingFromWithdraw: true
-# If a player should also heal the appropriate amount of hearts, when using a heart item
-healOnHeartUse: false
-# If the totem effect should be played, when you use a heart
-playTotemEffect: false
-# The time you have to wait, before you can use another heart in Milliseconds
-heartCooldown: 0
-# How many times a player can be revived. Set to -1 to make it infinite
-maxRevives: -1
-
-
-# === Disabling Features ===
-
-# If the use of totems of undying should be prevented
-preventTotems: false
-# If crystalpvp should be disabled
-preventCrystalPVP: false
-# If the use of respawn anchors in the overworld should be prevented
-preventRespawnAnchors: false
-# If the use of beds in the nether and end should be prevented
-preventBeds: false
-# If the use of custom items in item frames should be prevented
-# It is recommended to leave this enabled, as people may be able to duplicate items otherwise
-preventCustomItemsInItemFrames: true
-
-
-# === Extensive Customization ===
-
-# Only disable this option if you want to add custom commands on elimination and don't want the player to get banned
-disablePlayerBanOnElimination: false
-# If the killer should gain a heart on elimination
-heartRewardOnElimination: true
-
-# Execute custom commands on events:
-# You can use &player& to insert the player name
-# For example: tempban &player& banreason 1d
-eliminationCommands:
-# - "say &player& got eliminated"
-# - "niceCommandtwo"
-
-# These commands will be executed when a player uses a heart item
-heartuseCommands:
-# - "say &player& used a heart item"
-
-# These commands will be executed when a player has been revived
-reviveuseCommands:
-# - "say &player& revived &target&"
-
-# These commands will be executed when a player starts reviving another player using a revive beacon
-reviveStartCommands:
-# - "broadcast &player& started reviving &target& at &location&"
-
-
-# Whether a custom Bossbar should appear when the revival process starts.
-showBossbar: false
-
-# The Title of the Bossbar
-# Placeholders: &target&, &remainingD&, &remainingH&, &remainingM&, &remainingS&, &location&, &locationX&, &locationY&, &locationZ&
-# Can be found in your lang file under "reviveBossbarTitle"
-
-# The Color of the Bossbar itself.
-# Available Options: BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
-bossbarColor: RED
-
-# The Style of the Bossbar.
-# Available Options: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
-bossbarStyle: SOLID
-
-gracePeriod:
-  # If a grace period should be enabled
-  enabled: false
-  # The time in seconds, the grace period should last
-  duration: 60
-  # If the end of the grace period should be announced
-  announce: true
-  # If a sound should be played, when the grace period ends
-  playSound: true
-
-  # Should a player be able to take damage from players during the grace period
-  damageFromPlayers: false
-  # Should a player be able to deal damage to players during the grace period
-  damageToPlayers: false
-  # Should a player be able to use hearts during the grace period
-  useHearts: false
-  # Should a player be able to loose hearts during the grace period (if set to false, the killer will also not gain a heart)
-  looseHearts: false
-  # Should a player be able to gain hearts during the grace period
-  gainHearts: false
-
-  # Custom commands to be executed when the grace period starts
-  startCommands:
-  # - "say The grace period for &player& has started"
-
-  # Custom commands to be executed when the grace period ends
-  endCommands:
-  # - "say The grace period for &player& has ended"
-
-# This section enables a permission-based bypass similar to the grace period.
-# The bypass permission is "lifestealz.bypass" and is not granted by default, even not to ops.
-bypassPermission:
-  # If the bypass permission feature should be enabled
-  enabled: true
-  # Should a player be able to take damage from players with bypass permission
-  damageFromPlayers: false
-  # Should a player be able to deal damage to players with bypass permission
-  damageToPlayers: false
-  # Should a player be able to use hearts with bypass permission
-  useHearts: false
-  # Should a player be able to lose hearts with bypass permission (if set to false, the killer will also not gain a heart)
-  looseHearts: false
-  # Should a player be able to gain hearts with bypass permission (if set to false, the victim will also not lose a heart)
-  gainHearts: false
-
-heartGainCooldown:
-  # A cooldown for how often people can gain a heart.
-  enabled: false
-  # How long the cooldown should be in Milliseconds
-  cooldown: 120000
-  # Drops the heart on the ground if a player kills someone, while still on cooldown
-  dropOnCooldown: true
-  # Prevents picking up hearts from the groun while on cooldown
-  preventPickup: true
-
-antiAlt:
-  # If the anti alt system should be enabled
-  enabled: true
-  # If possible alt kill attempts should be logged
-  logAttempt: true
-  # If possible alt kill attempts should be prevented
-  preventKill: false
-  # If a message should be sent to the player, when an alt kill attempt is detected
-  sendMessage: false
-  # Add custom comamnds, to be executed when a possible alt kill attempt is detected
-  # You can use &player& to insert the player name (commands are executed for both players)
-  commands:
-  # - "say Please don't kill alts"
-  # - "ban &player& 1h"
-
-webhook:
-  # If a webhook should be sent, when a player is eliminated
-  elimination: false
-  # If a webhook should be sent, when a player is revived
-  revive: false
-  # The URL of the webhook
-  url: ""
-```
 </details>
 
 <details>
-<summary>storage.yml</summary>
+<summary><b>PlaceholderAPI placeholders</b></summary>
 
-```yml
-# === Storage ===
+These work for online players.
 
-# The type of storage to use. You have the following options:
-# "SQLite", "MySQL", "MariaDB"
-type: "SQLite"
+| Placeholder | What it shows |
+| --- | --- |
+| `%lifestealz_name%` | The player's name |
+| `%lifestealz_hearts%` | How many hearts the player has |
+| `%lifestealz_maxhearts%` | The most hearts the player can have |
+| `%lifestealz_health%` | Current health in hearts, rounded up |
+| `%lifestealz_revived%` | How often the player has been revived |
+| `%lifestealz_maxrevives%` | How often a player can be revived (`-1` for unlimited) |
+| `%lifestealz_heartCooldown%` | Time until the player can use a heart again |
+| `%lifestealz_isInGracePeriod%` | Whether the player is in a grace period |
+| `%lifestealz_gracePeriodRemaining%` | Time left in the grace period (`-1` if there is none on the server, `∞` if it has no end) |
+| `%lifestealz_hasBypass%` | Whether the player's hearts are protected by the bypass permission |
 
-# This section is only relevant if you use a MySQL database
-host: "localhost"
-port: 3306
-database: "lifestealz"
-username: "root"
-password: "password"
-```
 </details>
 
 <details>
-<summary>items.yml</summary>
+<summary><b>WorldGuard flag</b></summary>
 
-```yml
-# === Custom Items ===
+Set the `heartloss` flag to `deny` to stop players from losing hearts in a region, for example at spawn:
 
-# Here you can modify everything about the custom items
-# You can change which item is dropped on death in the main config.yml
-
-defaultheart: # <- This is the item id that can be used in recipes and for permissions
-  # This is the name of the item that is displayed in the inventory
-  name: "&cHeart"
-  # The lore is the description of the item that is displayed in the inventory
-  lore:
-    - "&7Rightclick to use"
-  #  - "This would be a second line"
-  #  - "And this possibly a third line"
-  # The material is the item that is displayed in the inventory (Find all materials here: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
-  material: "NETHER_STAR"
-  # If set to true, the enchant glint will be applied to the item
-  enchanted: false
-  # The custom model data of the item (set to 0 for no custom model data)
-  # When using Minecraft 1.21.4 or newer, items also have a "minecraft:custom_model_data" property of "lifestealz_{itemId}"
-  customModelId: 0
-    # Custom item type for the item. You can use:
-    # - "heart" for a heart item
-    # - "revive" for a revive item
-    # - "revivebeacon" for a revive beacon item -> This item must actually be a beacon to work!
-    # - "none" for a custom item that can be used for crafting and can be used as a normal item (e.g. if it is an enderpearl it still can be thrown)
-  # - "non-usable" for a custom item that can be used for crafting and cannot be used as a normal item (e.g. if it is an enderpearl it cannot be thrown)
-  customItemType: "heart"
-  # --- Heart Item Settings --- (only relevant if customItemType is "heart")
-  # When customItemType is "heart", this value is used to determine how many hearts the item gives
-  customHeartValue: 1
-  # The minimum amount of hearts a player must have to use this item (only relevant if customItemType is "heart")
-  minHearts: 0
-  # The maximum amount of hearts a player can have to use this item (-1 for infinite) (only relevant if customItemType is "heart")
-  maxHearts: -1
-  # --- End of Heart Item Settings ---
-  # If this item requires a permission to be used (lifestealz.item.defaultheart)
-  requirePermission: false
-  # true if this item should be craftable
-  craftable: true
-  recipes:
-    # You can add as many recipes as you want
-    1:
-      # Every item represents one slot in the crafting table
-      # The first item in a row is the left most item in the crafting table
-      # If you want a slot to be blank, use 'AIR' or 'empty'
-      # If you want to use a simple material, use the material name (e.g. "DIAMOND_BLOCK"). Find all materials here: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html
-      # If you want to use other custom item (like hearts) use the custom item name (e.g. "defaultheart")
-      # If you want to use block or item tags, use the tag with a '#' in front (e.g. "#logs" or "#wool")
-      rowOne:
-        - "GOLD_BLOCK"
-        - "GOLD_BLOCK"
-        - "GOLD_BLOCK"
-      rowTwo:
-        - "OBSIDIAN"
-        - "NETHER_STAR"
-        - "OBSIDIAN"
-      rowThree:
-        - "DIAMOND_BLOCK"
-        - "DIAMOND_BLOCK"
-        - "DIAMOND_BLOCK"
-  # If the item should be burnable (Not destroyed by fire, lava, explosions, cactus, etc.)
-  invulnerable: false
-  # If the item should despawn after laying on the ground for 5 minutes
-  despawnable: true
-  # If this list is empty ("[]"), the item is available in all worlds
-  # If you want to limit the item to specific worlds, add the world names here
-  whitelistedWorlds: []
-  sound:
-    enabled: true
-    sound: ENTITY_PLAYER_LEVELUP # Find all sounds here: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html
-    volume: 1.0
-    pitch: 1.0
-
-revive:
-  name: "&cRevive Beacon"
-  lore:
-    - "&7Place down to use"
-  # The material has to be a beacon if customItemType is "revivebeacon"
-  material: "BEACON"
-  enchanted: true
-  customModelId: 0
-  customItemType: "revivebeacon"
-  # --- Revive Beacon specific Settings --- (only relevant if customItemType is "revivebeacon")
-  # The time in seconds it takes to revive a player
-  reviveTime: 30
-  # If players should be able to break the beacon while reviving, interrupting the revive process
-  allowBreakingBeaconWhileReviving: true
-  # The material around the beacon (AIR for no material)
-  decoyMaterial: "RED_STAINED_GLASS"
-  # If the revive beacon should be surrounded by enchant particles
-  showEnchantParticles: true
-  # If the revive beacon should show a laser while reviving
-  showLaser: true
-  # The material of the inner part of the beacon laser
-  innerLaserMaterial: "RED_GLAZED_TERRACOTTA"
-  # The material of the outer part of the beacon laser
-  outerLaserMaterial: "RED_STAINED_GLASS"
-  # If the revive beacon should show a particle ring while reviving
-  showParticleRing: true
-  # The color of the particle ring
-  # possible values: WHITE, GRAY, RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, PINK
-  particleColor: "RED"
-  # --- End of Revive Beacon specific Settings ---
-  requirePermission: false # (lifestealz.item.revive)
-  craftable: true
-  recipes:
-    1:
-      rowOne:
-        - "DIAMOND"
-        - "BEACON"
-        - "DIAMOND"
-      rowTwo:
-        - "OBSIDIAN"
-        - "defaultheart"
-        - "OBSIDIAN"
-      rowThree:
-        - "DIAMOND"
-        - "BEACON"
-        - "DIAMOND"
-  invulnerable: false
-  despawnable: true
-  whitelistedWorlds: []
-  sound:
-    enabled: false
-    sound: ENTITY_PLAYER_LEVELUP
-    volume: 1.0
-    pitch: 1.0
-
-# You can add as many custom items as you want
 ```
+/rg flag spawn heartloss deny
+```
+
 </details>
 
-If you want a slot in the crafting recipe to be blank, replace the block name with `AIR`.
+## Need help?
 
-### WorldGuard Flags
+- **[Docs](https://docs.zetaplugins.com/lifestealz)** for setup and configuration
+- **[Discord](https://strassburger.org/discord)** for support, ideas and updates
+- **[GitHub Issues](https://github.com/KartoffelChipss/LifeStealZ/issues)** for bugs and feature requests
+- **[lifestealz.com](https://lifestealz.com)**, the official website
 
-To set a custom worldguard flag, you have to use `/rg flags` and scroll to the last page.
+## Stats
 
-There you can set the following flags:
-- **heartloss** - Allow heart loss in this region
+<p align="center">
+  <a href="https://modrinth.com/plugin/lifestealz"><img alt="Modrinth downloads" src="https://img.shields.io/modrinth/dt/lifestealz?style=for-the-badge&logo=modrinth&label=Downloads&color=ff5555&labelColor=232526" /></a>
+  <a href="https://bstats.org/plugin/bukkit/LifeStealZ/18735"><img alt="Servers using LifeStealZ" src="https://img.shields.io/bstats/servers/18735?style=for-the-badge&label=Servers&color=ff5555&labelColor=232526" /></a>
+  <a href="https://bstats.org/plugin/bukkit/LifeStealZ/18735"><img alt="Players on LifeStealZ servers" src="https://img.shields.io/bstats/players/18735?style=for-the-badge&label=Players&color=ff5555&labelColor=232526" /></a>
+</p>
 
-<bR>
-
----
-
-![PlaceholderBanner](https://strassburger.org/img/lifestealz/banner_placeholder.png)
-
-If you are using [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) on your server, you can use the following placeholders:
-
-- **%lifestealz_hearts%** - The amount of hearts a user has
-- **%lifestealz_maxhearts%** - The maximum amount of hearts a user can have
-- **%lifestealz_health%** - The current health, that the player has (half hearts rounded up)
-- **%lifestealz_revived%** - The amount of times a player has been revived
-- **%lifestealz_isInGracePeriod%** - If the player is in the grace period
-- **%lifestealz_gracePeriodRemaining%** - The remaining time of the grace period, e.g. "1m 30s" (-1 if grace periods are disabled)
-- **%lifestealz_heartCooldown%** - The time until the player can use a heart item again, e.g. "1m 30s"
-- **%lifestealz_hasBypass%** - If the player has the bypass permission (and it is enabled)
-- **%lifestealz_maxrevives%** - How often a player can be revived (-1 if unlimited)
-- **%lifestealz_name%** - The name of the player
-
-These placeholders only work for players who are online.
-
-<br>
-
----
-
-![PlaceholderBanner](https://strassburger.org/img/lifestealz/banner_support.png)
-
-If you need help with the setup of the plugin, or found a bug, you can join my discord [here](https://strassburger.org/discord).
-
-[![discord-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/social/discord-plural_vector.svg)](https://strassburger.org/discord)
-
----
-
-[![Usage](https://bstats.org/signatures/bukkit/LifeStealZ.svg)](https://bstats.org/plugin/bukkit/LifeStealZ/18735)
+<p align="center">
+  <a href="https://bstats.org/plugin/bukkit/LifeStealZ/18735"><img alt="LifeStealZ usage over time on bStats" src="https://bstats.org/signatures/bukkit/LifeStealZ.svg" /></a>
+</p>
