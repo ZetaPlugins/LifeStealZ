@@ -4,10 +4,8 @@ newVersionAvailable: |-
   &7Eine neue Version von LifeStealZ ist verfügbar!
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cVerwendung: %usage%"
-noPermsError: "<red>Du hast keine Berechtigung, diesen Befehl auszuführen!"
 needToBePlayer: "&cDu musst ein Spieler sein, um diesen Befehl ausführen zu können!"
 playerNotFound: "&cSpieler nicht gefunden!"
-worldNotWhitelisted: "&cDiese Welt ist nicht auf der LifeStealZ Whitelist!"
 specifyPlayerOrBePlayer: "&cDu musst entweder einen Spieler angeben oder selbst ein
   Spieler sein!"
 noPermissionError: "&cDu hast keine Berechtigung, das zu benutzen!"
@@ -39,7 +37,6 @@ connotSetHeartsBelowOrToZero: "&cDu kannst die Herzen eines Spielers nicht unter
   auf 0 setzen!"
 getHearts: "&c%player% &7hat derzeit &c%amount% &7Herzen!"
 reloadMsg: "&7Das Plugin wurde erfolgreich neu geladen!"
-versionMsg: "&7Du benutzt Version <red>%version%"
 newVersionMsg: |2
 
   &c<b><grey>></grey> LifeStealZ</b> <grey>v%version%</grey>
@@ -74,14 +71,6 @@ importData: |-
   &cBitte starte den Server neu um eine saubere Migration zu garantieren!
 importDataError: "&cFeher beim Importieren der Daten! Überprüfe die Konsole für Details."
 importingData: "&7Importiere Spielerdaten..."
-unwhitelistedWorld: |2
-
-  <red><b><grey>></grey> Welt-Whitelist</b></red>
-
-  <gray>Du spielst auf der Welt <red><click:COPY_TO_CLIPBOARD:'&world&'><hover:show_text:'&7Copy to clipboard'>&world&</hover></click></red>.
-  Diese welt ist nicht auf der Whitelist. LSZ wird hier nicht funktionieren.</gray>
-
-  <red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>Dokumentation</click></u></red>   <red><u><click:open_url:'https://strassburger.org/discord'>Support Discord</click></u></red>   <u><hover:show_text:'<gray>Zum ignorieren, setze 'supressWhitelistMessage' auf <b>true</b> in der config datei.</gray>'><red>Nachricht verbergen</red></hover></u>
 itemFramesDisabled: "&cDu kannst keine besonderen Gegenstände in Gegenstandsrahmen
   platzieren!"
 itemMinHearts: "&cDu benötigst mindestens %amount% Herzen, um diesen Gegenstand zu
@@ -98,8 +87,6 @@ gracePeriodEnd: "&7Deine Schutzzeit ist abgelaufen!"
 noDamageInGracePeriod: "&cDu kannst während der Schutzzeit keine Spieler angreifen!"
 noHeartUseInGracePeriod: "&cDu kannst während der Schutzzeit keine Herzen benutzen!"
 noHeartGainInGracePeriod: "&cDu kannst während der Schutzzeit keine Herzen erhalten!"
-noHeartGainFromPlayersInGracePeriod: "&cDu kannst während der Schutzzeit keine Herzen
-  von Spielern erhalten!"
 noHeartLossInGracePeriod: "&cDu kannst während der Schutzzeit keine Herzen verlieren!"
 gracePeriodSkipSuccess: "&7Erfolgreich die Schutzzeit für &c%playerCount% &7Spieler
   übersprungen."

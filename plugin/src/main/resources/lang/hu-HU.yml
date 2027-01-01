@@ -6,10 +6,8 @@ newVersionAvailable: |-
   &7A LifeStealZ -nek egy új verziója elérhető!
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cHasználat: %usage%"
-noPermsError: "<red>Nincsen jogod, hogy végrehajtsd ezt a parancsot!"
 needToBePlayer: "&cJátékosnak kell lenned a parancs végrehajtásához!"
 playerNotFound: "&cJátékos nem találva!"
-worldNotWhitelisted: "&cEz a világ nincsen megengedve a LifeStealZ -nek!"
 specifyPlayerOrBePlayer: "&cKi kell jelölnöd egy játékost, vagy egy játékosnak kell
   lenned!"
 noPermissionError: "&cNincsen jogod, hogy ezt használd!"
@@ -37,7 +35,6 @@ removeHeartsConfirmMultiple: "&7Sikeresen eltávolítva &c%amount% &7szívek &c%
 connotSetHeartsBelowOrToZero: "&cNem állíthatod egy játékos szívét 0 alá vagy 0-ra!"
 getHearts: "&c%player% &7 -nak/nek éppen &c%amount% &7 szíve van!"
 reloadMsg: "&7Sikeresen újraindítottad a plugint!"
-versionMsg: "&7A <red>%version% verziót használod"
 newVersionMsg: |2
 
   &c<b><grey>></grey> LifeStealZ</b> <grey>v%version%</grey>
@@ -74,14 +71,6 @@ importData: |-
 importDataError: "&cNem sikerült importálni az adatokat! A részletekért ellenőrizze
   a konzolt."
 importingData: "&7Játékosadatok importálása..."
-unwhitelistedWorld: |2
-
-  <red><b><grey>></grey> Engedélyezett világok</b></red>
-
-  <gray>Éppen a  <red><click:COPY_TO_CLIPBOARD:'&world&'><hover:show_text:'&7Copy to clipboard'>&world&</hover></click></red> nevű világon játszasz.
-  Ez a világ nincs engedélyezve, itt az LSZ nem fog működni.</gray>
-
-  <red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>Dokumentáció</click></u></red>   <red><u><click:open_url:'https://strassburger.org/discord'>Segítségkérő discord</click></u></red>   <u><hover:show_text:'<gray>Ha ignorálni akarod, allítsd be a 'supressWhitelistMessage' -t <b>true</b> -ra a config fájl-ba.</gray>'><red>Tűntesd el az üzenetet</red></hover></u>
 itemFramesDisabled: "&cNem rakhatsz egyedi tárgyakat tárgykeretekbe!"
 itemMinHearts: "&cLegalább %amount% darab szívednek kell lennie, hogy használd ezt
   a tárgyat!"
@@ -97,8 +86,6 @@ gracePeriodEnd: "&7 A türelmi időszak véget ért!"
 noDamageInGracePeriod: "&c A türelmi időszak alatt nem okozhatsz sebzést a játékosoknak!"
 noHeartUseInGracePeriod: "&c A türelmi időszak alatt nem használhatsz szíveket!"
 noHeartGainInGracePeriod: "&c A türelmi időszak alatt nem lehet szíveket szerezni!"
-noHeartGainFromPlayersInGracePeriod: "&cNem szerezhetsz szíveket a játékosoktól a
-  türelmi időszak alatt!"
 noHeartLossInGracePeriod: "&c A türelmi időszakban nem veszítheted el a szívedet!"
 gracePeriodSkipSuccess: "&7Sikeresen kihagyta a türelmi időszakot a következő játékos
   számára: &c%playerCount% &7."

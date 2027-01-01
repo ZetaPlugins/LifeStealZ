@@ -6,9 +6,7 @@ newVersionAvailable: |-
   &7Đã có phiên bản mới của LifeStealZ!
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cCách sử dụng: %usage%"
-noPermsError: "<red>bạn không có quyền thực hiện lệnh này!"
 playerNotFound: "&cKhông tìm thấy người chơi!"
-worldNotWhitelisted: "&cThế giới này không nằm trong danh sách trắng của LifeStealZ!"
 specifyPlayerOrBePlayer: "&cBạn cần chỉ định một người chơi hoặc tự mình trở thành
   người chơi!"
 noPermissionError: "&cBạn không có quyền sử dụng cái này!"
@@ -24,7 +22,6 @@ eliminateionAnnouncementNature: "&c%player% &7đã bị loại bỏ!"
 setHeartsConfirm: "&7Đã đặt thành công trái tim của &c%player%&7 thành &c%amount%"
 getHearts: "&c%player% &7hiện có &c%amount% &7trái tim!"
 reloadMsg: "&7Đã tải lại plugin thành công!"
-versionMsg: "&7Bạn đang sử dụng phiên bản <red>%version%"
 noWithdraw: "&cBạn sẽ bị loại nếu rút lại một trái tim!"
 withdrawConfirmmsg: "&8&oSử dụng <underline><click:SUGGEST_COMMAND:/withdrawheart
   %amount% confirm>/withdrawheart %amount% xác nhận</click></underline> nếu bạn thực
@@ -49,14 +46,6 @@ exportData: "&7Đã xuất thành công dữ liệu người chơi sang &c%file%
 importData: |-
   &7Đã nhập data thành công &c%file%.csv&7!
   &cVui lòng khởi động lại máy chủ để đảm bảo quá trình di chuyển hoàn hảo!
-unwhitelistedWorld: |2
-
-  <red><b><grey>></grey> Danh sách trắng thế giới</b></red>
-
-  <gray>Bạn hiện đang chơi trên thế giới <red><click:COPY_TO_CLIPBOARD:'&world&'><hover:show_text:'&7Copy to clipboard'>&world&</hover></click></red>.
-  Thế giới này không nằm trong danh sách trắng. LSZ sẽ không kích hoạt ở đây.</gray>
-
-  <red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>Tài liệu</click></u></red> <red><u><click:open_url :'https://strassburger.org/discord'>Hỗ trợ Discord</click></u></red> <u><hover:show_text:'<gray>Để bỏ qua: Đặt 'supressWhitelistMessage' thành <b> true</b> trong tệp cấu hình.</gray>'><red>Ẩn tin nhắn</red></hover></u>
 
 webhookEliminationTitle: "Người chơi bị loại bỏ"
 webhookElimination: "**%player%** đã bị loại bỏ bởi **%killer%**!"

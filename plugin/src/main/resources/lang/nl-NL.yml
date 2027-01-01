@@ -4,9 +4,7 @@ newVersionAvailable: |-
   &7Een nieuwe versie van LifeStealZ is beschikbaar!
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cGebruik: %usage%"
-noPermsError: "<red>Je hebt geen toegang om dit commando uit te voeren!"
 playerNotFound: "&cSpeler niet gevonden!"
-worldNotWhitelisted: "&cDeze wereld is niet ge-whitelist voor LifeStealZ!"
 specifyPlayerOrBePlayer: "&cJe moet een speler opgeven of zelf een speler zijn!"
 noPermissionError: "&cJe hebt geen toegang om dit te gebruiken!!"
 noPlayerData: "&cDeze speler heeft nog niet op deze server gespeeld!"
@@ -35,7 +33,6 @@ connotSetHeartsBelowOrToZero: "&cJe kunt een speler's hartjes niet lager dan of 
   0 zetten!"
 getHearts: "&c%player% &7heeft momenteel &c%amount% &7hartjes!"
 reloadMsg: "&7De plugin is succesvol herladen!"
-versionMsg: "&7Je gebruikt versie <red>%version%"
 newVersionMsg: |2
 
   &c<b><grey>></grey> LifeStealZ</b> <grey>v%version%</grey>
@@ -70,14 +67,6 @@ importData: |-
   &cHerstart de server om een vlekkeloze migratie te garanderen!
 importDataError: "&cGegevens importeren mislukt! Controleer de console voor meer informatie."
 importingData: "&7Spelergegevens importeren..."
-unwhitelistedWorld: |2
-
-  <red><b><grey>></grey> Wereld Whitelist</b></red>
-
-  <gray>Je speelt momenteel op wereld <red><click:COPY_TO_CLIPBOARD:'&world&'><hover:show_text:'&7Kopieer naar klembord'>&world&</hover></click></red>.
-  Deze wereld is niet ge-whitelist. LSZ zal hier niet activeren.</gray>
-
-  <red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>Documentatie</click></u></red>   <red><u><click:open_url:'https://strassburger.org/discord'>Support Discord</click></u></red>   <u><hover:show_text:'<gray>Om te negeren: Stel 'supressWhitelistMessage' in op <b>true</b> in het config bestand.</gray>'><red>Verberg Bericht</red></hover></u>
 itemFramesDisabled: "&cJe kunt geen aangepaste voorwerpen in voorwerplijsten plaatsen!"
 itemMinHearts: "&cJe hebt minimaal %amount% hartjes nodig om dit voorwerp te gebruiken!"
 itemMaxHearts: "&cJe hebt het maximale aantal hartjes voor dit voorwerp bereikt!"
@@ -92,8 +81,6 @@ gracePeriodEnd: "&7Je genadeperiode is afgelopen!"
 noDamageInGracePeriod: "&cJe kunt spelers geen schade toebrengen tijdens de genadeperiode!"
 noHeartUseInGracePeriod: "&cJe kunt geen hartjes gebruiken tijdens de genadeperiode!"
 noHeartGainInGracePeriod: "&cJe kunt geen hartjes verdienen tijdens de genadeperiode!"
-noHeartGainFromPlayersInGracePeriod: "&cJe kunt geen hartjes van spelers krijgen tijdens
-  hun genadeperiode!"
 noHeartLossInGracePeriod: "&cJe kunt geen hartjes verliezen tijdens de genadeperiode!"
 gracePeriodSkipSuccess: "&7De genadeperiode voor &c%playerCount% &7spelers is succesvol
   overgeslagen."

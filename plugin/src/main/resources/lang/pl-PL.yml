@@ -4,9 +4,7 @@ newVersionAvailable: |-
   &7Dostępna jest nowa wersja pluginu LifeStealZ!
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cUżycie: %usage%"
-noPermsError: "<red>Nie masz permisji do tej komendy!"
 playerNotFound: "&cNie znaleziono gracza"
-worldNotWhitelisted: "&cTen świat nie znajduje się na whitelist LifeStealZ"
 specifyPlayerOrBePlayer: "&cMusisz albo określić gracza, albo sam być graczem!"
 noPermissionError: "&cNie masz do tego permisji!"
 noPlayerData: "&cTen gracz nie grał jeszcze na tym serwerze!"
@@ -21,7 +19,6 @@ eliminateionAnnouncementNature: "&c%player% &7został wyeliminowany!"
 setHeartsConfirm: "&7Pomyślnie ustawiono graczowi &7%player% c%amount% &7serc"
 getHearts: "&c%player% &7aktualnie ma &c%amount% &7serc!"
 reloadMsg: "&7Pomyślnie przeładowałeś plugin!"
-versionMsg: "&7Używasz wersji <red>%version%"
 noWithdraw: "&cJeśli wypłacisz serce, zostaniesz wyeliminowany!"
 withdrawConfirmmsg: "&8&oUżyj <underlined><click:SUGGEST_COMMAND:/withdrawheart %amount%
   potwierdź>/withdrawheart %amount% potwierdź</click></underlined> jeśli naprawdę
@@ -46,14 +43,6 @@ exportData: "&7Pomyślnie wyeksportowano dane gracza do &c%file%.csv"
 importData: |-
   &7Pomyślnie zaimportowano &c%file%.csv&7!
   &cZrestartuj serwer, aby zapewnić bezproblemową migrację!
-unwhitelistedWorld: |2
-
-  <red><b><grey>></grey> Whitelista świata</b></red>
-
-  <gray>Obecnie grasz na świecie <red><click:COPY_TO_CLIPBOARD:'&world&'><hover:show_text:'&7Kopiuj do schowka'>&world&</hover></click></red>.
-  Ten świat nie znajduje się na białej liście. LSZ nie zostanie tutaj aktywowany.</gray>
-
-  <red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>Dokumentacja</click></u></red> <red><u><click:open_url:'https://strassburger.org/discord'>Wsparcie Discord</click></u></red> <u><hover:show_text:'<gray>Aby zignorować: Ustaw 'supressWhitelistMessage' na <b>true</b> w pliku konfiguracyjnym.</gray>'><red>Ukryj wiadomość</red></hover></u>
 itemFramesDisabled: "&cNie możesz umieszczać custom przedmiotów w ramkach!"
 itemMinHearts: Aby użyć tego przedmiotu, potrzebujesz co najmniej %amount% serc
 itemMaxHearts: "&cOsiągnąłeś maksymalną liczbę serc dla tego przedmiotu!"

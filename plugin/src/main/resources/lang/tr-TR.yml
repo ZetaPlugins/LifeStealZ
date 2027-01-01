@@ -4,10 +4,8 @@ newVersionAvailable: |-
   &7LifeStealZ'nin yeni bir sürümü mevcut!
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cKullanım: %usage%"
-noPermsError: "<red>Bu komutu kullanmaya yetkin yok!"
 needToBePlayer: "&cBu komutu kullanmak için bir oyuncu olmalısın!"
 playerNotFound: "&cOyuncu bulunamadı!"
-worldNotWhitelisted: "&cBu dünya LifeStealZ için whitelist’te değil!"
 specifyPlayerOrBePlayer: "&cYa bir oyuncu belirtmeli ya da kendin bir oyuncu olmalısın!"
 noPermissionError: "&cBunu kullanmak için yetkin yok!"
 noPlayerData: "&cBu oyuncu henüz bu sunucuda oynamadı!"
@@ -36,7 +34,6 @@ removeHeartsConfirmMultiple: "&c%pamount% &7oyuncudan başarıyla &c%amount% &7k
 connotSetHeartsBelowOrToZero: "&cBir oyuncunun canını 0 veya altına düşüremezsin!"
 getHearts: "&c%player% &7şu anda &c%amount% &7kalbe sahip!"
 reloadMsg: "&7Eklenti başarıyla yeniden yüklendi!"
-versionMsg: "&7Kullandığın sürüm: <red>%version%"
 newVersionMsg: |2
 
   &c<b><grey>></grey> LifeStealZ</b> <grey>v%version%</grey>
@@ -69,12 +66,6 @@ importData: "&7Oyuncu verileri başarıyla &c%file% &7dosyasından içe aktarıl
   çalışması için lütfen sunucuyu yeniden başlat!"
 importDataError: "&cVeriler içe aktarılamadı! Detaylar için konsolu kontrol et!"
 importingData: "&7Oyuncu verileri içe aktarılıyor..."
-unwhitelistedWorld: "\n<red><b><grey>></grey> Dünya Whitelist'i</b></red>\n\n<gray>Şu
-  anda <red><click:COPY_TO_CLIPBOARD:'&world&'><hover:show_text:'&7Panoya kopyala'>&world&</hover></click></red>
-  dünyasında oynuyorsun.\nBu dünya whitelist'te değil. LSZ burada aktif olmayacak.</gray>\n\n<red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>Dokümantasyon</click></u></red>
-  \n<red><u><click:open_url:'https://strassburger.org/discord'>Destek Discord</click></u></red>
-  \n<u><hover:show_text:'<gray>Yok saymak için: config dosyasında ''supressWhitelistMessage''
-  ayarını <b>true</b> yap.</gray>'><red>Mesajı Gizle</red></hover></u>\n"
 itemFramesDisabled: "&cEşya çerçevelerine özel eşya koyamazsın!"
 itemMinHearts: "&cBu eşyayı kullanmak için en az &c%amount% &ckalbe sahip olmalısın!"
 itemMaxHearts: "&cBu eşya için maksimum kalp sınırına ulaştın!"
@@ -89,8 +80,6 @@ gracePeriodEnd: "&7Dokunulmazlık süresi sona erdi!"
 noDamageInGracePeriod: "&cDokunulmazlık süresinde oyunculara vuramazsın!"
 noHeartUseInGracePeriod: "&cDokunulmazlık süresinde kalp kullanamazsın!"
 noHeartGainInGracePeriod: "&cDokunulmazlık süresinde kalp kazanamazsın!"
-noHeartGainFromPlayersInGracePeriod: "&cDokunulmazlık süresinde oyunculardan kalp
-  kazanamazsın!"
 noHeartLossInGracePeriod: "&cDokunulmazlık süresinde kalp kaybedemezsin!"
 gracePeriodSkipSuccess: "&7Dokunulmazlık süresi başarıyla atlandı: &c%playerCount%
   &7oyuncu."

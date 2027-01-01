@@ -4,9 +4,7 @@ newVersionAvailable: |-
   &7Une nouvelle version de LifeStealZ est disponible!
   &c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>
 usageError: "&cUtilisation : %utilisation%"
-noPermsError: "<red>Vous n'avez pas la permission d'exécuter cette commande!"
 playerNotFound: "&cJoueur non trouvé!"
-worldNotWhitelisted: "&cCe monde n'est pas whitelist de LifeStealZ!"
 specifyPlayerOrBePlayer: "&cVous devez soit spécifier un joueur, soit être vous-même
   un joueur!"
 noPermissionError: "&cVous n'avez pas la permission d'utiliser ceci!"
@@ -34,7 +32,6 @@ connotSetHeartsBelowOrToZero: "&cVous ne pouvez pas mettre le cœur d'un joueur 
   dessous ou à 0!"
 getHearts: "&c%player% &7possède actuellement &c%amount% &7coeurs!"
 reloadMsg: "&7Le plugin a été rechargé avec succès!"
-versionMsg: "&7Vous utilisez la version <red>%version%"
 newVersionMsg: |2
 
   &c<b><grey>></grey> LifeStealZ</b> <grey>v%version%</grey>
@@ -66,14 +63,6 @@ exportData: "&7Les données du joueur ont été exportées avec succès vers &c%
 importData: |-
   &7Importation réussie du &c%file%.csv&7 !
   &cVeuillez redémarrer le serveur pour garantir une migration sans problème!
-unwhitelistedWorld: |2
-
-  <red><b><grey>></grey> World Whitelist</b></red>
-
-  <gray>Vous jouez actuellement sur le monde <red><click:COPY_TO_CLIPBOARD:'&world&'><hover:show_text:'&7copier dans le presse papier'>&world&</hover></click></red>.
-  Ce monde n'est pas whitelist. LSZ ne s’activera pas ici.</gray>
-
-  <red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>Documentation</click></u></red>   <red><u><click:open_url:'https://strassburger.org/discord'>Support Discord</click></u></red>   <u><hover:show_text:'<gray>Pour ignorer: mettre 'supressWhitelistMessage' a <b>true</b>dans le fichier de configuration.</gray>'><red>Cacher le message</red></hover></u>
 itemFramesDisabled: "&cVous ne pouvez pas mettre d’éléments personnalisés dans des
   cadres!"
 itemMinHearts: "&cVous avez besoin d’au moins %amount% cœurs pour utiliser cet objet!"
@@ -92,7 +81,5 @@ noHeartUseInGracePeriod: "&cVous ne pouvez pas utiliser de cœurs pendant la pé
   de grâce!"
 noHeartGainInGracePeriod: "&cVous ne pouvez pas gagner de cœurs pendant la période
   de grâce!"
-noHeartGainFromPlayersInGracePeriod: "&cVous ne pouvez pas perdre de cœurs pendant
-  la période de grâce!"
 noHeartLossInGracePeriod: "&cVous ne pouvez pas perdre de cœurs pendant la période
   de grâce!"

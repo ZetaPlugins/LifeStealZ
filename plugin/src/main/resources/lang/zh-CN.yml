@@ -2,10 +2,8 @@
 prefix: "&8[&cLifeStealZ]&8"
 newVersionAvailable: "&7发现新版本的 LifeStealZ！\n&c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>"
 usageError: "&c用法：%usage%"
-noPermsError: "<red>你没有权限执行此命令！"
 needToBePlayer: "&c你必须作为一个玩家才能执行此命令！"
 playerNotFound: "&c未找到该玩家！"
-worldNotWhitelisted: "&c此世界未被列入 LifeStealZ 的白名单！"
 specifyPlayerOrBePlayer: "&c请指定一个玩家或者作为一个玩家来执行此命令！"
 noPermissionError: "&c没有权限！"
 noPlayerData: "&c该玩家尚未在服务器中游玩过！"
@@ -28,7 +26,6 @@ removeHeartsConfirmMultiple: "&7成功从 &c%pamount% 名玩家身上移除了 &
 connotSetHeartsBelowOrToZero: "&c你不能将玩家的心数设置为 0 或更少！"
 getHearts: "&c%player% &7目前拥有 &c%amount% &7颗心！"
 reloadMsg: "&7插件重载成功！"
-versionMsg: "&7你正在使用版本 <red>%version%"
 newVersionMsg: "\\n&c<b><grey>></grey> LifeStealZ</b> <grey>v%version%</grey>\\n\\n&c
   <u><click:open_url:'https://wiki.lifestealz.com/'>文档</click></u>  &c<u><click:open_url:'https://strassburger.org/discord'>支持
   Discord</click></u>\\n"
@@ -58,11 +55,6 @@ exportingData: "&7正在导出玩家数据..."
 importData: "&7已成功导入 &c%file%&7！\\n&c请重启服务器以确保数据迁移无误！"
 importDataError: "&c导入数据失败！请查看控制台以获取详细信息。"
 importingData: "&7正在导入玩家数据..."
-unwhitelistedWorld: "\\n<red><b><grey>></grey> 世界白名单</b></red>\\n\\n<gray>你当前所在的世界是
-  <red><click:COPY_TO_CLIPBOARD:'&world&'><hover:show_text:'&7点击复制到剪贴板'>&world&</hover></click></red>。\\n此世界未被白名单允许，LifestealZ
-  在此世界不会生效。</gray>\\n\\n<red><u><click:open_url:'https://lsz.strassburger.dev/configuration/whitelist'>配置文档</click></u></red>
-  \  <red><u><click:open_url:'https://strassburger.org/discord'>支持 Discord</click></u></red>
-  \  <u><hover:show_text:'<gray>要忽略此消息：请在配置中设置 'supressWhitelistMessage' 为 <b>true</b>。</gray>'><red>隐藏消息</red></hover></u>\\n"
 itemFramesDisabled: "&c你不能把这个物品放入展示框！"
 itemMinHearts: "&c你需要至少 %amount% 颗心才能使用此物品！"
 itemMaxHearts: "&c你已经达到了此物品可用的最大心数！"
@@ -77,7 +69,6 @@ gracePeriodEnd: "&7你的保护期已结束！"
 noDamageInGracePeriod: "&c在保护期内你无法攻击其他玩家！"
 noHeartUseInGracePeriod: "&c在保护期内你无法使用心！"
 noHeartGainInGracePeriod: "&c在保护期内你无法获得心！"
-noHeartGainFromPlayersInGracePeriod: "&c你无法从仍处于保护期的玩家处获得心！"
 noHeartLossInGracePeriod: "&c在保护期内你不会失去心！"
 gracePeriodSkipSuccess: "&7成功跳过 &c%playerCount% &7名玩家的保护期"
 gracePeriodResetSuccess: "&7成功重置 &c%playerCount% &7名玩家的保护期"
