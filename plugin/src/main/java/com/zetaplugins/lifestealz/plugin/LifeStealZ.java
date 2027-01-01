@@ -5,7 +5,7 @@ import com.zetaplugins.lifestealz.plugin.region.Regions;
 import com.zetaplugins.zetacore.ZetaCorePlugin;
 import com.zetaplugins.zetacore.annotation.ZetaPlugin;
 
-@ZetaPlugin(packagePrefix = "com.zetaplugins.lifestealz.plugin", commandNamespace = "lifestealz")
+@ZetaPlugin(packagePrefix = "com.zetaplugins.lifestealz.plugin", commandNamespace = "lifestealz", bstatsId = 18735)
 public final class LifeStealZ extends ZetaCorePlugin {
     @Override
     public void onLoad() {
