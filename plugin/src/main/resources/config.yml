@@ -4,6 +4,9 @@
 # Language file in plugins/LifeStealZ/lang (without .yml)
 lang: "en-US"
 
+# Look for a new version on Modrinth when the server starts, and tell the console and operators who join
+checkForUpdates: true
+
 hearts:
   # How many hearts a new player starts with
   start: 10

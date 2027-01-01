@@ -1,6 +1,6 @@
 ---
 prefix: "&8[&cLifeStealZ]&8"
-newVersionAvailable: "&7发现新版本的 LifeStealZ！\\n&c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>"
+newVersionAvailable: "&7发现新版本的 LifeStealZ！\n&c<click:OPEN_URL:https://modrinth.com/plugin/lifestealz/versions>https://modrinth.com/plugin/lifestealz/versions</click>"
 usageError: "&c用法：%usage%"
 noPermsError: "<red>你没有权限执行此命令！"
 needToBePlayer: "&c你必须作为一个玩家才能执行此命令！"

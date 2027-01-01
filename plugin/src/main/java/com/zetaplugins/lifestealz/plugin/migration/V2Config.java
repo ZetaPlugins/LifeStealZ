@@ -16,6 +16,7 @@ public final class V2Config {
     /** Settings that mean the same in both versions. */
     private static final List<Setting> SETTINGS = List.of(
             same("lang"),
+            same("checkForUpdates"),
             new Setting("startHearts", "hearts.start"),
             new Setting("maxHearts", "hearts.max"),
             new Setting("minHearts", "hearts.min"),
@@ -71,7 +72,7 @@ public final class V2Config {
 
     /** Other settings that only exist in v2. */
     private static final List<String> ONLY_IN_V2 = List.of("disablePlayerBanOnElimination", "heartCooldown",
-            "heartGainCooldown.cooldown", "bypassPermission.enabled", "heartItem.default", "checkForUpdates",
+            "heartGainCooldown.cooldown", "bypassPermission.enabled", "heartItem.default",
             "preventTotems", "preventCrystalPVP", "preventRespawnAnchors", "preventBeds");
 
     private static final List<String> ONLY_IN_V3 = List.of("hearts", "death", "elimination", "heartItems", "heartUse",

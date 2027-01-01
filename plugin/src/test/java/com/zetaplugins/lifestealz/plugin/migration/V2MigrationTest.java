@@ -138,6 +138,7 @@ class V2MigrationTest {
     void keepsEverySetting() throws IOException {
         Files.writeString(folder.resolve("config.yml"), """
                 lang: de-DE
+                checkForUpdates: false
                 startHearts: 11
                 maxHearts: 31
                 reviveHearts: 5

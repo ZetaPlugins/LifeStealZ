@@ -12,6 +12,7 @@ import java.util.List;
 @ConfigFile("config")
 public class MainConfig {
     public String lang = "en-US";
+    public boolean checkForUpdates = true;
     public Hearts hearts = new Hearts();
     public Death death = new Death();
     public Elimination elimination = new Elimination();
