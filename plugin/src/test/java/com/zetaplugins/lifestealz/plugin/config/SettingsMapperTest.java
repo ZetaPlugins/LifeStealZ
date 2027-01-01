@@ -16,6 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.Properties;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -42,18 +43,18 @@ class SettingsMapperTest {
     @Test
     void shippedItemSettingsMatchFieldDefaults() {
         ItemCatalog items = ItemParser.parse(yaml("items.yml"));
-        assertThat(PluginSettings.from(load("config.yml", MainConfig.class), items).items())
-                .isEqualTo(PluginSettings.from(new MainConfig(), items).items());
+        assertThat(PluginSettings.from(load("config.yml", MainConfig.class), items, new Properties()).items())
+                .isEqualTo(PluginSettings.from(new MainConfig(), items, new Properties()).items());
     }
 
     @Test
     void withdrawingToEliminationIsNeverPossibleWhenRespawning() {
         MainConfig config = new MainConfig();
         ItemCatalog items = ItemParser.parse(yaml("items.yml"));
-        assertThat(PluginSettings.from(config, items).items().withdrawal().rules().allowElimination()).isTrue();
+        assertThat(PluginSettings.from(config, items, new Properties()).items().withdrawal().rules().allowElimination()).isTrue();
 
         config.elimination.mode = EliminationMode.RESPAWN;
-        assertThat(PluginSettings.from(config, items).items().withdrawal().rules().allowElimination()).isFalse();
+        assertThat(PluginSettings.from(config, items, new Properties()).items().withdrawal().rules().allowElimination()).isFalse();
     }
 
     @Test
@@ -62,12 +63,12 @@ class SettingsMapperTest {
         config.heartItems.kill = "nope";
         ItemCatalog items = ItemParser.parse(yaml("items.yml"));
 
-        assertThatThrownBy(() -> PluginSettings.from(config, items)).hasMessageContaining("heartItems.kill").hasMessageContaining("nope");
+        assertThatThrownBy(() -> PluginSettings.from(config, items, new Properties())).hasMessageContaining("heartItems.kill").hasMessageContaining("nope");
     }
 
     @Test
     void shippedConfigValues() {
-        PluginSettings settings = PluginSettings.from(load("config.yml", MainConfig.class), ItemParser.parse(yaml("items.yml")));
+        PluginSettings settings = PluginSettings.from(load("config.yml", MainConfig.class), ItemParser.parse(yaml("items.yml")), new Properties());
         LifestealSettings rules = settings.rules();
 
         assertThat(rules.hearts().start()).isEqualTo(Health.ofHearts(10));

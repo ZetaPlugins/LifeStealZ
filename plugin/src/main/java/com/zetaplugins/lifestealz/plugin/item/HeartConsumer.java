@@ -88,7 +88,7 @@ public final class HeartConsumer {
         if (rules.heal()) PlayerHealth.heal(player, value);
         item.sound().ifPresent(sound -> Sounds.find(sound.sound())
                 .ifPresent(s -> player.playSound(player.getLocation(), s, sound.volume(), sound.pitch())));
-        if (rules.totemEffect()) playTotemEffect(player);
+        if (rules.totemEffect()) playTotemEffect(player, item);
         messages.send(player, "heartconsume", Map.of("%amount%", value.hearts()));
         for (String command : rules.commands()) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("&player&", player.getName()));
@@ -105,9 +105,12 @@ public final class HeartConsumer {
     }
 
     /** The client animates the totem it believes to be holding, so the real inventory stays untouched. */
-    private void playTotemEffect(Player player) {
+    private void playTotemEffect(Player player, CustomItem item) {
         ItemStack totem = new ItemStack(Material.TOTEM_OF_UNDYING);
-        totem.editMeta(meta -> ItemStacks.setModel(meta, "totem", 0));
+        totem.editMeta(meta -> {
+            ItemStacks.setModel(meta, "totem", 0);
+            meta.setItemModel(stacks.model(item)); // the animation shows the used heart
+        });
         player.sendEquipmentChange(player, EquipmentSlot.OFF_HAND, totem);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!player.isOnline()) return;

@@ -2,6 +2,7 @@ package com.zetaplugins.lifestealz.plugin.item;
 
 import com.zetaplugins.lifestealz.core.item.HeartUse;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.permissions.Permissible;
 
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.Optional;
 /**
  * One item from items.yml.
  *
+ * @param texture item model used while the resource pack is on; empty for the normal look
  * @param heart  only meaningful for {@link ItemType#HEART}
  * @param beacon only meaningful for {@link ItemType#REVIVE_BEACON}
  * @param worlds names of the worlds the item can be used in; empty means all
@@ -21,6 +23,7 @@ public record CustomItem(
         Material material,
         boolean enchanted,
         int customModelId,
+        Optional<NamespacedKey> texture,
         ItemType type,
         HeartUse heart,
         Beacon beacon,

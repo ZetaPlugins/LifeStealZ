@@ -2,7 +2,9 @@ package com.zetaplugins.lifestealz.plugin.item;
 
 import com.zetaplugins.lifestealz.core.Health;
 import com.zetaplugins.lifestealz.core.item.HeartUse;
+import com.zetaplugins.lifestealz.plugin.pack.PackTextures;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
@@ -52,6 +54,7 @@ public final class ItemParser {
                 type == ItemType.REVIVE_BEACON ? Material.BEACON : material(id, s, "material", "NETHER_STAR"),
                 s.getBoolean("enchanted", false),
                 s.getInt("customModelId", 0),
+                texture(id, s),
                 type,
                 heart(id, s),
                 beacon(id, s),
@@ -62,6 +65,14 @@ public final class ItemParser {
                 s.getBoolean("despawnable", true),
                 List.copyOf(s.getStringList("whitelistedWorlds")),
                 sound(id, s));
+    }
+
+    private static Optional<NamespacedKey> texture(String id, ConfigurationSection s) {
+        try {
+            return PackTextures.parse(s.getString("texture", PackTextures.NONE));
+        } catch (IllegalArgumentException e) {
+            throw invalid(id + ".texture", e.getMessage());
+        }
     }
 
     private static HeartUse heart(String id, ConfigurationSection s) {

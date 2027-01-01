@@ -1,0 +1,86 @@
+package com.zetaplugins.lifestealz.plugin.pack;
+
+import com.zetaplugins.lifestealz.plugin.config.MainConfig;
+import org.bukkit.NamespacedKey;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+import java.util.Properties;
+import java.util.stream.Stream;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class PackTest {
+    private static final Path PACK = Path.of("../resourcepack");
+
+    private final MainConfig.ResourcePack config = new MainConfig.ResourcePack();
+    private final Properties official = new Properties();
+
+    PackTest() {
+        official.setProperty("url", "https://example.com/official.zip");
+        official.setProperty("sha1", "a".repeat(40));
+    }
+
+    @Test
+    void namesMatchThePack() throws IOException {
+        try (Stream<Path> files = Files.list(PACK.resolve("assets/lifestealz/items"))) {
+            assertThat(files.map(f -> f.getFileName().toString().replace(".json", "")))
+                    .containsExactlyInAnyOrderElementsOf(PackTextures.NAMES);
+        }
+    }
+
+    @Test
+    void buildStoresHashOfTheZip() throws Exception {
+        Properties built = new Properties();
+        try (InputStream in = PackTest.class.getResourceAsStream("/resourcepack.properties")) {
+            built.load(in);
+        }
+        byte[] hash = MessageDigest.getInstance("SHA-1").digest(Files.readAllBytes(Path.of("target/LifeStealZ-Pack.zip")));
+        assertThat(built.getProperty("sha1")).isEqualTo(HexFormat.of().formatHex(hash));
+        assertThat(built.getProperty("url")).startsWith("https://github.com/").doesNotContain("$");
+    }
+
+    @Test
+    void parsesTextures() {
+        assertThat(PackTextures.parse("none")).isEmpty();
+        assertThat(PackTextures.parse("heart")).contains(new NamespacedKey("lifestealz", "heart"));
+        assertThat(PackTextures.parse("mypack:hearts/ruby")).contains(new NamespacedKey("mypack", "hearts/ruby"));
+        assertThatThrownBy(() -> PackTextures.parse("hart")).hasMessageContaining("hart").hasMessageContaining("crystal_heart");
+        assertThatThrownBy(() -> PackTextures.parse("My Pack:x")).hasMessageContaining("My Pack:x");
+    }
+
+    @Test
+    void isOptIn() {
+        assertThat(PackSettings.from(config, official)).isEmpty();
+    }
+
+    @Test
+    void usesOfficialPackUnlessThereIsAnother() {
+        config.enabled = true;
+        config.sha1 = "b".repeat(40); // belongs to a custom url
+        PackSettings pack = PackSettings.from(config, official).orElseThrow();
+        assertThat(pack.url()).hasToString("https://example.com/official.zip");
+        assertThat(pack.sha1()).isEqualTo("a".repeat(40));
+
+        config.url = "https://example.com/mine.zip";
+        pack = PackSettings.from(config, official).orElseThrow();
+        assertThat(pack.url()).hasToString("https://example.com/mine.zip");
+        assertThat(pack.sha1()).isEqualTo("b".repeat(40));
+    }
+
+    @Test
+    void explainsInvalidValues() {
+        config.enabled = true;
+        config.url = "pack.zip";
+        assertThatThrownBy(() -> PackSettings.from(config, official)).hasMessageContaining("resourcePack.url");
+        config.url = "https://example.com/mine.zip";
+        config.sha1 = "abc";
+        assertThatThrownBy(() -> PackSettings.from(config, official)).hasMessageContaining("resourcePack.sha1");
+    }
+}

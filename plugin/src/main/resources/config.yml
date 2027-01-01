@@ -129,5 +129,19 @@ revival:
     # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12 or SEGMENTED_20
     style: SOLID
 
+# The official resource pack with textures for the items. It is added to the server's own resource pack and
+# those of other plugins instead of replacing them. Choose the textures with "texture" in items.yml.
+resourcePack:
+  # While this is off, all items look like their material
+  enabled: false
+  # Kick players who decline the pack. Without the pack, items with a texture show as a purple and black square.
+  force: false
+  # Shown when players are asked to accept the pack. Leave empty for the default text.
+  prompt: ""
+  # Link to your own version of the pack. Leave empty for the official one.
+  url: ""
+  # SHA-1 hash of the file behind your link. Without it, players may keep an outdated version.
+  sha1: ""
+
 # Recommended, as custom items in item frames may allow duplicating them
 preventCustomItemsInItemFrames: true

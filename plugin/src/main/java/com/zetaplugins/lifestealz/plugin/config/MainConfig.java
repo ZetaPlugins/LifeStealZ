@@ -24,6 +24,7 @@ public class MainConfig {
     public Withdraw withdraw = new Withdraw();
     public Revival revival = new Revival();
     public boolean preventCustomItemsInItemFrames = true;
+    public ResourcePack resourcePack = new ResourcePack();
 
     @ConfigSection
     public static class Hearts {
@@ -117,6 +118,15 @@ public class MainConfig {
         public List<String> startCommands = new ArrayList<>();
         public List<String> commands = new ArrayList<>();
         public Bossbar bossbar = new Bossbar();
+    }
+
+    @ConfigSection
+    public static class ResourcePack {
+        public boolean enabled = false;
+        public boolean force = false;
+        public String prompt = "";
+        public String url = "";
+        public String sha1 = "";
     }
 
     @ConfigSection

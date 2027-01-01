@@ -7,9 +7,15 @@ import com.zetaplugins.zetacore.config.ConfigService;
 import com.zetaplugins.zetacore.di.annotation.PostConstruct;
 import com.zetaplugins.zetacore.di.annotation.Service;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.util.Properties;
+
 @Service(eagerlyLoad = true)
 public final class SettingsService {
     private final ConfigService configService;
+    private final Properties officialPack = readOfficialPack();
     private volatile PluginSettings current;
 
     public SettingsService(ConfigService configService) {
@@ -20,7 +26,18 @@ public final class SettingsService {
     void load() {
         ItemCatalog items = ItemParser.parse(configService.getConfig("items"));
         ItemValidator.validate(items);
-        current = PluginSettings.from(configService.getSnapshot(MainConfig.class), items);
+        current = PluginSettings.from(configService.getSnapshot(MainConfig.class), items, officialPack);
+    }
+
+    /** Written by the build. */
+    private static Properties readOfficialPack() {
+        Properties properties = new Properties();
+        try (InputStream in = SettingsService.class.getResourceAsStream("/resourcepack.properties")) {
+            if (in != null) properties.load(in);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return properties;
     }
 
     public PluginSettings get() {

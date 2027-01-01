@@ -1,0 +1,25 @@
+{
+  "pack": {
+    "description": "Official LifeStealZ textures",
+    "pack_format": 46,
+    "supported_formats": [
+      46,
+      97
+    ],
+    "min_format": 46,
+    "max_format": 97
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "blocks_atlas",
+        "formats": [
+          46,
+          74
+        ],
+        "min_format": 46,
+        "max_format": 74
+      }
+    ]
+  }
+}

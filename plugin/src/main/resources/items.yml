@@ -18,6 +18,13 @@ defaultheart: # <- This is the item id that can be used in recipes and for permi
   # The custom model data of the item (set to 0 for no custom model data)
   # When using Minecraft 1.21.4 or newer, items also have a "minecraft:custom_model_data" property of "lifestealz_{itemId}"
   customModelId: 0
+  # The texture of the item. Only used while "resourcePack.enabled" is true in config.yml. You can use:
+    # - "none" for the normal texture of the material
+    # - "heart", "hardcore_heart", "golden_heart", "poisoned_heart", "withered_heart" or "frozen_heart" for the hearts of the health bar
+    # - "crystal_heart", "broken_heart", "soul_heart" or "shiny_golden_heart"
+    # - "revive_beacon"
+    # - "namespace:name" for an item model from another resource pack
+  texture: "hardcore_heart"
   # Custom item type for the item. You can use:
     # - "heart" for a heart item
     # - "revive" for a revive item
@@ -79,6 +86,8 @@ revive:
   material: "BEACON"
   enchanted: true
   customModelId: 0
+  # Only the item changes. A placed beacon always looks like a normal one.
+  texture: "revive_beacon"
   customItemType: "revivebeacon"
   # --- Revive Beacon specific Settings --- (only relevant if customItemType is "revivebeacon")
   # The time in seconds it takes to revive a player

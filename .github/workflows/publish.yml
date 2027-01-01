@@ -34,7 +34,15 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lifestealz-jar
-          path: target/lifestealz-${{ github.event.release.tag_name }}.jar
+          path: plugin/target/LifeStealZ-${{ github.event.release.tag_name }}.jar
+          if-no-files-found: error
+
+      - name: Upload resource pack artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lifestealz-pack
+          path: plugin/target/LifeStealZ-Pack.zip
+          if-no-files-found: error
 
   upload_release_asset:
     needs: build
@@ -46,10 +54,18 @@ jobs:
           name: lifestealz-jar
           path: target/
 
-      - name: Upload JAR to GitHub Release
+      - name: Download resource pack artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: lifestealz-pack
+          path: target/
+
+      - name: Upload JAR and resource pack to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: target/lifestealz-${{ github.event.release.tag_name }}.jar
+          files: |
+            target/LifeStealZ-${{ github.event.release.tag_name }}.jar
+            target/LifeStealZ-Pack.zip
           body: ${{ github.event.release.body }}
 
   publish_modrinth:
@@ -70,7 +86,7 @@ jobs:
           version: ${{ github.event.release.tag_name }}
           name: 'LifeStealZ ${{ github.event.release.tag_name }}'
           changelog: ${{ github.event.release.body }}
-          files: '["target/lifestealz-${{ github.event.release.tag_name }}.jar"]'
+          files: '["target/LifeStealZ-${{ github.event.release.tag_name }}.jar"]'
           loaders: |-
             paper
             purpur
@@ -111,7 +127,7 @@ jobs:
             [
               {
                 "platforms": ["PAPER"],
-                "path": "target/lifestealz-${{ github.event.release.tag_name }}.jar"
+                "path": "target/LifeStealZ-${{ github.event.release.tag_name }}.jar"
               }
             ]
           description: ${{ github.event.release.body }}

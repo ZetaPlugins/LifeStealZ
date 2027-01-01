@@ -1,0 +1,7 @@
+{
+  "parent": "lifestealz:item/outlined_heart",
+  "textures": {
+    "layer0": "lifestealz:item/heart_outline",
+    "layer1": "lifestealz:item/soul_heart"
+  }
+}

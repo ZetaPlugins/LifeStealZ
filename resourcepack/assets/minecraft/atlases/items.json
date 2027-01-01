@@ -1,0 +1,64 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:gui/sprites/hud/heart/container",
+      "sprite": "lifestealz:item/heart_outline"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:gui/sprites/hud/heart/container_hardcore",
+      "sprite": "lifestealz:item/hardcore_heart_outline"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:gui/sprites/hud/heart/full",
+      "sprite": "lifestealz:item/heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:gui/sprites/hud/heart/hardcore_full",
+      "sprite": "lifestealz:item/hardcore_heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:gui/sprites/hud/heart/absorbing_full",
+      "sprite": "lifestealz:item/golden_heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:gui/sprites/hud/heart/poisoned_full",
+      "sprite": "lifestealz:item/poisoned_heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:gui/sprites/hud/heart/withered_full",
+      "sprite": "lifestealz:item/withered_heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "minecraft:gui/sprites/hud/heart/frozen_full",
+      "sprite": "lifestealz:item/frozen_heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "lifestealz:heart/crystal_heart",
+      "sprite": "lifestealz:item/crystal_heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "lifestealz:heart/broken_heart",
+      "sprite": "lifestealz:item/broken_heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "lifestealz:heart/soul_heart",
+      "sprite": "lifestealz:item/soul_heart"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "lifestealz:heart/shiny_golden_heart",
+      "sprite": "lifestealz:item/shiny_golden_heart"
+    }
+  ]
+}

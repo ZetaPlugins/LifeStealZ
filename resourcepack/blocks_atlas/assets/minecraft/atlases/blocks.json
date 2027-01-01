@@ -1,0 +1,154 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/heart/full",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/heart/hardcore_full",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/hardcore_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/heart/absorbing_full",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/golden_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/heart/poisoned_full",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/poisoned_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/heart/withered_full",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/withered_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "minecraft:gui/sprites/hud/heart/frozen_full",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/frozen_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "lifestealz:heart/crystal_heart",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/crystal_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "lifestealz:heart/broken_heart",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/broken_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "lifestealz:heart/soul_heart",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/soul_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "type": "minecraft:unstitch",
+      "resource": "lifestealz:heart/shiny_golden_heart",
+      "divisor_x": 9,
+      "divisor_y": 9,
+      "regions": [
+        {
+          "sprite": "lifestealz:item/shiny_golden_heart",
+          "x": 0,
+          "y": 0,
+          "width": 8,
+          "height": 8
+        }
+      ]
+    }
+  ]
+}

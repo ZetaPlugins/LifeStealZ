@@ -34,6 +34,7 @@ class ItemParserTest {
         assertThat(heart.heart().value()).isEqualTo(Health.ofHearts(1));
         assertThat(heart.heart().maximum()).isEmpty();
         assertThat(heart.sound()).isPresent();
+        assertThat(heart.texture()).hasValueSatisfying(t -> assertThat(t).hasToString("lifestealz:hardcore_heart"));
         assertThat(heart.recipes()).singleElement().satisfies(r -> assertThat(r.slots()).hasSize(9)
                 .startsWith("GOLD_BLOCK").endsWith("DIAMOND_BLOCK"));
         CustomItem beacon = items.find("revive").orElseThrow();
@@ -57,6 +58,7 @@ class ItemParserTest {
         assertThat(item.type()).isEqualTo(ItemType.NONE);
         assertThat(item.material()).isEqualTo(Material.PAPER);
         assertThat(item.despawnable()).isTrue();
+        assertThat(item.texture()).isEmpty();
         assertThat(item.recipes()).extracting(CustomItem.Recipe::id).containsExactly("default");
         assertThat(item.isAllowedIn("arena")).isTrue();
         assertThat(item.isAllowedIn("world")).isFalse();
@@ -73,6 +75,7 @@ class ItemParserTest {
         assertThatThrownBy(() -> parse("a: {material: NOPE}")).hasMessage("items.yml: a.material: unknown material 'NOPE'");
         assertThatThrownBy(() -> parse("a: {customItemType: hart}")).hasMessageContaining("a.customItemType").hasMessageContaining("hart");
         assertThatThrownBy(() -> parse("a: {customHeartValue: 0}")).hasMessageContaining("a.customHeartValue");
+        assertThatThrownBy(() -> parse("a: {texture: hart}")).hasMessageContaining("a.texture").hasMessageContaining("hart");
         assertThatThrownBy(() -> parse("a: {particleColor: BEIGE}")).hasMessageContaining("a.particleColor");
         assertThatThrownBy(() -> parse("a: {recipes: {1: {rowOne: [DIRT]}}}")).hasMessageContaining("a.recipes.1.rowOne");
         assertThatThrownBy(() -> parse("\"a b\": {}")).hasMessageContaining("a b");

@@ -18,8 +18,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Turns items from items.yml into item stacks and recognizes them again. The tags and the look are the
- * same as in v2, so that items from before an update keep working, stacking and crafting.
+ * Turns items from items.yml into item stacks and recognizes them again. The tags are the same as in v2, so that
+ * items from before an update keep working. So is the look, except for the item model; see {@link ItemModels}.
  */
 @Service
 public final class ItemStacks {
@@ -52,6 +52,7 @@ public final class ItemStacks {
             meta.addEnchant(Enchantment.UNBREAKING, 1, true);
         }
         setModel(meta, item.id(), item.customModelId());
+        applyTexture(meta, item);
 
         PersistentDataContainer data = meta.getPersistentDataContainer();
         data.set(idKey, PersistentDataType.STRING, item.id());
@@ -63,6 +64,33 @@ public final class ItemStacks {
         }
         stack.setItemMeta(meta);
         return stack;
+    }
+
+    /** The item model to use right now, or null for the one of the material. */
+    public NamespacedKey model(CustomItem item) {
+        return settings.get().resourcePack().isPresent() ? item.texture().orElse(null) : null;
+    }
+
+    /**
+     * Gives one of our items the texture from the current settings.
+     * @return whether the stack was changed
+     */
+    public boolean updateModel(ItemStack stack) {
+        if (!isCustom(stack)) return false;
+        ItemMeta before = stack.getItemMeta();
+        ItemMeta meta = before.clone();
+        applyTexture(meta, find(stack).orElse(null));
+        if (meta.equals(before)) return false;
+        stack.setItemMeta(meta);
+        return true;
+    }
+
+    /** @param item null if it has been removed from items.yml */
+    private void applyTexture(ItemMeta meta, CustomItem item) {
+        NamespacedKey model = item == null ? null : model(item);
+        meta.setItemModel(model);
+        // Nether stars glint even without enchantments, which would tint the texture.
+        meta.setEnchantmentGlintOverride(model != null && !item.enchanted() ? false : null);
     }
 
     /** Lets resource packs select a model by {@code lifestealz_<name>}, or by the number if it isn't 0. */
