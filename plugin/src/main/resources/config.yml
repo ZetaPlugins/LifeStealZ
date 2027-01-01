@@ -5,9 +5,10 @@
 lang: "en-US"
 
 hearts:
-  # Max hearts of a new player
+  # How many hearts a new player starts with
   start: 10
-  # Default heart cap. Give "lifestealz.maxhearts.<n>" to allow a player more.
+  # The most hearts a player can reach by gaining hearts.
+  # The permission "lifestealz.maxhearts.<n>" overrides this for a player.
   max: 20
   # A player whose hearts would drop to this amount or below is eliminated
   min: 0
