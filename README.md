@@ -105,6 +105,7 @@ Still on Spigot? We recommend **switching to [Paper](https://papermc.io/download
 | `/lifestealz graceperiod` | Manages grace periods | `lifestealz.admin.graceperiod` |
 | `/lifestealz checkbypass` | Checks a player's bypass status | `lifestealz.admin.bypasscheck` |
 | `/lifestealz data` | Imports or exports player data | `lifestealz.managedata` |
+| `/lifestealz debug` | Generates or uploads a debug report for support | `lifestealz.admin.debug` |
 | `/lifestealz reload` | Reloads the config, items and language files | `lifestealz.admin.reload` |
 
 **Other permissions**

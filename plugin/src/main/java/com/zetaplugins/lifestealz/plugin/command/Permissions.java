@@ -17,6 +17,7 @@ public final class Permissions {
     public static final Permission GRACE_PERIOD = op("lifestealz.admin.graceperiod", "Manage players' grace periods and the global one");
     public static final Permission CHECK_BYPASS = op("lifestealz.admin.bypasscheck", "Check a player's bypass status");
     public static final Permission MANAGE_DATA = op("lifestealz.managedata", "Import and export player data");
+    public static final Permission DEBUG = op("lifestealz.admin.debug", "Generate and upload debug reports");
     public static final Permission GIVE_ITEM = op("lifestealz.admin.giveitem", "Give custom items to players");
     public static final Permission USE_REVIVE = new Permission("lifestealz.revive", PermissionDefault.TRUE, "Revive players with a revive item or beacon");
     public static final Permission WITHDRAW = new Permission("lifestealz.withdraw", PermissionDefault.TRUE, "Turn your own hearts into items");
