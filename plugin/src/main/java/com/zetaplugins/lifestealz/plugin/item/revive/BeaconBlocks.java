@@ -15,7 +15,7 @@ import java.util.Optional;
 
 /** Marks placed beacons as revive beacons. The tags are the same as in v2. */
 @Service
-final class BeaconBlocks {
+public final class BeaconBlocks {
     private static final String REVIVE_BEACON = "revive_beacon";
 
     private final NamespacedKey blockKey;
@@ -33,7 +33,7 @@ final class BeaconBlocks {
         state.update();
     }
 
-    boolean isReviveBeacon(Block block) {
+    public boolean isReviveBeacon(Block block) {
         return itemId(block).isPresent();
     }
 

@@ -1,7 +1,7 @@
-# SQLite (a file in the plugin folder) or MySQL
+# SQLite (a file in the plugin folder), MySQL or MariaDB
 type: "SQLite"
 
-# Only used for MySQL
+# Only used for MySQL and MariaDB
 host: "localhost"
 port: 3306
 database: "lifestealz"

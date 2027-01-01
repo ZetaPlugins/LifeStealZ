@@ -27,18 +27,34 @@ public final class Messages {
 
     private final BukkitLocalizationService localization;
     private final AdventureMessenger messenger;
-    /** The bundled English texts, for keys a translation or an outdated language file lacks. */
-    private final YamlConfiguration fallback;
+    private final JavaPlugin plugin;
+    /** The bundled texts, for keys an outdated language file lacks. In English if there is no translation. */
+    private volatile YamlConfiguration fallback;
 
     public Messages(JavaPlugin plugin) {
+        this.plugin = plugin;
         this.localization = new BukkitLocalizationService(plugin, LANGUAGES);
         this.messenger = new AdventureMessenger(localization);
-        this.fallback = YamlConfiguration.loadConfiguration(new InputStreamReader(
-                Objects.requireNonNull(plugin.getResource("lang/en-US.yml")), StandardCharsets.UTF_8));
+        this.fallback = loadFallback();
+    }
+
+    private YamlConfiguration loadFallback() {
+        YamlConfiguration english = bundled("en-US");
+        String language = plugin.getConfig().getString("lang", "en-US");
+        if (!LANGUAGES.contains(language)) return english;
+        YamlConfiguration texts = bundled(language);
+        texts.setDefaults(english);
+        return texts;
+    }
+
+    private YamlConfiguration bundled(String language) {
+        return YamlConfiguration.loadConfiguration(new InputStreamReader(
+                Objects.requireNonNull(plugin.getResource("lang/" + language + ".yml")), StandardCharsets.UTF_8));
     }
 
     public void reload() {
         localization.reload();
+        fallback = loadFallback();
     }
 
     public void send(CommandSender recipient, String key, Map<String, Object> placeholders) {
@@ -55,7 +71,7 @@ public final class Messages {
 
     /** The text as it is in the language file, for use outside of the game. */
     public String raw(String key) {
-        return messenger.getRawMessage(key, fallback.getString(key, key), false);
+        return messenger.getRawMessage(key, Objects.requireNonNullElse(fallback.getString(key), key), false);
     }
 
     /** Formats a text that isn't from the language file, such as an item name. */

@@ -119,6 +119,10 @@ class SettingsMapperTest {
 
         StorageConfig mariadb = new StorageConfig();
         mariadb.type = "MariaDB";
-        assertThatThrownBy(() -> SettingsMapper.toStorage(mariadb, folder)).hasMessageContaining("MariaDB");
+        assertThat(SettingsMapper.toStorage(mariadb, folder).dialect()).isEqualTo(Dialect.MYSQL);
+
+        StorageConfig unknown = new StorageConfig();
+        unknown.type = "Oracle";
+        assertThatThrownBy(() -> SettingsMapper.toStorage(unknown, folder)).hasMessageContaining("Oracle");
     }
 }

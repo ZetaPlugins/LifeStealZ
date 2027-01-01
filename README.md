@@ -33,7 +33,7 @@ Drop it in your plugins folder and your lifesteal server is ready to play. If yo
 - **In-game recipe viewer**, so nobody has to ask how to craft a heart
 - **Discord webhooks** that announce eliminations and revives
 - **Admin commands** to manage hearts, items, revives and player data
-- **SQLite and MySQL** storage
+- **SQLite, MySQL and MariaDB** storage
 - Works with **PlaceholderAPI**, **WorldGuard** and **PvPManager**
 
 ## Custom textures

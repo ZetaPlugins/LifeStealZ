@@ -3,6 +3,7 @@ package com.zetaplugins.lifestealz.plugin.config;
 import com.zetaplugins.lifestealz.plugin.item.ItemCatalog;
 import com.zetaplugins.lifestealz.plugin.item.ItemParser;
 import com.zetaplugins.lifestealz.plugin.item.ItemValidator;
+import com.zetaplugins.lifestealz.plugin.migration.V2Config;
 import com.zetaplugins.zetacore.config.ConfigService;
 import com.zetaplugins.zetacore.di.annotation.PostConstruct;
 import com.zetaplugins.zetacore.di.annotation.Service;
@@ -24,6 +25,9 @@ public final class SettingsService {
 
     @PostConstruct
     void load() {
+        if (V2Config.isV2(configService.getConfig("config"))) {
+            throw new IllegalArgumentException("config.yml is from LifeStealZ v2. It is converted when the server starts.");
+        }
         ItemCatalog items = ItemParser.parse(configService.getConfig("items"));
         ItemValidator.validate(items);
         current = PluginSettings.from(configService.getSnapshot(MainConfig.class), items, officialPack);

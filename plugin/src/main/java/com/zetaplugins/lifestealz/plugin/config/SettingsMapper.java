@@ -45,10 +45,11 @@ public final class SettingsMapper {
     public static StorageSettings toStorage(StorageConfig c, Path dataFolder) {
         return switch (c.type.toLowerCase(Locale.ROOT)) {
             case "sqlite" -> StorageSettings.sqlite(dataFolder.resolve("userData.db"));
-            case "mysql" -> new StorageSettings(Dialect.MYSQL, null, c.host, c.port, c.database, c.username,
+            // The MySQL driver also works with MariaDB, and Paper has no other.
+            case "mysql", "mariadb" -> new StorageSettings(Dialect.MYSQL, null, c.host, c.port, c.database, c.username,
                     c.password, Math.max(1, c.poolSize));
             default -> throw new IllegalArgumentException("storage.yml: unknown type '" + c.type
-                    + "'. Use \"SQLite\" or \"MySQL\".");
+                    + "'. Use \"SQLite\", \"MySQL\" or \"MariaDB\".");
         };
     }
 
