@@ -11,9 +11,6 @@ import java.util.UUID;
  *
  * @param maxHealth     current max health; {@link Health#ZERO} means eliminated
  * @param timesRevived  how often the player has been revived (for the revive limit)
- * @param craftedHearts heart items crafted by this player
- * @param craftedRevives revive beacons crafted by this player
- * @param kills         players killed
  * @param firstJoin     first join time, or {@link Instant#EPOCH} if unknown (rows from very old versions)
  */
 public record PlayerRecord(
@@ -21,9 +18,6 @@ public record PlayerRecord(
         String name,
         Health maxHealth,
         int timesRevived,
-        int craftedHearts,
-        int craftedRevives,
-        int kills,
         Instant firstJoin
 ) {
     public PlayerRecord {
@@ -31,14 +25,12 @@ public record PlayerRecord(
         Objects.requireNonNull(name, "name");
         Objects.requireNonNull(maxHealth, "maxHealth");
         Objects.requireNonNull(firstJoin, "firstJoin");
-        if (timesRevived < 0 || craftedHearts < 0 || craftedRevives < 0 || kills < 0) {
-            throw new IllegalArgumentException("Counters cannot be negative");
-        }
+        if (timesRevived < 0) throw new IllegalArgumentException("timesRevived cannot be negative");
     }
 
     /** A brand new player. */
     public static PlayerRecord create(UUID id, String name, Health startHealth, Instant firstJoin) {
-        return new PlayerRecord(id, name, startHealth, 0, 0, 0, 0, firstJoin);
+        return new PlayerRecord(id, name, startHealth, 0, firstJoin);
     }
 
     public boolean isEliminated() {
@@ -46,15 +38,15 @@ public record PlayerRecord(
     }
 
     public PlayerRecord withName(String name) {
-        return new PlayerRecord(id, name, maxHealth, timesRevived, craftedHearts, craftedRevives, kills, firstJoin);
+        return new PlayerRecord(id, name, maxHealth, timesRevived, firstJoin);
     }
 
     public PlayerRecord withMaxHealth(Health maxHealth) {
-        return new PlayerRecord(id, name, maxHealth, timesRevived, craftedHearts, craftedRevives, kills, firstJoin);
+        return new PlayerRecord(id, name, maxHealth, timesRevived, firstJoin);
     }
 
     public PlayerRecord withFirstJoin(Instant firstJoin) {
-        return new PlayerRecord(id, name, maxHealth, timesRevived, craftedHearts, craftedRevives, kills, firstJoin);
+        return new PlayerRecord(id, name, maxHealth, timesRevived, firstJoin);
     }
 
     public PlayerRecord eliminated() {
@@ -63,18 +55,6 @@ public record PlayerRecord(
 
     /** Revive with the given max health and count it towards the revive limit. */
     public PlayerRecord revived(Health reviveHealth) {
-        return new PlayerRecord(id, name, reviveHealth, timesRevived + 1, craftedHearts, craftedRevives, kills, firstJoin);
-    }
-
-    public PlayerRecord withCraftedHeart() {
-        return new PlayerRecord(id, name, maxHealth, timesRevived, craftedHearts + 1, craftedRevives, kills, firstJoin);
-    }
-
-    public PlayerRecord withCraftedRevive() {
-        return new PlayerRecord(id, name, maxHealth, timesRevived, craftedHearts, craftedRevives + 1, kills, firstJoin);
-    }
-
-    public PlayerRecord withKill() {
-        return new PlayerRecord(id, name, maxHealth, timesRevived, craftedHearts, craftedRevives, kills + 1, firstJoin);
+        return new PlayerRecord(id, name, reviveHealth, timesRevived + 1, firstJoin);
     }
 }

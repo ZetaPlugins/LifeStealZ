@@ -19,8 +19,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 public final class JdbcPlayerRepository implements PlayerRepository {
-    private static final String SELECT = "SELECT uuid, name, maxhp, hasbeenRevived, craftedHearts, craftedRevives, "
-            + "killedOtherPlayers, firstJoin FROM hearts";
+    private static final String SELECT = "SELECT uuid, name, maxhp, hasbeenRevived, firstJoin FROM hearts";
 
     private final Database database;
     private final String upsert;
@@ -155,10 +154,7 @@ public final class JdbcPlayerRepository implements PlayerRepository {
         ps.setString(2, r.name());
         ps.setDouble(3, r.maxHealth().points());
         ps.setInt(4, r.timesRevived());
-        ps.setInt(5, r.craftedHearts());
-        ps.setInt(6, r.craftedRevives());
-        ps.setInt(7, r.kills());
-        ps.setLong(8, r.firstJoin().toEpochMilli());
+        ps.setLong(5, r.firstJoin().toEpochMilli());
     }
 
     /** Maps a row, tolerating v2 quirks: fractional/negative maxhp and missing firstJoin (0). */
@@ -169,9 +165,6 @@ public final class JdbcPlayerRepository implements PlayerRepository {
                 rs.getString("name"),
                 Health.ofPoints(points),
                 Math.max(0, rs.getInt("hasbeenRevived")),
-                Math.max(0, rs.getInt("craftedHearts")),
-                Math.max(0, rs.getInt("craftedRevives")),
-                Math.max(0, rs.getInt("killedOtherPlayers")),
                 Instant.ofEpochMilli(rs.getLong("firstJoin"))
         );
     }

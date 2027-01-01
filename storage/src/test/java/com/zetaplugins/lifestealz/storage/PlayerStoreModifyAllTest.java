@@ -57,11 +57,11 @@ class PlayerStoreModifyAllTest {
         players.update(online, r -> r.withMaxHealth(Health.ofHearts(3)));
 
         List<PlayerRecord> changed = players.modifyAll(r ->
-                r.maxHealth().equals(Health.ofHearts(3)) ? r.withKill() : r).join();
+                r.maxHealth().equals(Health.ofHearts(3)) ? r.revived(Health.ofHearts(3)) : r).join();
 
         assertThat(changed).singleElement().satisfies(r -> {
             assertThat(r.id()).isEqualTo(online);
-            assertThat(r.kills()).isEqualTo(1);
+            assertThat(r.timesRevived()).isEqualTo(1);
         });
     }
 }

@@ -26,6 +26,7 @@ public final class SchemaMigrator {
     private static final List<Migration> MIGRATIONS = List.of(
             // 1: v2 schema. Creates the table on fresh installs; on v2 databases only adds what
             //    very old versions lacked. Types are kept exactly as v2 created them.
+            //    craftedHearts, craftedRevives and killedOtherPlayers are unused, but v2 needs them to read the table.
             (connection, dialect) -> {
                 try (Statement statement = connection.createStatement()) {
                     statement.executeUpdate("CREATE TABLE IF NOT EXISTS hearts ("

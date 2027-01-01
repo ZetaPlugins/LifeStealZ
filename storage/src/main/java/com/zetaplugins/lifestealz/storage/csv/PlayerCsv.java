@@ -11,7 +11,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * The CSV format of v2: uuid, name, max health, times revived, three unused counters (crafted hearts, crafted revives
+ * and kills, always 0) and the first join.
+ */
 public final class PlayerCsv {
+    private static final String UNUSED_COUNTERS = "0,0,0";
+
     private PlayerCsv() {}
 
     public record ParseResult(List<PlayerRecord> records, List<String> errors) {}
@@ -22,9 +28,7 @@ public final class PlayerCsv {
                 r.name(),
                 (double) r.maxHealth().points() + "",
                 Integer.toString(r.timesRevived()),
-                Integer.toString(r.craftedHearts()),
-                Integer.toString(r.craftedRevives()),
-                Integer.toString(r.kills()),
+                UNUSED_COUNTERS,
                 Long.toString(r.firstJoin().toEpochMilli()));
     }
 
@@ -43,9 +47,6 @@ public final class PlayerCsv {
                 f[1],
                 Health.ofPoints((int) points),
                 Integer.parseInt(f[3]),
-                Integer.parseInt(f[4]),
-                Integer.parseInt(f[5]),
-                Integer.parseInt(f[6]),
                 Instant.ofEpochMilli(Long.parseLong(f[7])));
     }
 

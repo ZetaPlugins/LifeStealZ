@@ -68,16 +68,6 @@ public final class Placeholders {
         return String.valueOf(settings.get().revivePolicy().maxRevives());
     }
 
-    @Papi(identifier = "craftedhearts")
-    public String craftedHearts(Player player) {
-        return fromRecord(player, PlayerRecord::craftedHearts);
-    }
-
-    @Papi(identifier = "craftedrevives")
-    public String craftedRevives(Player player) {
-        return fromRecord(player, PlayerRecord::craftedRevives);
-    }
-
     @Papi(identifier = "isInGracePeriod")
     public String isInGracePeriod(Player player) {
         return fromRecord(player, record -> ParticipantFactory.inGracePeriod(record, Instant.now(), settings.get()));

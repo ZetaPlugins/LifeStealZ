@@ -26,9 +26,7 @@ public enum Dialect {
         }
     };
 
-    static final String[] COLUMNS = {
-            "uuid", "name", "maxhp", "hasbeenRevived", "craftedHearts", "craftedRevives", "killedOtherPlayers", "firstJoin"
-    };
+    static final String[] COLUMNS = {"uuid", "name", "maxhp", "hasbeenRevived", "firstJoin"};
 
     private final String driverClass;
 
@@ -44,7 +42,7 @@ public enum Dialect {
 
     abstract String upsertSuffix();
 
-    /** Insert a full row, or overwrite every column if the UUID exists. */
+    /** Insert a full row, or overwrite all of {@link #COLUMNS} if the UUID exists. */
     String upsert() {
         String placeholders = String.join(", ", java.util.Collections.nCopies(COLUMNS.length, "?"));
         return "INSERT INTO hearts (" + String.join(", ", COLUMNS) + ") VALUES (" + placeholders + ")" + upsertSuffix();
